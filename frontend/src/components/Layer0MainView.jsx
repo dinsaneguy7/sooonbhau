@@ -164,22 +164,35 @@ export default function Layer0MainView({
             </span>
           </div>
 
-          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            <div>
+              <div className="text-xs text-slate-400">Previous Official Rate</div>
+              <div className="mt-1 text-xl font-bold text-slate-700">
+                {formatNpr(todayResult.prev_nepal_tola)}
+              </div>
+            </div>
             <div>
               <div className="text-xs text-slate-400">Today&apos;s Actual Rate</div>
-              <div className="mt-1 text-2xl font-bold text-slate-900">
+              <div className="mt-1 text-xl font-bold text-slate-900">
                 {formatNpr(todayResult.actual_nepal_tola)}
+              </div>
+              <div className="text-[11px] font-mono text-emerald-700">
+                {todayResult.actual_delta_npr >= 0 ? '+' : ''}Rs {todayResult.actual_delta_npr} vs prev
               </div>
             </div>
             <div>
               <div className="text-xs text-slate-400">Today&apos;s Predicted Rate</div>
-              <div className="mt-1 text-2xl font-bold text-slate-800">
+              <div className="mt-1 text-xl font-bold text-slate-800">
                 {formatNpr(todayResult.predicted_nepal_tola)}
+              </div>
+              <div className="text-[11px] font-mono text-slate-500">
+                {(todayResult.predicted_nepal_tola - todayResult.prev_nepal_tola) >= 0 ? '+' : ''}
+                Rs {todayResult.predicted_nepal_tola - todayResult.prev_nepal_tola} vs prev
               </div>
             </div>
             <div>
               <div className="text-xs text-slate-400">Difference (Pred − Actual)</div>
-              <div className="mt-1 text-2xl font-mono font-semibold text-slate-700">
+              <div className="mt-1 text-xl font-mono font-semibold text-slate-700">
                 {todayResult.error_npr >= 0 ? '+' : ''}Rs {todayResult.error_npr}
               </div>
             </div>
