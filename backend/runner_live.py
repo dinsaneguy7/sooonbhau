@@ -80,30 +80,50 @@ def _build_intraday_dual_series(
     anchor_cutoff = str(snapshot.get("anchor_timestamp_npt", f"{today_str} 10:30:00"))[:19]
     anchor_xau = float(snapshot.get("anchor_xau_usd", snapshot["xau_usd"]))
 
-    global_gold_hourly = []
+    global_gold_timeframes: Dict[str, list] = {"1H": [], "4H": [], "1D": [], "5D": []}
     hourly_xau_map: Dict[str, float] = {}
+
+    if PATHS["comex_15m_cache"].exists():
+        try:
+            c15 = pd.read_csv(PATHS["comex_15m_cache"])
+            c15["ts_str"] = c15["timestamp_npt"].astype(str).str[:19]
+            c15 = c15.sort_values("ts_str")
+            for _, row in c15.tail(6).iterrows():
+                ts = str(row["ts_str"])
+                global_gold_timeframes["1H"].append({"time_label_npt": ts[11:16], "timestamp_npt": ts, "xau_usd": round(float(row["close"]), 2)})
+            for _, row in c15.tail(16).iterrows():
+                ts = str(row["ts_str"])
+                global_gold_timeframes["4H"].append({"time_label_npt": ts[11:16], "timestamp_npt": ts, "xau_usd": round(float(row["close"]), 2)})
+            c15_today = c15[c15["ts_str"] >= f"{today_str} 06:00:00"]
+            for _, row in c15_today.iterrows():
+                ts = str(row["ts_str"])
+                global_gold_timeframes["1D"].append({"time_label_npt": ts[11:16], "timestamp_npt": ts, "xau_usd": round(float(row["close"]), 2)})
+        except Exception:
+            pass
+
     c1h_path = PATHS["comex_1h_cache"]
     if c1h_path.exists():
         try:
             c1h = pd.read_csv(c1h_path)
             c1h["ts_str"] = c1h["timestamp_npt"].astype(str).str[:19]
-            c1h = c1h[c1h["ts_str"] >= anchor_cutoff].sort_values("ts_str")
-            for _, row in c1h.tail(24).iterrows():
+            c1h = c1h.sort_values("ts_str")
+            for _, row in c1h.tail(120).iterrows():
                 ts = str(row["ts_str"])
-                t_lbl = ts[11:16]
-                xau_v = round(float(row["close"]), 2)
-                global_gold_hourly.append({"time_label_npt": t_lbl, "timestamp_npt": ts, "xau_usd": xau_v})
+                global_gold_timeframes["5D"].append({"time_label_npt": ts[5:16], "timestamp_npt": ts, "xau_usd": round(float(row["close"]), 2)})
+            for _, row in c1h[c1h["ts_str"] >= anchor_cutoff].tail(24).iterrows():
+                ts = str(row["ts_str"])
                 if ts[:10] == today_str:
-                    hourly_xau_map[ts[11:13]] = xau_v
+                    hourly_xau_map[ts[11:13]] = round(float(row["close"]), 2)
         except Exception:
             pass
 
+    global_gold_hourly = global_gold_timeframes["1D"] or global_gold_timeframes["4H"]
     if not global_gold_hourly:
-        global_gold_hourly.append({
-            "time_label_npt": now.strftime("%H:%M"),
-            "timestamp_npt": now.strftime("%Y-%m-%d %H:%M:%S"),
-            "xau_usd": float(snapshot["xau_usd"]),
-        })
+        fallback_pt = [{"time_label_npt": now.strftime("%H:%M"), "timestamp_npt": now.strftime("%Y-%m-%d %H:%M:%S"), "xau_usd": float(snapshot["xau_usd"])}]
+        global_gold_hourly = fallback_pt
+        for tf in global_gold_timeframes:
+            if not global_gold_timeframes[tf]:
+                global_gold_timeframes[tf] = fallback_pt
 
     start_hr = PROB_ONLY_START_HOUR if now.hour >= PROB_ONLY_START_HOUR else 6
     end_hr = now.hour
@@ -136,6 +156,7 @@ def _build_intraday_dual_series(
         "anchor_xau_usd": anchor_xau,
         "today_official_tola": float(snapshot.get("prev_nepal_tola", 0)),
         "global_gold_hourly": global_gold_hourly,
+        "global_gold_timeframes": global_gold_timeframes,
         "next_day_hourly_predictions": next_day_hourly_predictions,
     }
     PATHS["intraday_dual_series"].write_text(json.dumps(dual_payload, indent=2), encoding="utf-8")

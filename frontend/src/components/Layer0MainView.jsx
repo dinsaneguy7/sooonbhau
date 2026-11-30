@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { ChevronDown, ChevronUp, Clock, Lock, TrendingDown, TrendingUp, Minus } from 'lucide-react';
 import DualForecastCharts from './DualForecastCharts';
 import PredictedReportList from './PredictedReportList';
+import LoadingIndicator from './LoadingIndicator';
+import MathTooltip from './MathTooltip';
 
 function formatNpr(val) {
   if (val === null || val === undefined || Number.isNaN(Number(val))) return '—';
@@ -55,6 +57,11 @@ export default function Layer0MainView({
   const hourlyPoints = intradaySeries?.next_day_hourly_predictions || [];
   const isLockedSat = gate.ui_visibility === 'LOCKED_SATURDAY';
   const isProbOnly = gate.ui_visibility === 'PROBABILITY_ONLY';
+  const isTodayPublishedOnly =
+    gate.mode_phase === 'TODAY_ALREADY_PUBLISHED' ||
+    (mode === 'today' && todayResult !== null);
+  const effectiveTomorrowActive =
+    mode === 'tomorrow' || (mode === 'auto' && Boolean(gate.date2_allowed));
 
   const statusDotColor = isLockedSat
     ? 'bg-rose-500'
@@ -84,6 +91,7 @@ export default function Layer0MainView({
 
   return (
     <div className="space-y-6">
+      <LoadingIndicator visible={loading && Boolean(predictionData)} />
       {/* Minimal Top Status Strip */}
       <header className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200/80 bg-white px-5 py-3.5 shadow-sm">
         <div className="flex items-center gap-3">
@@ -102,7 +110,7 @@ export default function Layer0MainView({
           <button
             onClick={() => onModeChange('today', null)}
             className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
-              mode === 'today'
+              !effectiveTomorrowActive
                 ? 'bg-slate-900 text-white'
                 : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
             }`}
@@ -111,8 +119,9 @@ export default function Layer0MainView({
           </button>
           <button
             onClick={() => onModeChange('tomorrow', null)}
+            title={!gate.date2_allowed ? `Locks until ${config.DATE2_BARRIER_HOUR}:00 PM NPT` : ''}
             className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
-              mode === 'tomorrow'
+              effectiveTomorrowActive
                 ? 'bg-slate-900 text-white'
                 : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
             }`}
@@ -178,7 +187,8 @@ export default function Layer0MainView({
         </section>
       )}
 
-      {/* Clean Primary Forecast Card */}
+      {/* Clean Primary Forecast Card (hidden when Today is already published & selected) */}
+      {!isTodayPublishedOnly && (
       <section className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
         {loading && !predictionData ? (
           <div className="py-12 text-center text-sm text-slate-400">Loading live forecast...</div>
@@ -220,32 +230,64 @@ export default function Layer0MainView({
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
-                <span className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold ${dirStyle}`}>
-                  <DirIcon className="h-3.5 w-3.5" />
-                  {dir} ({pred.rate_pct >= 0 ? '+' : ''}{pred.rate_pct ?? 0}%)
-                </span>
-                <div className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-right">
-                  <div className="text-[11px] text-slate-400">Confidence · Odds</div>
-                  <div className="text-xs font-semibold text-slate-800">
-                    {pred.confidence_score ?? 0}% · {pred.favoring_odds || '—'}
+                <MathTooltip
+                  title="Direction & ±Rs 300 Deadband"
+                  formulaLines={[
+                    'INCREASE: Δ >= +Rs 300',
+                    'DECREASE: Δ <= -Rs 300',
+                    'UNCHANGED: |Δ| < Rs 300',
+                    `Current Δ = ${pred.delta_npr >= 0 ? '+' : ''}Rs ${pred.delta_npr ?? 0}`,
+                  ]}
+                  note="FENEGOSIDA fixes prices in rounded multiples of Rs 100, and daily committee discretion absorbs moves within ±Rs 300."
+                >
+                  <span className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold ${dirStyle}`}>
+                    <DirIcon className="h-3.5 w-3.5" />
+                    {dir} ({pred.rate_pct >= 0 ? '+' : ''}{pred.rate_pct ?? 0}%)
+                  </span>
+                </MathTooltip>
+
+                <MathTooltip
+                  title="Favoring Odds Conversion"
+                  formulaLines={[
+                    'Favoring Odds = P_win / (1 - P_win) : 1',
+                    `Confidence = ${pred.confidence_score ?? 0}%`,
+                    `Odds = ${pred.favoring_odds || '—'}`,
+                  ]}
+                >
+                  <div className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-right">
+                    <div className="text-[11px] text-slate-400">Confidence · Odds</div>
+                    <div className="text-xs font-semibold text-slate-800">
+                      {pred.confidence_score ?? 0}% · {pred.favoring_odds || '—'}
+                    </div>
                   </div>
-                </div>
+                </MathTooltip>
               </div>
             </div>
 
             {/* Probability Bar */}
-            <div className="space-y-1.5">
-              <div className="flex justify-between text-xs text-slate-500">
-                <span>Increase {pred.prob_increase_pct ?? 0}%</span>
-                <span>Flat {pred.prob_flat_pct ?? 0}%</span>
-                <span>Decrease {pred.prob_decrease_pct ?? 0}%</span>
+            <MathTooltip
+              title="Normal CDF Probability Derivation"
+              formulaLines={[
+                'P(Increase) = 1 - Φ((300 - Δ) / σ_res)',
+                'P(Flat)     = Φ((300 - Δ) / σ_res) - Φ((-300 - Δ) / σ_res)',
+                'P(Decrease) = Φ((-300 - Δ) / σ_res)',
+                `Δ = Rs ${pred.delta_npr ?? 0}`,
+              ]}
+              note="Probabilities are calibrated from the historical residual standard deviation σ_res around the ±Rs 300 deadband."
+            >
+              <div className="w-full space-y-1.5">
+                <div className="flex justify-between text-xs text-slate-500">
+                  <span>Increase {pred.prob_increase_pct ?? 0}%</span>
+                  <span>Flat {pred.prob_flat_pct ?? 0}%</span>
+                  <span>Decrease {pred.prob_decrease_pct ?? 0}%</span>
+                </div>
+                <div className="flex h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                  <div className="bg-emerald-500" style={{ width: `${pred.prob_increase_pct || 0}%` }} />
+                  <div className="bg-slate-300" style={{ width: `${pred.prob_flat_pct || 0}%` }} />
+                  <div className="bg-rose-500" style={{ width: `${pred.prob_decrease_pct || 0}%` }} />
+                </div>
               </div>
-              <div className="flex h-2 w-full overflow-hidden rounded-full bg-slate-100">
-                <div className="bg-emerald-500" style={{ width: `${pred.prob_increase_pct || 0}%` }} />
-                <div className="bg-slate-300" style={{ width: `${pred.prob_flat_pct || 0}%` }} />
-                <div className="bg-rose-500" style={{ width: `${pred.prob_decrease_pct || 0}%` }} />
-              </div>
-            </div>
+            </MathTooltip>
 
             {/* Unmistakable Data Provenance Line */}
             <p className="border-t border-slate-100 pt-3 text-xs text-slate-500">
@@ -256,6 +298,7 @@ export default function Layer0MainView({
           </div>
         )}
       </section>
+      )}
 
       {/* Dual Synchronized Unobstructed Charts */}
       <DualForecastCharts
