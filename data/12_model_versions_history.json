@@ -9,5 +9,16 @@
     "candidate_oos_conf_pct": 92.09,
     "candidate_oos_mae_npr": 1186.4,
     "reason": "Candidate strictly improved OOS accuracy and confidence"
+  },
+  {
+    "timestamp_npt": "2026-11-30T13:42:48.448366+05:45",
+    "promoted": false,
+    "incumbent_oos_acc_pct": 86.8,
+    "incumbent_oos_conf_pct": 92.14,
+    "incumbent_oos_mae_npr": 1179.51,
+    "candidate_oos_acc_pct": 85.79,
+    "candidate_oos_conf_pct": 92.21,
+    "candidate_oos_mae_npr": 1167.98,
+    "reason": "Rejected: failed strict OOS promotion gate"
   }
 ]

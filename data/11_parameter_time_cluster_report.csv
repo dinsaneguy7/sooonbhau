@@ -1,6 +1,6 @@
 cluster_id,label,sample_count,unique_days,accuracy_pct,mae_npr,signed_bias_npr,avg_confidence_pct,favoring_odds,unfavoring_odds,status_tag
-0,Regime 1,511,511,70.06,549.71,293.74,85.54,2.34 : 1,1 : 2.34,STANDARD
-1,Regime 2,47,47,97.87,1587.23,34.04,79.15,46.00 : 1,1 : 46.00,STANDARD
-2,Regime 3,113,113,74.34,557.52,352.21,85.35,2.90 : 1,1 : 2.90,STANDARD
-3,Regime 4,57,57,80.7,978.95,456.14,81.84,4.18 : 1,1 : 4.18,STANDARD
-4,Regime 5,62,62,80.65,801.61,98.39,83.32,4.17 : 1,1 : 4.17,STANDARD
+0,Regime 1,114,114,74.56,554.39,347.37,85.38,2.93 : 1,1 : 2.93,STANDARD
+1,Regime 2,63,63,80.95,790.48,88.89,83.41,4.25 : 1,1 : 4.25,STANDARD
+2,Regime 3,514,514,70.23,553.11,290.47,85.51,2.36 : 1,1 : 2.36,STANDARD
+3,Regime 4,50,50,98.0,1552.0,16.0,79.3,49.00 : 1,1 : 49.00,STANDARD
+4,Regime 5,64,64,82.81,959.38,409.38,82.01,4.82 : 1,1 : 4.82,STANDARD
