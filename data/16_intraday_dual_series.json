@@ -1,0 +1,149 @@
+{
+  "target_fix_date": "2026-12-01",
+  "anchor_xau_usd": 4133.3,
+  "today_official_tola": 284300.0,
+  "global_gold_hourly": [
+    {
+      "time_label_npt": "21:45",
+      "timestamp_npt": "2026-11-25 21:45:00",
+      "xau_usd": 3494.3
+    },
+    {
+      "time_label_npt": "22:45",
+      "timestamp_npt": "2026-11-25 22:45:00",
+      "xau_usd": 3542.3
+    },
+    {
+      "time_label_npt": "23:45",
+      "timestamp_npt": "2026-11-25 23:45:00",
+      "xau_usd": 3564.5
+    },
+    {
+      "time_label_npt": "00:45",
+      "timestamp_npt": "2026-11-26 00:45:00",
+      "xau_usd": 3573.9
+    },
+    {
+      "time_label_npt": "01:45",
+      "timestamp_npt": "2026-11-26 01:45:00",
+      "xau_usd": 3602.6
+    },
+    {
+      "time_label_npt": "02:45",
+      "timestamp_npt": "2026-11-26 02:45:00",
+      "xau_usd": 3617.8
+    },
+    {
+      "time_label_npt": "04:45",
+      "timestamp_npt": "2026-11-26 04:45:00",
+      "xau_usd": 3603.8
+    },
+    {
+      "time_label_npt": "05:45",
+      "timestamp_npt": "2026-11-26 05:45:00",
+      "xau_usd": 3590.7
+    },
+    {
+      "time_label_npt": "06:45",
+      "timestamp_npt": "2026-11-26 06:45:00",
+      "xau_usd": 3597.4
+    },
+    {
+      "time_label_npt": "07:45",
+      "timestamp_npt": "2026-11-26 07:45:00",
+      "xau_usd": 3615.4
+    },
+    {
+      "time_label_npt": "08:45",
+      "timestamp_npt": "2026-11-26 08:45:00",
+      "xau_usd": 3602.1
+    },
+    {
+      "time_label_npt": "09:45",
+      "timestamp_npt": "2026-11-26 09:45:00",
+      "xau_usd": 3620.4
+    },
+    {
+      "time_label_npt": "20:15",
+      "timestamp_npt": "2026-11-27 20:15:00",
+      "xau_usd": 3664.4
+    },
+    {
+      "time_label_npt": "21:15",
+      "timestamp_npt": "2026-11-27 21:15:00",
+      "xau_usd": 3654.1
+    },
+    {
+      "time_label_npt": "22:15",
+      "timestamp_npt": "2026-11-27 22:15:00",
+      "xau_usd": 3661.0
+    },
+    {
+      "time_label_npt": "23:15",
+      "timestamp_npt": "2026-11-27 23:15:00",
+      "xau_usd": 3674.6
+    },
+    {
+      "time_label_npt": "04:45",
+      "timestamp_npt": "2026-11-30 04:45:00",
+      "xau_usd": 3720.4
+    },
+    {
+      "time_label_npt": "05:45",
+      "timestamp_npt": "2026-11-30 05:45:00",
+      "xau_usd": 3717.4
+    },
+    {
+      "time_label_npt": "06:45",
+      "timestamp_npt": "2026-11-30 06:45:00",
+      "xau_usd": 3699.3
+    },
+    {
+      "time_label_npt": "07:45",
+      "timestamp_npt": "2026-11-30 07:45:00",
+      "xau_usd": 3693.0
+    },
+    {
+      "time_label_npt": "08:45",
+      "timestamp_npt": "2026-11-30 08:45:00",
+      "xau_usd": 3695.3
+    },
+    {
+      "time_label_npt": "10:45",
+      "timestamp_npt": "2026-11-30 10:45:00",
+      "xau_usd": 3689.8
+    },
+    {
+      "time_label_npt": "11:45",
+      "timestamp_npt": "2026-11-30 11:45:00",
+      "xau_usd": 3684.8
+    },
+    {
+      "time_label_npt": "12:45",
+      "timestamp_npt": "2026-11-30 12:45:00",
+      "xau_usd": 3682.9
+    }
+  ],
+  "next_day_hourly_predictions": [
+    {
+      "time_label_npt": "12:00",
+      "timestamp_npt": "2026-11-30 12:00:00 NPT",
+      "xau_usd": 3682.9,
+      "predicted_tomorrow_tola": 251000.0,
+      "delta_vs_today_npr": -33300.0,
+      "prob_increase_pct": 0.0,
+      "prob_decrease_pct": 100.0,
+      "ratio_direction": "DECREASE"
+    },
+    {
+      "time_label_npt": "13:00",
+      "timestamp_npt": "2026-11-30 13:00:00 NPT",
+      "xau_usd": 3683.6,
+      "predicted_tomorrow_tola": 251000.0,
+      "delta_vs_today_npr": -33300.0,
+      "prob_increase_pct": 0.0,
+      "prob_decrease_pct": 100.0,
+      "ratio_direction": "DECREASE"
+    }
+  ]
+}

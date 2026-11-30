@@ -1,0 +1,2 @@
+logged_at_npt,target_date,mode_phase,xau_usd,current_usd,predicted_usd,without_customs_npr,charges_npr,predicted_nepal_tola,rate_pct,ratio_direction,favoring_odds,confidence_score
+2026-11-30 13:34:37 NPT,2026-12-01,PROBABILITY_ONLY_WINDOW,3683.6,149.09,149.09,206060.0,44940.0,251000.0,-11.713,DECREASE,99.00 : 1,98.5

@@ -1,0 +1,13 @@
+[
+  {
+    "timestamp_npt": "2026-11-30T13:34:03.065339+05:45",
+    "promoted": true,
+    "incumbent_oos_acc_pct": 0.0,
+    "incumbent_oos_conf_pct": 0.0,
+    "incumbent_oos_mae_npr": 9999.0,
+    "candidate_oos_acc_pct": 86.08,
+    "candidate_oos_conf_pct": 92.09,
+    "candidate_oos_mae_npr": 1186.4,
+    "reason": "Candidate strictly improved OOS accuracy and confidence"
+  }
+]

@@ -1,0 +1,73 @@
+{
+  "updated_at_npt": "2026-11-30T13:34:36.065509+05:45",
+  "model_version": 1,
+  "total_history_rows": 971,
+  "audit_accuracy_pct": 73.92,
+  "audit_mae_npr": 663.29,
+  "drift": {
+    "drift_alert": false,
+    "baseline_mae_npr": 663.29,
+    "recent_mae_npr": 864.29,
+    "baseline_mape_pct": 0.318,
+    "recent_mape_pct": 0.306,
+    "recent_accuracy_pct": 64.29,
+    "recent_confidence_pct": 82.8,
+    "reasons": []
+  },
+  "falsy_data": {
+    "has_falsy_data": true,
+    "falsy_data_flags": [
+      {
+        "type": "OUTLIER_SPIKE",
+        "column": "nepal_tola_npr",
+        "count": 2
+      },
+      {
+        "type": "OUTLIER_SPIKE",
+        "column": "xau_usd",
+        "count": 9
+      },
+      {
+        "type": "OUTLIER_SPIKE",
+        "column": "usd_sell",
+        "count": 12
+      }
+    ],
+    "corrupted_row_indices": [
+      583,
+      590,
+      603,
+      630,
+      750,
+      774,
+      808,
+      809,
+      810,
+      811,
+      812,
+      813,
+      851,
+      854,
+      857,
+      862,
+      895,
+      897,
+      950,
+      956,
+      966
+    ]
+  },
+  "macro_attribution": {
+    "Global COMEX Gold": 56.83,
+    "Nepal Customs Policy": 1.49,
+    "USD/NPR FX": 9.73,
+    "India Parity": 0.48,
+    "China/Shanghai Gold": 0.45,
+    "Fuel/Crude": 0.41,
+    "Local Committee Discretion": 30.62
+  },
+  "usd_walkforward_accuracy_pct": 67.16,
+  "clustering_activated": false,
+  "live_cluster_progress": "0 / 30",
+  "movie_steps_count": 790
+}
