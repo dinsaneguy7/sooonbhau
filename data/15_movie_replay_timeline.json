@@ -30390,9 +30390,9 @@
             }
           ],
           "pred_before": 303700.0,
-          "pred_after": 303800.0,
+          "pred_after": 303700.0,
           "error_before": 1500.0,
-          "error_after": 1600.0,
+          "error_after": 1500.0,
           "solved": false
         },
         {
@@ -30408,9 +30408,9 @@
               "weight_after": 0.0002
             }
           ],
-          "pred_before": 303800.0,
+          "pred_before": 303700.0,
           "pred_after": 303700.0,
-          "error_before": 1600.0,
+          "error_before": 1500.0,
           "error_after": 1500.0,
           "solved": false
         },
@@ -30485,9 +30485,9 @@
             }
           ],
           "pred_before": 311800.0,
-          "pred_after": 311700.0,
+          "pred_after": 311800.0,
           "error_before": 5100.0,
-          "error_after": 5000.0,
+          "error_after": 5100.0,
           "solved": false
         },
         {
@@ -30503,9 +30503,9 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 311700.0,
+          "pred_before": 311800.0,
           "pred_after": 311700.0,
-          "error_before": 5000.0,
+          "error_before": 5100.0,
           "error_after": 5000.0,
           "solved": false
         }
@@ -30525,7 +30525,7 @@
       "is_correct": false,
       "rolling_mae_npr": 1175.0,
       "cumulative_accuracy_pct": 75.8,
-      "confidence_score": 19.06,
+      "confidence_score": 18.87,
       "rewind_triggered": true,
       "rewinds": [
         {
@@ -30541,10 +30541,10 @@
               "weight_after": 0.21
             }
           ],
-          "pred_before": 306600.0,
-          "pred_after": 306800.0,
-          "error_before": 400.0,
-          "error_after": 600.0,
+          "pred_before": 306700.0,
+          "pred_after": 306600.0,
+          "error_before": 500.0,
+          "error_after": 400.0,
           "solved": false
         },
         {
@@ -30560,10 +30560,10 @@
               "weight_after": 0.0441
             }
           ],
-          "pred_before": 306800.0,
-          "pred_after": 306700.0,
-          "error_before": 600.0,
-          "error_after": 500.0,
+          "pred_before": 306600.0,
+          "pred_after": 306800.0,
+          "error_before": 400.0,
+          "error_after": 600.0,
           "solved": false
         },
         {
@@ -30579,9 +30579,9 @@
               "weight_after": 0.0092
             }
           ],
-          "pred_before": 306700.0,
+          "pred_before": 306800.0,
           "pred_after": 306700.0,
-          "error_before": 500.0,
+          "error_before": 600.0,
           "error_after": 500.0,
           "solved": false
         }
@@ -30617,10 +30617,10 @@
               "weight_after": 0.0014
             }
           ],
-          "pred_before": 302600.0,
-          "pred_after": 302700.0,
-          "error_before": 1000.0,
-          "error_after": 1100.0,
+          "pred_before": 302800.0,
+          "pred_after": 302800.0,
+          "error_before": 1200.0,
+          "error_after": 1200.0,
           "solved": false
         },
         {
@@ -30636,10 +30636,10 @@
               "weight_after": 0.0002
             }
           ],
-          "pred_before": 302700.0,
-          "pred_after": 302900.0,
-          "error_before": 1100.0,
-          "error_after": 1300.0,
+          "pred_before": 302800.0,
+          "pred_after": 302800.0,
+          "error_before": 1200.0,
+          "error_after": 1200.0,
           "solved": false
         },
         {
@@ -30655,9 +30655,9 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 302900.0,
+          "pred_before": 302800.0,
           "pred_after": 302800.0,
-          "error_before": 1300.0,
+          "error_before": 1200.0,
           "error_after": 1200.0,
           "solved": false
         }
@@ -30695,7 +30695,7 @@
       "is_correct": true,
       "rolling_mae_npr": 1190.0,
       "cumulative_accuracy_pct": 75.9,
-      "confidence_score": 71.75,
+      "confidence_score": 71.79,
       "rewind_triggered": false,
       "rewinds": []
     },
@@ -30713,7 +30713,7 @@
       "is_correct": false,
       "rolling_mae_npr": 1155.0,
       "cumulative_accuracy_pct": 75.8,
-      "confidence_score": 69.04,
+      "confidence_score": 69.05,
       "rewind_triggered": true,
       "rewinds": [
         {
@@ -30730,9 +30730,9 @@
             }
           ],
           "pred_before": 307700.0,
-          "pred_after": 307800.0,
+          "pred_after": 307700.0,
           "error_before": 900.0,
-          "error_after": 1000.0,
+          "error_after": 900.0,
           "solved": false
         },
         {
@@ -30748,9 +30748,9 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 307800.0,
+          "pred_before": 307700.0,
           "pred_after": 307700.0,
-          "error_before": 1000.0,
+          "error_before": 900.0,
           "error_after": 900.0,
           "solved": false
         },
@@ -30789,7 +30789,7 @@
       "is_correct": true,
       "rolling_mae_npr": 1140.0,
       "cumulative_accuracy_pct": 75.83,
-      "confidence_score": 97.57,
+      "confidence_score": 97.61,
       "rewind_triggered": false,
       "rewinds": []
     },
@@ -30799,13 +30799,13 @@
       "remaining_days": 80,
       "train_window_span": "2023-05-31 \u2192 2026-08-19",
       "date": "2026-08-20",
-      "predicted_price": 312400.0,
+      "predicted_price": 312300.0,
       "actual_price": 313400.0,
-      "error_npr": -1000.0,
+      "error_npr": -1100.0,
       "ratio_direction": "INCREASE",
-      "rate_pct": 2.73,
+      "rate_pct": 2.7,
       "is_correct": true,
-      "rolling_mae_npr": 1155.0,
+      "rolling_mae_npr": 1160.0,
       "cumulative_accuracy_pct": 75.86,
       "confidence_score": 98.5,
       "rewind_triggered": true,
@@ -30824,9 +30824,9 @@
             }
           ],
           "pred_before": 312300.0,
-          "pred_after": 312400.0,
+          "pred_after": 312300.0,
           "error_before": -1100.0,
-          "error_after": -1000.0,
+          "error_after": -1100.0,
           "solved": false
         },
         {
@@ -30842,9 +30842,9 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 312400.0,
+          "pred_before": 312300.0,
           "pred_after": 312300.0,
-          "error_before": -1000.0,
+          "error_before": -1100.0,
           "error_after": -1100.0,
           "solved": false
         },
@@ -30862,9 +30862,9 @@
             }
           ],
           "pred_before": 312300.0,
-          "pred_after": 312400.0,
+          "pred_after": 312300.0,
           "error_before": -1100.0,
-          "error_after": -1000.0,
+          "error_after": -1100.0,
           "solved": false
         }
       ]
@@ -30881,9 +30881,9 @@
       "ratio_direction": "INCREASE",
       "rate_pct": 0.73,
       "is_correct": true,
-      "rolling_mae_npr": 1155.0,
+      "rolling_mae_npr": 1160.0,
       "cumulative_accuracy_pct": 75.9,
-      "confidence_score": 94.97,
+      "confidence_score": 94.9,
       "rewind_triggered": true,
       "rewinds": [
         {
@@ -30957,7 +30957,7 @@
       "ratio_direction": "INCREASE",
       "rate_pct": 1.39,
       "is_correct": true,
-      "rolling_mae_npr": 1160.0,
+      "rolling_mae_npr": 1165.0,
       "cumulative_accuracy_pct": 75.93,
       "confidence_score": 98.5,
       "rewind_triggered": true,
@@ -30975,9 +30975,9 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 321100.0,
+          "pred_before": 321200.0,
           "pred_after": 321100.0,
-          "error_before": 1600.0,
+          "error_before": 1700.0,
           "error_after": 1600.0,
           "solved": false
         },
@@ -30995,9 +30995,9 @@
             }
           ],
           "pred_before": 321100.0,
-          "pred_after": 321000.0,
+          "pred_after": 321100.0,
           "error_before": 1600.0,
-          "error_after": 1500.0,
+          "error_after": 1600.0,
           "solved": false
         },
         {
@@ -31013,9 +31013,9 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 321000.0,
+          "pred_before": 321100.0,
           "pred_after": 321100.0,
-          "error_before": 1500.0,
+          "error_before": 1600.0,
           "error_after": 1600.0,
           "solved": false
         }
@@ -31027,15 +31027,15 @@
       "remaining_days": 77,
       "train_window_span": "2023-05-31 \u2192 2026-08-23",
       "date": "2026-08-24",
-      "predicted_price": 320300.0,
+      "predicted_price": 320400.0,
       "actual_price": 322700.0,
-      "error_npr": -2400.0,
+      "error_npr": -2300.0,
       "ratio_direction": "INCREASE",
-      "rate_pct": 0.25,
+      "rate_pct": 0.28,
       "is_correct": true,
       "rolling_mae_npr": 1205.0,
       "cumulative_accuracy_pct": 75.96,
-      "confidence_score": 65.87,
+      "confidence_score": 68.84,
       "rewind_triggered": true,
       "rewinds": [
         {
@@ -31052,9 +31052,9 @@
             }
           ],
           "pred_before": 320400.0,
-          "pred_after": 320500.0,
+          "pred_after": 320400.0,
           "error_before": -2300.0,
-          "error_after": -2200.0,
+          "error_after": -2300.0,
           "solved": false
         },
         {
@@ -31070,9 +31070,9 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 320500.0,
+          "pred_before": 320400.0,
           "pred_after": 320400.0,
-          "error_before": -2200.0,
+          "error_before": -2300.0,
           "error_after": -2300.0,
           "solved": false
         },
@@ -31090,9 +31090,9 @@
             }
           ],
           "pred_before": 320400.0,
-          "pred_after": 320300.0,
+          "pred_after": 320400.0,
           "error_before": -2300.0,
-          "error_after": -2400.0,
+          "error_after": -2300.0,
           "solved": false
         }
       ]
@@ -31121,15 +31121,15 @@
       "remaining_days": 75,
       "train_window_span": "2023-05-31 \u2192 2026-08-25",
       "date": "2026-08-26",
-      "predicted_price": 322500.0,
+      "predicted_price": 322600.0,
       "actual_price": 322100.0,
-      "error_npr": 400.0,
+      "error_npr": 500.0,
       "ratio_direction": "INCREASE",
-      "rate_pct": 0.09,
+      "rate_pct": 0.12,
       "is_correct": false,
-      "rolling_mae_npr": 1135.0,
+      "rolling_mae_npr": 1140.0,
       "cumulative_accuracy_pct": 75.89,
-      "confidence_score": 50.0,
+      "confidence_score": 53.2,
       "rewind_triggered": true,
       "rewinds": [
         {
@@ -31146,9 +31146,9 @@
             }
           ],
           "pred_before": 322500.0,
-          "pred_after": 322500.0,
+          "pred_after": 322700.0,
           "error_before": 400.0,
-          "error_after": 400.0,
+          "error_after": 600.0,
           "solved": false
         },
         {
@@ -31164,10 +31164,10 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 322500.0,
-          "pred_after": 322500.0,
-          "error_before": 400.0,
-          "error_after": 400.0,
+          "pred_before": 322700.0,
+          "pred_after": 322600.0,
+          "error_before": 600.0,
+          "error_after": 500.0,
           "solved": false
         },
         {
@@ -31183,10 +31183,10 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 322500.0,
-          "pred_after": 322500.0,
-          "error_before": 400.0,
-          "error_after": 400.0,
+          "pred_before": 322600.0,
+          "pred_after": 322600.0,
+          "error_before": 500.0,
+          "error_after": 500.0,
           "solved": false
         }
       ]
@@ -31203,9 +31203,9 @@
       "ratio_direction": "DECREASE",
       "rate_pct": -0.31,
       "is_correct": true,
-      "rolling_mae_npr": 1130.0,
+      "rolling_mae_npr": 1135.0,
       "cumulative_accuracy_pct": 75.92,
-      "confidence_score": 71.31,
+      "confidence_score": 71.38,
       "rewind_triggered": false,
       "rewinds": []
     },
@@ -31215,21 +31215,40 @@
       "remaining_days": 73,
       "train_window_span": "2023-05-31 \u2192 2026-08-27",
       "date": "2026-08-28",
-      "predicted_price": 319700.0,
+      "predicted_price": 319600.0,
       "actual_price": 318500.0,
-      "error_npr": 1200.0,
+      "error_npr": 1100.0,
       "ratio_direction": "DECREASE",
-      "rate_pct": -0.37,
+      "rate_pct": -0.41,
       "is_correct": true,
       "rolling_mae_npr": 1165.0,
       "cumulative_accuracy_pct": 75.96,
-      "confidence_score": 76.5,
+      "confidence_score": 78.95,
       "rewind_triggered": true,
       "rewinds": [
         {
           "step_day_index": 911,
           "target_date": "2026-08-28",
           "attempt_number": 1,
+          "rewound_to_date": "2026-08-12",
+          "corrected_rows": [
+            {
+              "row_date": "2026-08-12",
+              "anomaly_reason": "High residual leverage / regime outlier",
+              "weight_before": 0.0,
+              "weight_after": 0.0
+            }
+          ],
+          "pred_before": 319500.0,
+          "pred_after": 319500.0,
+          "error_before": 1000.0,
+          "error_after": 1000.0,
+          "solved": false
+        },
+        {
+          "step_day_index": 911,
+          "target_date": "2026-08-28",
+          "attempt_number": 2,
           "rewound_to_date": "2026-08-12",
           "corrected_rows": [
             {
@@ -31248,25 +31267,6 @@
         {
           "step_day_index": 911,
           "target_date": "2026-08-28",
-          "attempt_number": 2,
-          "rewound_to_date": "2026-08-12",
-          "corrected_rows": [
-            {
-              "row_date": "2026-08-12",
-              "anomaly_reason": "High residual leverage / regime outlier",
-              "weight_before": 0.0,
-              "weight_after": 0.0
-            }
-          ],
-          "pred_before": 319600.0,
-          "pred_after": 319700.0,
-          "error_before": 1100.0,
-          "error_after": 1200.0,
-          "solved": false
-        },
-        {
-          "step_day_index": 911,
-          "target_date": "2026-08-28",
           "attempt_number": 3,
           "rewound_to_date": "2026-08-12",
           "corrected_rows": [
@@ -31277,10 +31277,10 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 319700.0,
-          "pred_after": 319700.0,
-          "error_before": 1200.0,
-          "error_after": 1200.0,
+          "pred_before": 319600.0,
+          "pred_after": 319600.0,
+          "error_before": 1100.0,
+          "error_after": 1100.0,
           "solved": false
         }
       ]
@@ -31291,13 +31291,13 @@
       "remaining_days": 72,
       "train_window_span": "2023-05-31 \u2192 2026-08-28",
       "date": "2026-08-30",
-      "predicted_price": 310100.0,
+      "predicted_price": 311900.0,
       "actual_price": 309000.0,
-      "error_npr": 1100.0,
+      "error_npr": 2900.0,
       "ratio_direction": "DECREASE",
-      "rate_pct": -2.64,
+      "rate_pct": -2.07,
       "is_correct": true,
-      "rolling_mae_npr": 1170.0,
+      "rolling_mae_npr": 1260.0,
       "cumulative_accuracy_pct": 75.99,
       "confidence_score": 98.5,
       "rewind_triggered": true,
@@ -31315,10 +31315,10 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 310300.0,
-          "pred_after": 310300.0,
-          "error_before": 1300.0,
-          "error_after": 1300.0,
+          "pred_before": 312000.0,
+          "pred_after": 312000.0,
+          "error_before": 3000.0,
+          "error_after": 3000.0,
           "solved": false
         },
         {
@@ -31334,10 +31334,10 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 310300.0,
-          "pred_after": 310300.0,
-          "error_before": 1300.0,
-          "error_after": 1300.0,
+          "pred_before": 312000.0,
+          "pred_after": 312000.0,
+          "error_before": 3000.0,
+          "error_after": 3000.0,
           "solved": false
         },
         {
@@ -31353,10 +31353,10 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 310300.0,
-          "pred_after": 310100.0,
-          "error_before": 1300.0,
-          "error_after": 1100.0,
+          "pred_before": 312000.0,
+          "pred_after": 311900.0,
+          "error_before": 3000.0,
+          "error_after": 2900.0,
           "solved": false
         }
       ]
@@ -31367,15 +31367,15 @@
       "remaining_days": 71,
       "train_window_span": "2023-05-31 \u2192 2026-08-30",
       "date": "2026-08-31",
-      "predicted_price": 307300.0,
+      "predicted_price": 305800.0,
       "actual_price": 306600.0,
-      "error_npr": 700.0,
+      "error_npr": -800.0,
       "ratio_direction": "DECREASE",
-      "rate_pct": -0.55,
+      "rate_pct": -1.04,
       "is_correct": true,
-      "rolling_mae_npr": 1150.0,
+      "rolling_mae_npr": 1245.0,
       "cumulative_accuracy_pct": 76.02,
-      "confidence_score": 87.0,
+      "confidence_score": 98.5,
       "rewind_triggered": false,
       "rewinds": []
     },
@@ -31391,9 +31391,9 @@
       "ratio_direction": "DECREASE",
       "rate_pct": -0.26,
       "is_correct": true,
-      "rolling_mae_npr": 1075.0,
+      "rolling_mae_npr": 1170.0,
       "cumulative_accuracy_pct": 76.05,
-      "confidence_score": 65.53,
+      "confidence_score": 65.11,
       "rewind_triggered": false,
       "rewinds": []
     },
@@ -31409,7 +31409,7 @@
       "ratio_direction": "DECREASE",
       "rate_pct": -2.55,
       "is_correct": true,
-      "rolling_mae_npr": 1050.0,
+      "rolling_mae_npr": 1145.0,
       "cumulative_accuracy_pct": 76.09,
       "confidence_score": 98.5,
       "rewind_triggered": true,
@@ -31427,10 +31427,10 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 298300.0,
-          "pred_after": 298300.0,
-          "error_before": 1000.0,
-          "error_after": 1000.0,
+          "pred_before": 298400.0,
+          "pred_after": 298400.0,
+          "error_before": 1100.0,
+          "error_after": 1100.0,
           "solved": false
         },
         {
@@ -31446,10 +31446,10 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 298300.0,
-          "pred_after": 298200.0,
-          "error_before": 1000.0,
-          "error_after": 900.0,
+          "pred_before": 298400.0,
+          "pred_after": 298300.0,
+          "error_before": 1100.0,
+          "error_after": 1000.0,
           "solved": false
         },
         {
@@ -31465,9 +31465,9 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 298200.0,
+          "pred_before": 298300.0,
           "pred_after": 298300.0,
-          "error_before": 900.0,
+          "error_before": 1000.0,
           "error_after": 1000.0,
           "solved": false
         }
@@ -31485,7 +31485,7 @@
       "ratio_direction": "INCREASE",
       "rate_pct": 2.52,
       "is_correct": true,
-      "rolling_mae_npr": 980.0,
+      "rolling_mae_npr": 1075.0,
       "cumulative_accuracy_pct": 76.12,
       "confidence_score": 98.5,
       "rewind_triggered": false,
@@ -31503,9 +31503,9 @@
       "ratio_direction": "INCREASE",
       "rate_pct": 0.23,
       "is_correct": true,
-      "rolling_mae_npr": 820.0,
+      "rolling_mae_npr": 915.0,
       "cumulative_accuracy_pct": 76.15,
-      "confidence_score": 62.58,
+      "confidence_score": 62.2,
       "rewind_triggered": true,
       "rewinds": [
         {
@@ -31521,9 +31521,9 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 305700.0,
+          "pred_before": 305600.0,
           "pred_after": 305600.0,
-          "error_before": -1700.0,
+          "error_before": -1800.0,
           "error_after": -1800.0,
           "solved": false
         },
@@ -31579,9 +31579,9 @@
       "ratio_direction": "DECREASE",
       "rate_pct": -0.78,
       "is_correct": true,
-      "rolling_mae_npr": 830.0,
+      "rolling_mae_npr": 925.0,
       "cumulative_accuracy_pct": 76.18,
-      "confidence_score": 95.47,
+      "confidence_score": 94.97,
       "rewind_triggered": false,
       "rewinds": []
     },
@@ -31597,9 +31597,9 @@
       "ratio_direction": "UNCHANGED",
       "rate_pct": 0.03,
       "is_correct": false,
-      "rolling_mae_npr": 895.0,
+      "rolling_mae_npr": 990.0,
       "cumulative_accuracy_pct": 76.08,
-      "confidence_score": 20.19,
+      "confidence_score": 19.79,
       "rewind_triggered": true,
       "rewinds": [
         {
@@ -31667,15 +31667,15 @@
       "remaining_days": 64,
       "train_window_span": "2023-05-31 \u2192 2026-09-07",
       "date": "2026-09-08",
-      "predicted_price": 302500.0,
+      "predicted_price": 302400.0,
       "actual_price": 305400.0,
-      "error_npr": -2900.0,
+      "error_npr": -3000.0,
       "ratio_direction": "INCREASE",
-      "rate_pct": 0.2,
+      "rate_pct": 0.17,
       "is_correct": true,
-      "rolling_mae_npr": 1020.0,
+      "rolling_mae_npr": 1120.0,
       "cumulative_accuracy_pct": 76.11,
-      "confidence_score": 59.65,
+      "confidence_score": 56.47,
       "rewind_triggered": true,
       "rewinds": [
         {
@@ -31692,9 +31692,9 @@
             }
           ],
           "pred_before": 302600.0,
-          "pred_after": 302500.0,
+          "pred_after": 302700.0,
           "error_before": -2800.0,
-          "error_after": -2900.0,
+          "error_after": -2700.0,
           "solved": false
         },
         {
@@ -31710,9 +31710,9 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 302500.0,
+          "pred_before": 302700.0,
           "pred_after": 302500.0,
-          "error_before": -2900.0,
+          "error_before": -2700.0,
           "error_after": -2900.0,
           "solved": false
         },
@@ -31730,9 +31730,9 @@
             }
           ],
           "pred_before": 302500.0,
-          "pred_after": 302500.0,
+          "pred_after": 302400.0,
           "error_before": -2900.0,
-          "error_after": -2900.0,
+          "error_after": -3000.0,
           "solved": false
         }
       ]
@@ -31749,15 +31749,34 @@
       "ratio_direction": "DECREASE",
       "rate_pct": -0.72,
       "is_correct": true,
-      "rolling_mae_npr": 1030.0,
+      "rolling_mae_npr": 1130.0,
       "cumulative_accuracy_pct": 76.15,
-      "confidence_score": 93.7,
+      "confidence_score": 93.48,
       "rewind_triggered": true,
       "rewinds": [
         {
           "step_day_index": 921,
           "target_date": "2026-09-09",
           "attempt_number": 1,
+          "rewound_to_date": "2026-08-12",
+          "corrected_rows": [
+            {
+              "row_date": "2026-08-12",
+              "anomaly_reason": "High residual leverage / regime outlier",
+              "weight_before": 0.0,
+              "weight_after": 0.0
+            }
+          ],
+          "pred_before": 303300.0,
+          "pred_after": 303300.0,
+          "error_before": 900.0,
+          "error_after": 900.0,
+          "solved": false
+        },
+        {
+          "step_day_index": 921,
+          "target_date": "2026-09-09",
+          "attempt_number": 2,
           "rewound_to_date": "2026-08-12",
           "corrected_rows": [
             {
@@ -31781,15 +31800,15 @@
       "remaining_days": 62,
       "train_window_span": "2023-05-31 \u2192 2026-09-09",
       "date": "2026-09-10",
-      "predicted_price": 304700.0,
+      "predicted_price": 304800.0,
       "actual_price": 305800.0,
-      "error_npr": -1100.0,
+      "error_npr": -1000.0,
       "ratio_direction": "INCREASE",
-      "rate_pct": 0.76,
+      "rate_pct": 0.79,
       "is_correct": true,
-      "rolling_mae_npr": 1040.0,
+      "rolling_mae_npr": 1135.0,
       "cumulative_accuracy_pct": 76.18,
-      "confidence_score": 96.07,
+      "confidence_score": 96.44,
       "rewind_triggered": true,
       "rewinds": [
         {
@@ -31806,9 +31825,9 @@
             }
           ],
           "pred_before": 304700.0,
-          "pred_after": 304800.0,
+          "pred_after": 304700.0,
           "error_before": -1100.0,
-          "error_after": -1000.0,
+          "error_after": -1100.0,
           "solved": false
         },
         {
@@ -31824,9 +31843,9 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 304800.0,
+          "pred_before": 304700.0,
           "pred_after": 304700.0,
-          "error_before": -1000.0,
+          "error_before": -1100.0,
           "error_after": -1100.0,
           "solved": false
         },
@@ -31844,9 +31863,9 @@
             }
           ],
           "pred_before": 304700.0,
-          "pred_after": 304700.0,
+          "pred_after": 304800.0,
           "error_before": -1100.0,
-          "error_after": -1100.0,
+          "error_after": -1000.0,
           "solved": false
         }
       ]
@@ -31863,7 +31882,7 @@
       "ratio_direction": "DECREASE",
       "rate_pct": -1.24,
       "is_correct": true,
-      "rolling_mae_npr": 1090.0,
+      "rolling_mae_npr": 1185.0,
       "cumulative_accuracy_pct": 76.21,
       "confidence_score": 98.5,
       "rewind_triggered": true,
@@ -31882,9 +31901,9 @@
             }
           ],
           "pred_before": 302000.0,
-          "pred_after": 302000.0,
+          "pred_after": 301900.0,
           "error_before": 1000.0,
-          "error_after": 1000.0,
+          "error_after": 900.0,
           "solved": false
         },
         {
@@ -31900,10 +31919,10 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 302000.0,
-          "pred_after": 302000.0,
-          "error_before": 1000.0,
-          "error_after": 1000.0,
+          "pred_before": 301900.0,
+          "pred_after": 301900.0,
+          "error_before": 900.0,
+          "error_after": 900.0,
           "solved": false
         },
         {
@@ -31919,9 +31938,9 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 302000.0,
+          "pred_before": 301900.0,
           "pred_after": 302000.0,
-          "error_before": 1000.0,
+          "error_before": 900.0,
           "error_after": 1000.0,
           "solved": false
         }
@@ -31933,15 +31952,15 @@
       "remaining_days": 60,
       "train_window_span": "2023-05-31 \u2192 2026-09-11",
       "date": "2026-09-13",
-      "predicted_price": 303400.0,
+      "predicted_price": 303500.0,
       "actual_price": 302200.0,
-      "error_npr": 1200.0,
+      "error_npr": 1300.0,
       "ratio_direction": "INCREASE",
-      "rate_pct": 0.8,
+      "rate_pct": 0.83,
       "is_correct": true,
-      "rolling_mae_npr": 1100.0,
+      "rolling_mae_npr": 1195.0,
       "cumulative_accuracy_pct": 76.24,
-      "confidence_score": 97.36,
+      "confidence_score": 97.59,
       "rewind_triggered": true,
       "rewinds": [
         {
@@ -31957,9 +31976,9 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 303400.0,
+          "pred_before": 303500.0,
           "pred_after": 303500.0,
-          "error_before": 1200.0,
+          "error_before": 1300.0,
           "error_after": 1300.0,
           "solved": false
         },
@@ -31977,9 +31996,9 @@
             }
           ],
           "pred_before": 303500.0,
-          "pred_after": 303400.0,
+          "pred_after": 303500.0,
           "error_before": 1300.0,
-          "error_after": 1200.0,
+          "error_after": 1300.0,
           "solved": false
         },
         {
@@ -31995,10 +32014,10 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 303400.0,
-          "pred_after": 303400.0,
-          "error_before": 1200.0,
-          "error_after": 1200.0,
+          "pred_before": 303500.0,
+          "pred_after": 303500.0,
+          "error_before": 1300.0,
+          "error_after": 1300.0,
           "solved": false
         }
       ]
@@ -32009,15 +32028,15 @@
       "remaining_days": 59,
       "train_window_span": "2023-05-31 \u2192 2026-09-13",
       "date": "2026-09-14",
-      "predicted_price": 299500.0,
+      "predicted_price": 299600.0,
       "actual_price": 301000.0,
-      "error_npr": -1500.0,
+      "error_npr": -1400.0,
       "ratio_direction": "DECREASE",
-      "rate_pct": -0.89,
+      "rate_pct": -0.86,
       "is_correct": true,
-      "rolling_mae_npr": 1125.0,
+      "rolling_mae_npr": 1215.0,
       "cumulative_accuracy_pct": 76.27,
-      "confidence_score": 98.5,
+      "confidence_score": 98.09,
       "rewind_triggered": true,
       "rewinds": [
         {
@@ -32033,10 +32052,10 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 299400.0,
-          "pred_after": 299400.0,
-          "error_before": -1600.0,
-          "error_after": -1600.0,
+          "pred_before": 299700.0,
+          "pred_after": 299700.0,
+          "error_before": -1300.0,
+          "error_after": -1300.0,
           "solved": false
         },
         {
@@ -32052,10 +32071,10 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 299400.0,
-          "pred_after": 299500.0,
-          "error_before": -1600.0,
-          "error_after": -1500.0,
+          "pred_before": 299700.0,
+          "pred_after": 299600.0,
+          "error_before": -1300.0,
+          "error_after": -1400.0,
           "solved": false
         },
         {
@@ -32071,10 +32090,10 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 299500.0,
-          "pred_after": 299500.0,
-          "error_before": -1500.0,
-          "error_after": -1500.0,
+          "pred_before": 299600.0,
+          "pred_after": 299600.0,
+          "error_before": -1400.0,
+          "error_after": -1400.0,
           "solved": false
         }
       ]
@@ -32091,9 +32110,9 @@
       "ratio_direction": "DECREASE",
       "rate_pct": -0.47,
       "is_correct": true,
-      "rolling_mae_npr": 1070.0,
+      "rolling_mae_npr": 1160.0,
       "cumulative_accuracy_pct": 76.31,
-      "confidence_score": 84.58,
+      "confidence_score": 84.01,
       "rewind_triggered": false,
       "rewinds": []
     },
@@ -32109,9 +32128,9 @@
       "ratio_direction": "INCREASE",
       "rate_pct": 0.73,
       "is_correct": true,
-      "rolling_mae_npr": 975.0,
+      "rolling_mae_npr": 1070.0,
       "cumulative_accuracy_pct": 76.34,
-      "confidence_score": 96.28,
+      "confidence_score": 95.86,
       "rewind_triggered": false,
       "rewinds": []
     },
@@ -32121,15 +32140,15 @@
       "remaining_days": 56,
       "train_window_span": "2023-05-31 \u2192 2026-09-16",
       "date": "2026-09-17",
-      "predicted_price": 300200.0,
+      "predicted_price": 300300.0,
       "actual_price": 299500.0,
-      "error_npr": 700.0,
+      "error_npr": 800.0,
       "ratio_direction": "DECREASE",
-      "rate_pct": -0.53,
+      "rate_pct": -0.5,
       "is_correct": true,
-      "rolling_mae_npr": 1010.0,
+      "rolling_mae_npr": 1110.0,
       "cumulative_accuracy_pct": 76.37,
-      "confidence_score": 89.32,
+      "confidence_score": 86.55,
       "rewind_triggered": false,
       "rewinds": []
     },
@@ -32139,13 +32158,13 @@
       "remaining_days": 55,
       "train_window_span": "2023-05-31 \u2192 2026-09-17",
       "date": "2026-09-18",
-      "predicted_price": 302600.0,
+      "predicted_price": 302700.0,
       "actual_price": 303100.0,
-      "error_npr": -500.0,
+      "error_npr": -400.0,
       "ratio_direction": "INCREASE",
-      "rate_pct": 1.04,
+      "rate_pct": 1.07,
       "is_correct": true,
-      "rolling_mae_npr": 1015.0,
+      "rolling_mae_npr": 1105.0,
       "cumulative_accuracy_pct": 76.4,
       "confidence_score": 98.5,
       "rewind_triggered": false,
@@ -32157,15 +32176,15 @@
       "remaining_days": 54,
       "train_window_span": "2023-05-31 \u2192 2026-09-18",
       "date": "2026-09-20",
-      "predicted_price": 304700.0,
+      "predicted_price": 304900.0,
       "actual_price": 305200.0,
-      "error_npr": -500.0,
+      "error_npr": -300.0,
       "ratio_direction": "INCREASE",
-      "rate_pct": 0.53,
+      "rate_pct": 0.59,
       "is_correct": true,
-      "rolling_mae_npr": 1030.0,
+      "rolling_mae_npr": 1110.0,
       "cumulative_accuracy_pct": 76.43,
-      "confidence_score": 89.01,
+      "confidence_score": 91.32,
       "rewind_triggered": false,
       "rewinds": []
     },
@@ -32181,9 +32200,9 @@
       "ratio_direction": "DECREASE",
       "rate_pct": -0.66,
       "is_correct": true,
-      "rolling_mae_npr": 1005.0,
+      "rolling_mae_npr": 1090.0,
       "cumulative_accuracy_pct": 76.46,
-      "confidence_score": 94.72,
+      "confidence_score": 94.17,
       "rewind_triggered": false,
       "rewinds": []
     },
@@ -32193,15 +32212,15 @@
       "remaining_days": 52,
       "train_window_span": "2023-05-31 \u2192 2026-09-21",
       "date": "2026-09-22",
-      "predicted_price": 302800.0,
+      "predicted_price": 302700.0,
       "actual_price": 302200.0,
-      "error_npr": 600.0,
+      "error_npr": 500.0,
       "ratio_direction": "DECREASE",
-      "rate_pct": -0.36,
+      "rate_pct": -0.39,
       "is_correct": true,
-      "rolling_mae_npr": 980.0,
+      "rolling_mae_npr": 970.0,
       "cumulative_accuracy_pct": 76.49,
-      "confidence_score": 77.5,
+      "confidence_score": 79.67,
       "rewind_triggered": false,
       "rewinds": []
     },
@@ -32217,9 +32236,9 @@
       "ratio_direction": "DECREASE",
       "rate_pct": -0.26,
       "is_correct": false,
-      "rolling_mae_npr": 990.0,
+      "rolling_mae_npr": 975.0,
       "cumulative_accuracy_pct": 76.39,
-      "confidence_score": 67.92,
+      "confidence_score": 67.6,
       "rewind_triggered": true,
       "rewinds": [
         {
@@ -32293,7 +32312,7 @@
       "ratio_direction": "DECREASE",
       "rate_pct": -0.93,
       "is_correct": true,
-      "rolling_mae_npr": 995.0,
+      "rolling_mae_npr": 980.0,
       "cumulative_accuracy_pct": 76.42,
       "confidence_score": 98.5,
       "rewind_triggered": false,
@@ -32311,9 +32330,9 @@
       "ratio_direction": "DECREASE",
       "rate_pct": -0.43,
       "is_correct": true,
-      "rolling_mae_npr": 985.0,
+      "rolling_mae_npr": 970.0,
       "cumulative_accuracy_pct": 76.46,
-      "confidence_score": 82.3,
+      "confidence_score": 81.69,
       "rewind_triggered": false,
       "rewinds": []
     },
@@ -32329,11 +32348,50 @@
       "ratio_direction": "INCREASE",
       "rate_pct": 0.5,
       "is_correct": true,
-      "rolling_mae_npr": 1020.0,
+      "rolling_mae_npr": 1005.0,
       "cumulative_accuracy_pct": 76.49,
-      "confidence_score": 86.8,
-      "rewind_triggered": false,
-      "rewinds": []
+      "confidence_score": 86.43,
+      "rewind_triggered": true,
+      "rewinds": [
+        {
+          "step_day_index": 936,
+          "target_date": "2026-09-27",
+          "attempt_number": 1,
+          "rewound_to_date": "2026-09-07",
+          "corrected_rows": [
+            {
+              "row_date": "2026-09-07",
+              "anomaly_reason": "High residual leverage / regime outlier",
+              "weight_before": 0.0093,
+              "weight_after": 0.0014
+            }
+          ],
+          "pred_before": 300200.0,
+          "pred_after": 300200.0,
+          "error_before": 900.0,
+          "error_after": 900.0,
+          "solved": false
+        },
+        {
+          "step_day_index": 936,
+          "target_date": "2026-09-27",
+          "attempt_number": 2,
+          "rewound_to_date": "2026-09-07",
+          "corrected_rows": [
+            {
+              "row_date": "2026-09-07",
+              "anomaly_reason": "High residual leverage / regime outlier",
+              "weight_before": 0.0014,
+              "weight_after": 0.0002
+            }
+          ],
+          "pred_before": 300200.0,
+          "pred_after": 300100.0,
+          "error_before": 900.0,
+          "error_after": 800.0,
+          "solved": true
+        }
+      ]
     },
     {
       "current_day_index": 937,
@@ -32347,7 +32405,7 @@
       "ratio_direction": "DECREASE",
       "rate_pct": -1.77,
       "is_correct": true,
-      "rolling_mae_npr": 945.0,
+      "rolling_mae_npr": 930.0,
       "cumulative_accuracy_pct": 76.52,
       "confidence_score": 98.5,
       "rewind_triggered": false,
@@ -32365,7 +32423,7 @@
       "ratio_direction": "DECREASE",
       "rate_pct": -1.19,
       "is_correct": true,
-      "rolling_mae_npr": 925.0,
+      "rolling_mae_npr": 910.0,
       "cumulative_accuracy_pct": 76.55,
       "confidence_score": 98.5,
       "rewind_triggered": false,
@@ -32377,13 +32435,13 @@
       "remaining_days": 45,
       "train_window_span": "2023-05-31 \u2192 2026-09-29",
       "date": "2026-09-30",
-      "predicted_price": 293800.0,
+      "predicted_price": 293900.0,
       "actual_price": 293300.0,
-      "error_npr": 500.0,
+      "error_npr": 600.0,
       "ratio_direction": "INCREASE",
-      "rate_pct": 1.14,
+      "rate_pct": 1.17,
       "is_correct": true,
-      "rolling_mae_npr": 825.0,
+      "rolling_mae_npr": 815.0,
       "cumulative_accuracy_pct": 76.58,
       "confidence_score": 98.5,
       "rewind_triggered": false,
@@ -32401,9 +32459,9 @@
       "ratio_direction": "UNCHANGED",
       "rate_pct": -0.07,
       "is_correct": true,
-      "rolling_mae_npr": 690.0,
+      "rolling_mae_npr": 675.0,
       "cumulative_accuracy_pct": 76.61,
-      "confidence_score": 22.29,
+      "confidence_score": 21.91,
       "rewind_triggered": false,
       "rewinds": []
     },
@@ -32419,9 +32477,9 @@
       "ratio_direction": "INCREASE",
       "rate_pct": 0.58,
       "is_correct": true,
-      "rolling_mae_npr": 660.0,
+      "rolling_mae_npr": 645.0,
       "cumulative_accuracy_pct": 76.64,
-      "confidence_score": 91.11,
+      "confidence_score": 90.65,
       "rewind_triggered": false,
       "rewinds": []
     },
@@ -32431,13 +32489,13 @@
       "remaining_days": 42,
       "train_window_span": "2023-05-31 \u2192 2026-10-02",
       "date": "2026-10-04",
-      "predicted_price": 291800.0,
+      "predicted_price": 291900.0,
       "actual_price": 291900.0,
-      "error_npr": -100.0,
+      "error_npr": 0.0,
       "ratio_direction": "DECREASE",
-      "rate_pct": -1.02,
+      "rate_pct": -0.98,
       "is_correct": true,
-      "rolling_mae_npr": 610.0,
+      "rolling_mae_npr": 595.0,
       "cumulative_accuracy_pct": 76.67,
       "confidence_score": 98.5,
       "rewind_triggered": false,
@@ -32449,37 +32507,17 @@
       "remaining_days": 41,
       "train_window_span": "2023-05-31 \u2192 2026-10-04",
       "date": "2026-10-05",
-      "predicted_price": 291600.0,
+      "predicted_price": 291500.0,
       "actual_price": 291500.0,
-      "error_npr": 100.0,
+      "error_npr": 0.0,
       "ratio_direction": "DECREASE",
-      "rate_pct": -0.1,
+      "rate_pct": -0.14,
       "is_correct": true,
-      "rolling_mae_npr": 565.0,
+      "rolling_mae_npr": 545.0,
       "cumulative_accuracy_pct": 76.7,
-      "confidence_score": 50.0,
-      "rewind_triggered": true,
-      "rewinds": [
-        {
-          "step_day_index": 943,
-          "target_date": "2026-10-05",
-          "attempt_number": 1,
-          "rewound_to_date": "2026-09-07",
-          "corrected_rows": [
-            {
-              "row_date": "2026-09-07",
-              "anomaly_reason": "High residual leverage / regime outlier",
-              "weight_before": 0.0093,
-              "weight_after": 0.0014
-            }
-          ],
-          "pred_before": 291700.0,
-          "pred_after": 291600.0,
-          "error_before": 200.0,
-          "error_after": 100.0,
-          "solved": true
-        }
-      ]
+      "confidence_score": 53.79,
+      "rewind_triggered": false,
+      "rewinds": []
     },
     {
       "current_day_index": 944,
@@ -32493,9 +32531,9 @@
       "ratio_direction": "DECREASE",
       "rate_pct": -0.27,
       "is_correct": false,
-      "rolling_mae_npr": 545.0,
+      "rolling_mae_npr": 520.0,
       "cumulative_accuracy_pct": 76.6,
-      "confidence_score": 68.75,
+      "confidence_score": 68.32,
       "rewind_triggered": true,
       "rewinds": [
         {
@@ -32507,13 +32545,13 @@
             {
               "row_date": "2026-09-07",
               "anomaly_reason": "High residual leverage / regime outlier",
-              "weight_before": 0.0014,
-              "weight_after": 0.0002
+              "weight_before": 0.0002,
+              "weight_after": 0.0
             }
           ],
-          "pred_before": 290600.0,
+          "pred_before": 290700.0,
           "pred_after": 290700.0,
-          "error_before": -900.0,
+          "error_before": -800.0,
           "error_after": -800.0,
           "solved": false
         },
@@ -32526,7 +32564,7 @@
             {
               "row_date": "2026-09-07",
               "anomaly_reason": "High residual leverage / regime outlier",
-              "weight_before": 0.0002,
+              "weight_before": 0.0,
               "weight_after": 0.0
             }
           ],
@@ -32569,9 +32607,9 @@
       "ratio_direction": "INCREASE",
       "rate_pct": 0.41,
       "is_correct": true,
-      "rolling_mae_npr": 490.0,
+      "rolling_mae_npr": 470.0,
       "cumulative_accuracy_pct": 76.63,
-      "confidence_score": 81.06,
+      "confidence_score": 80.45,
       "rewind_triggered": false,
       "rewinds": []
     },
@@ -32587,9 +32625,9 @@
       "ratio_direction": "INCREASE",
       "rate_pct": 0.27,
       "is_correct": true,
-      "rolling_mae_npr": 480.0,
+      "rolling_mae_npr": 460.0,
       "cumulative_accuracy_pct": 76.66,
-      "confidence_score": 68.83,
+      "confidence_score": 68.28,
       "rewind_triggered": false,
       "rewinds": []
     },
@@ -32605,7 +32643,7 @@
       "ratio_direction": "INCREASE",
       "rate_pct": 1.06,
       "is_correct": true,
-      "rolling_mae_npr": 465.0,
+      "rolling_mae_npr": 445.0,
       "cumulative_accuracy_pct": 76.69,
       "confidence_score": 98.5,
       "rewind_triggered": false,
@@ -32617,15 +32655,15 @@
       "remaining_days": 36,
       "train_window_span": "2023-05-31 \u2192 2026-10-09",
       "date": "2026-10-11",
-      "predicted_price": 296600.0,
+      "predicted_price": 296700.0,
       "actual_price": 296500.0,
-      "error_npr": 100.0,
+      "error_npr": 200.0,
       "ratio_direction": "INCREASE",
-      "rate_pct": 0.3,
+      "rate_pct": 0.34,
       "is_correct": true,
-      "rolling_mae_npr": 435.0,
+      "rolling_mae_npr": 415.0,
       "cumulative_accuracy_pct": 76.72,
-      "confidence_score": 72.24,
+      "confidence_score": 75.22,
       "rewind_triggered": false,
       "rewinds": []
     },
@@ -32641,9 +32679,9 @@
       "ratio_direction": "INCREASE",
       "rate_pct": 0.13,
       "is_correct": false,
-      "rolling_mae_npr": 535.0,
+      "rolling_mae_npr": 520.0,
       "cumulative_accuracy_pct": 76.62,
-      "confidence_score": 54.0,
+      "confidence_score": 53.93,
       "rewind_triggered": true,
       "rewinds": [
         {
@@ -32659,10 +32697,10 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 297000.0,
-          "pred_after": 296900.0,
-          "error_before": 2600.0,
-          "error_after": 2500.0,
+          "pred_before": 297100.0,
+          "pred_after": 297100.0,
+          "error_before": 2700.0,
+          "error_after": 2700.0,
           "solved": false
         },
         {
@@ -32678,10 +32716,10 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 296900.0,
-          "pred_after": 296900.0,
-          "error_before": 2500.0,
-          "error_after": 2500.0,
+          "pred_before": 297100.0,
+          "pred_after": 297000.0,
+          "error_before": 2700.0,
+          "error_after": 2600.0,
           "solved": false
         },
         {
@@ -32697,9 +32735,9 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 296900.0,
+          "pred_before": 297000.0,
           "pred_after": 296900.0,
-          "error_before": 2500.0,
+          "error_before": 2600.0,
           "error_after": 2500.0,
           "solved": false
         }
@@ -32711,15 +32749,15 @@
       "remaining_days": 34,
       "train_window_span": "2023-05-31 \u2192 2026-10-12",
       "date": "2026-10-13",
-      "predicted_price": 292300.0,
+      "predicted_price": 292400.0,
       "actual_price": 292200.0,
-      "error_npr": 100.0,
+      "error_npr": 200.0,
       "ratio_direction": "DECREASE",
-      "rate_pct": -0.71,
+      "rate_pct": -0.68,
       "is_correct": true,
       "rolling_mae_npr": 515.0,
       "cumulative_accuracy_pct": 76.65,
-      "confidence_score": 95.92,
+      "confidence_score": 94.66,
       "rewind_triggered": false,
       "rewinds": []
     },
@@ -32729,13 +32767,13 @@
       "remaining_days": 33,
       "train_window_span": "2023-05-31 \u2192 2026-10-13",
       "date": "2026-10-14",
-      "predicted_price": 289200.0,
+      "predicted_price": 289100.0,
       "actual_price": 289500.0,
-      "error_npr": -300.0,
+      "error_npr": -400.0,
       "ratio_direction": "DECREASE",
-      "rate_pct": -1.03,
+      "rate_pct": -1.06,
       "is_correct": true,
-      "rolling_mae_npr": 495.0,
+      "rolling_mae_npr": 500.0,
       "cumulative_accuracy_pct": 76.68,
       "confidence_score": 98.5,
       "rewind_triggered": false,
@@ -32753,9 +32791,9 @@
       "ratio_direction": "DECREASE",
       "rate_pct": -0.55,
       "is_correct": true,
-      "rolling_mae_npr": 490.0,
+      "rolling_mae_npr": 500.0,
       "cumulative_accuracy_pct": 76.71,
-      "confidence_score": 89.46,
+      "confidence_score": 89.04,
       "rewind_triggered": false,
       "rewinds": []
     },
@@ -32765,15 +32803,15 @@
       "remaining_days": 31,
       "train_window_span": "2023-05-31 \u2192 2026-10-15",
       "date": "2026-10-16",
-      "predicted_price": 289600.0,
+      "predicted_price": 289500.0,
       "actual_price": 290100.0,
-      "error_npr": -500.0,
+      "error_npr": -600.0,
       "ratio_direction": "INCREASE",
-      "rate_pct": 0.42,
+      "rate_pct": 0.38,
       "is_correct": true,
-      "rolling_mae_npr": 470.0,
+      "rolling_mae_npr": 485.0,
       "cumulative_accuracy_pct": 76.74,
-      "confidence_score": 80.95,
+      "confidence_score": 77.96,
       "rewind_triggered": false,
       "rewinds": []
     },
@@ -32783,15 +32821,15 @@
       "remaining_days": 30,
       "train_window_span": "2023-05-31 \u2192 2026-10-16",
       "date": "2026-10-18",
-      "predicted_price": 288700.0,
+      "predicted_price": 288900.0,
       "actual_price": 289700.0,
-      "error_npr": -1000.0,
+      "error_npr": -800.0,
       "ratio_direction": "DECREASE",
-      "rate_pct": -0.48,
+      "rate_pct": -0.41,
       "is_correct": true,
-      "rolling_mae_npr": 500.0,
+      "rolling_mae_npr": 505.0,
       "cumulative_accuracy_pct": 76.77,
-      "confidence_score": 85.53,
+      "confidence_score": 80.25,
       "rewind_triggered": true,
       "rewinds": [
         {
@@ -32807,49 +32845,11 @@
               "weight_after": 0.15
             }
           ],
-          "pred_before": 288700.0,
-          "pred_after": 288700.0,
-          "error_before": -1000.0,
-          "error_after": -1000.0,
-          "solved": false
-        },
-        {
-          "step_day_index": 954,
-          "target_date": "2026-10-18",
-          "attempt_number": 2,
-          "rewound_to_date": "2026-10-12",
-          "corrected_rows": [
-            {
-              "row_date": "2026-10-12",
-              "anomaly_reason": "High residual leverage / regime outlier",
-              "weight_before": 0.15,
-              "weight_after": 0.0225
-            }
-          ],
-          "pred_before": 288700.0,
-          "pred_after": 288700.0,
-          "error_before": -1000.0,
-          "error_after": -1000.0,
-          "solved": false
-        },
-        {
-          "step_day_index": 954,
-          "target_date": "2026-10-18",
-          "attempt_number": 3,
-          "rewound_to_date": "2026-10-12",
-          "corrected_rows": [
-            {
-              "row_date": "2026-10-12",
-              "anomaly_reason": "High residual leverage / regime outlier",
-              "weight_before": 0.0225,
-              "weight_after": 0.0034
-            }
-          ],
-          "pred_before": 288700.0,
-          "pred_after": 288700.0,
-          "error_before": -1000.0,
-          "error_after": -1000.0,
-          "solved": false
+          "pred_before": 288800.0,
+          "pred_after": 288900.0,
+          "error_before": -900.0,
+          "error_after": -800.0,
+          "solved": true
         }
       ]
     },
@@ -32859,75 +32859,17 @@
       "remaining_days": 29,
       "train_window_span": "2023-05-31 \u2192 2026-10-18",
       "date": "2026-10-19",
-      "predicted_price": 291200.0,
+      "predicted_price": 290800.0,
       "actual_price": 290200.0,
-      "error_npr": 1000.0,
+      "error_npr": 600.0,
       "ratio_direction": "INCREASE",
-      "rate_pct": 0.52,
+      "rate_pct": 0.38,
       "is_correct": true,
-      "rolling_mae_npr": 510.0,
+      "rolling_mae_npr": 495.0,
       "cumulative_accuracy_pct": 76.8,
-      "confidence_score": 88.69,
-      "rewind_triggered": true,
-      "rewinds": [
-        {
-          "step_day_index": 955,
-          "target_date": "2026-10-19",
-          "attempt_number": 1,
-          "rewound_to_date": "2026-10-12",
-          "corrected_rows": [
-            {
-              "row_date": "2026-10-12",
-              "anomaly_reason": "High residual leverage / regime outlier",
-              "weight_before": 0.0034,
-              "weight_after": 0.0005
-            }
-          ],
-          "pred_before": 291200.0,
-          "pred_after": 291200.0,
-          "error_before": 1000.0,
-          "error_after": 1000.0,
-          "solved": false
-        },
-        {
-          "step_day_index": 955,
-          "target_date": "2026-10-19",
-          "attempt_number": 2,
-          "rewound_to_date": "2026-10-12",
-          "corrected_rows": [
-            {
-              "row_date": "2026-10-12",
-              "anomaly_reason": "High residual leverage / regime outlier",
-              "weight_before": 0.0005,
-              "weight_after": 0.0001
-            }
-          ],
-          "pred_before": 291200.0,
-          "pred_after": 291200.0,
-          "error_before": 1000.0,
-          "error_after": 1000.0,
-          "solved": false
-        },
-        {
-          "step_day_index": 955,
-          "target_date": "2026-10-19",
-          "attempt_number": 3,
-          "rewound_to_date": "2026-10-12",
-          "corrected_rows": [
-            {
-              "row_date": "2026-10-12",
-              "anomaly_reason": "High residual leverage / regime outlier",
-              "weight_before": 0.0001,
-              "weight_after": 0.0
-            }
-          ],
-          "pred_before": 291200.0,
-          "pred_after": 291200.0,
-          "error_before": 1000.0,
-          "error_after": 1000.0,
-          "solved": false
-        }
-      ]
+      "confidence_score": 78.74,
+      "rewind_triggered": false,
+      "rewinds": []
     },
     {
       "current_day_index": 956,
@@ -32941,7 +32883,7 @@
       "ratio_direction": "DECREASE",
       "rate_pct": -4.55,
       "is_correct": true,
-      "rolling_mae_npr": 545.0,
+      "rolling_mae_npr": 530.0,
       "cumulative_accuracy_pct": 76.83,
       "confidence_score": 98.5,
       "rewind_triggered": true,
@@ -32955,14 +32897,14 @@
             {
               "row_date": "2026-10-12",
               "anomaly_reason": "High residual leverage / regime outlier",
-              "weight_before": 0.0,
-              "weight_after": 0.0
+              "weight_before": 0.15,
+              "weight_after": 0.0225
             }
           ],
           "pred_before": 277000.0,
-          "pred_after": 277000.0,
+          "pred_after": 276900.0,
           "error_before": -1500.0,
-          "error_after": -1500.0,
+          "error_after": -1600.0,
           "solved": false
         },
         {
@@ -32974,13 +32916,13 @@
             {
               "row_date": "2026-10-12",
               "anomaly_reason": "High residual leverage / regime outlier",
-              "weight_before": 0.0,
-              "weight_after": 0.0
+              "weight_before": 0.0225,
+              "weight_after": 0.0034
             }
           ],
-          "pred_before": 277000.0,
+          "pred_before": 276900.0,
           "pred_after": 277000.0,
-          "error_before": -1500.0,
+          "error_before": -1600.0,
           "error_after": -1500.0,
           "solved": false
         },
@@ -32993,8 +32935,8 @@
             {
               "row_date": "2026-10-12",
               "anomaly_reason": "High residual leverage / regime outlier",
-              "weight_before": 0.0,
-              "weight_after": 0.0
+              "weight_before": 0.0034,
+              "weight_after": 0.0005
             }
           ],
           "pred_before": 277000.0,
@@ -33011,15 +32953,15 @@
       "remaining_days": 27,
       "train_window_span": "2023-05-31 \u2192 2026-10-25",
       "date": "2026-10-26",
-      "predicted_price": 278800.0,
+      "predicted_price": 278900.0,
       "actual_price": 281500.0,
-      "error_npr": -2700.0,
+      "error_npr": -2600.0,
       "ratio_direction": "INCREASE",
-      "rate_pct": 0.11,
+      "rate_pct": 0.14,
       "is_correct": true,
-      "rolling_mae_npr": 665.0,
+      "rolling_mae_npr": 645.0,
       "cumulative_accuracy_pct": 76.86,
-      "confidence_score": 50.0,
+      "confidence_score": 54.05,
       "rewind_triggered": true,
       "rewinds": [
         {
@@ -33031,14 +32973,14 @@
             {
               "row_date": "2026-10-12",
               "anomaly_reason": "High residual leverage / regime outlier",
-              "weight_before": 0.0,
-              "weight_after": 0.0
+              "weight_before": 0.0005,
+              "weight_after": 0.0001
             }
           ],
-          "pred_before": 278900.0,
-          "pred_after": 279000.0,
-          "error_before": -2600.0,
-          "error_after": -2500.0,
+          "pred_before": 279100.0,
+          "pred_after": 279100.0,
+          "error_before": -2400.0,
+          "error_after": -2400.0,
           "solved": false
         },
         {
@@ -33050,14 +32992,14 @@
             {
               "row_date": "2026-10-12",
               "anomaly_reason": "High residual leverage / regime outlier",
-              "weight_before": 0.0,
+              "weight_before": 0.0001,
               "weight_after": 0.0
             }
           ],
-          "pred_before": 279000.0,
-          "pred_after": 278900.0,
-          "error_before": -2500.0,
-          "error_after": -2600.0,
+          "pred_before": 279100.0,
+          "pred_after": 279000.0,
+          "error_before": -2400.0,
+          "error_after": -2500.0,
           "solved": false
         },
         {
@@ -33073,10 +33015,10 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 278900.0,
-          "pred_after": 278800.0,
-          "error_before": -2600.0,
-          "error_after": -2700.0,
+          "pred_before": 279000.0,
+          "pred_after": 278900.0,
+          "error_before": -2500.0,
+          "error_after": -2600.0,
           "solved": false
         }
       ]
@@ -33087,15 +33029,15 @@
       "remaining_days": 26,
       "train_window_span": "2023-05-31 \u2192 2026-10-26",
       "date": "2026-10-27",
-      "predicted_price": 281900.0,
+      "predicted_price": 282000.0,
       "actual_price": 282300.0,
-      "error_npr": -400.0,
+      "error_npr": -300.0,
       "ratio_direction": "INCREASE",
-      "rate_pct": 0.14,
+      "rate_pct": 0.18,
       "is_correct": true,
-      "rolling_mae_npr": 670.0,
+      "rolling_mae_npr": 645.0,
       "cumulative_accuracy_pct": 76.89,
-      "confidence_score": 54.7,
+      "confidence_score": 59.17,
       "rewind_triggered": false,
       "rewinds": []
     },
@@ -33111,9 +33053,9 @@
       "ratio_direction": "UNCHANGED",
       "rate_pct": -0.04,
       "is_correct": false,
-      "rolling_mae_npr": 695.0,
+      "rolling_mae_npr": 665.0,
       "cumulative_accuracy_pct": 76.79,
-      "confidence_score": 27.53,
+      "confidence_score": 26.78,
       "rewind_triggered": true,
       "rewinds": [
         {
@@ -33149,9 +33091,9 @@
             }
           ],
           "pred_before": 282300.0,
-          "pred_after": 282300.0,
+          "pred_after": 282200.0,
           "error_before": -900.0,
-          "error_after": -900.0,
+          "error_after": -1000.0,
           "solved": false
         },
         {
@@ -33167,9 +33109,9 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 282300.0,
+          "pred_before": 282200.0,
           "pred_after": 282200.0,
-          "error_before": -900.0,
+          "error_before": -1000.0,
           "error_after": -1000.0,
           "solved": false
         }
@@ -33181,15 +33123,15 @@
       "remaining_days": 24,
       "train_window_span": "2023-05-31 \u2192 2026-10-28",
       "date": "2026-10-29",
-      "predicted_price": 283900.0,
+      "predicted_price": 283800.0,
       "actual_price": 283500.0,
-      "error_npr": 400.0,
+      "error_npr": 300.0,
       "ratio_direction": "INCREASE",
-      "rate_pct": 0.25,
+      "rate_pct": 0.21,
       "is_correct": true,
-      "rolling_mae_npr": 705.0,
+      "rolling_mae_npr": 670.0,
       "cumulative_accuracy_pct": 76.82,
-      "confidence_score": 68.15,
+      "confidence_score": 63.33,
       "rewind_triggered": false,
       "rewinds": []
     },
@@ -33205,7 +33147,7 @@
       "ratio_direction": "DECREASE",
       "rate_pct": -0.95,
       "is_correct": true,
-      "rolling_mae_npr": 720.0,
+      "rolling_mae_npr": 685.0,
       "cumulative_accuracy_pct": 76.85,
       "confidence_score": 98.5,
       "rewind_triggered": false,
@@ -33217,13 +33159,13 @@
       "remaining_days": 22,
       "train_window_span": "2023-05-31 \u2192 2026-10-30",
       "date": "2026-11-01",
-      "predicted_price": 272500.0,
+      "predicted_price": 272600.0,
       "actual_price": 272000.0,
-      "error_npr": 500.0,
+      "error_npr": 600.0,
       "ratio_direction": "DECREASE",
-      "rate_pct": -2.78,
+      "rate_pct": -2.75,
       "is_correct": true,
-      "rolling_mae_npr": 740.0,
+      "rolling_mae_npr": 715.0,
       "cumulative_accuracy_pct": 76.88,
       "confidence_score": 98.5,
       "rewind_triggered": false,
@@ -33241,9 +33183,9 @@
       "ratio_direction": "INCREASE",
       "rate_pct": 0.29,
       "is_correct": true,
-      "rolling_mae_npr": 810.0,
+      "rolling_mae_npr": 790.0,
       "cumulative_accuracy_pct": 76.91,
-      "confidence_score": 72.68,
+      "confidence_score": 72.48,
       "rewind_triggered": true,
       "rewinds": [
         {
@@ -33259,9 +33201,9 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 272700.0,
+          "pred_before": 272800.0,
           "pred_after": 272800.0,
-          "error_before": -1600.0,
+          "error_before": -1500.0,
           "error_after": -1500.0,
           "solved": false
         },
@@ -33279,9 +33221,9 @@
             }
           ],
           "pred_before": 272800.0,
-          "pred_after": 272700.0,
+          "pred_after": 272900.0,
           "error_before": -1500.0,
-          "error_after": -1600.0,
+          "error_after": -1400.0,
           "solved": false
         },
         {
@@ -33297,9 +33239,9 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 272700.0,
+          "pred_before": 272900.0,
           "pred_after": 272800.0,
-          "error_before": -1600.0,
+          "error_before": -1400.0,
           "error_after": -1500.0,
           "solved": false
         }
@@ -33311,15 +33253,15 @@
       "remaining_days": 20,
       "train_window_span": "2023-05-31 \u2192 2026-11-02",
       "date": "2026-11-03",
-      "predicted_price": 275000.0,
+      "predicted_price": 274800.0,
       "actual_price": 275000.0,
-      "error_npr": 0.0,
+      "error_npr": -200.0,
       "ratio_direction": "INCREASE",
-      "rate_pct": 0.26,
+      "rate_pct": 0.18,
       "is_correct": true,
-      "rolling_mae_npr": 770.0,
+      "rolling_mae_npr": 760.0,
       "cumulative_accuracy_pct": 76.94,
-      "confidence_score": 68.56,
+      "confidence_score": 59.07,
       "rewind_triggered": false,
       "rewinds": []
     },
@@ -33329,15 +33271,15 @@
       "remaining_days": 19,
       "train_window_span": "2023-05-31 \u2192 2026-11-03",
       "date": "2026-11-04",
-      "predicted_price": 276100.0,
+      "predicted_price": 275900.0,
       "actual_price": 275600.0,
-      "error_npr": 500.0,
+      "error_npr": 300.0,
       "ratio_direction": "INCREASE",
-      "rate_pct": 0.4,
+      "rate_pct": 0.33,
       "is_correct": true,
-      "rolling_mae_npr": 775.0,
+      "rolling_mae_npr": 755.0,
       "cumulative_accuracy_pct": 76.97,
-      "confidence_score": 83.38,
+      "confidence_score": 75.76,
       "rewind_triggered": false,
       "rewinds": []
     },
@@ -33347,13 +33289,13 @@
       "remaining_days": 18,
       "train_window_span": "2023-05-31 \u2192 2026-11-04",
       "date": "2026-11-05",
-      "predicted_price": 286800.0,
+      "predicted_price": 286900.0,
       "actual_price": 288900.0,
-      "error_npr": -2100.0,
+      "error_npr": -2000.0,
       "ratio_direction": "INCREASE",
-      "rate_pct": 4.06,
+      "rate_pct": 4.1,
       "is_correct": true,
-      "rolling_mae_npr": 865.0,
+      "rolling_mae_npr": 840.0,
       "cumulative_accuracy_pct": 77.0,
       "confidence_score": 98.5,
       "rewind_triggered": true,
@@ -33371,10 +33313,10 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 286800.0,
-          "pred_after": 286800.0,
-          "error_before": -2100.0,
-          "error_after": -2100.0,
+          "pred_before": 286900.0,
+          "pred_after": 287000.0,
+          "error_before": -2000.0,
+          "error_after": -1900.0,
           "solved": false
         },
         {
@@ -33390,10 +33332,10 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 286800.0,
-          "pred_after": 286800.0,
-          "error_before": -2100.0,
-          "error_after": -2100.0,
+          "pred_before": 287000.0,
+          "pred_after": 287000.0,
+          "error_before": -1900.0,
+          "error_after": -1900.0,
           "solved": false
         },
         {
@@ -33409,10 +33351,10 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 286800.0,
-          "pred_after": 286800.0,
-          "error_before": -2100.0,
-          "error_after": -2100.0,
+          "pred_before": 287000.0,
+          "pred_after": 286900.0,
+          "error_before": -1900.0,
+          "error_after": -2000.0,
           "solved": false
         }
       ]
@@ -33423,13 +33365,13 @@
       "remaining_days": 17,
       "train_window_span": "2023-05-31 \u2192 2026-11-05",
       "date": "2026-11-06",
-      "predicted_price": 282800.0,
+      "predicted_price": 282700.0,
       "actual_price": 283000.0,
-      "error_npr": -200.0,
+      "error_npr": -300.0,
       "ratio_direction": "DECREASE",
-      "rate_pct": -2.11,
+      "rate_pct": -2.15,
       "is_correct": true,
-      "rolling_mae_npr": 865.0,
+      "rolling_mae_npr": 845.0,
       "cumulative_accuracy_pct": 77.03,
       "confidence_score": 98.5,
       "rewind_triggered": false,
@@ -33441,75 +33383,17 @@
       "remaining_days": 16,
       "train_window_span": "2023-05-31 \u2192 2026-11-06",
       "date": "2026-11-08",
-      "predicted_price": 283500.0,
+      "predicted_price": 283200.0,
       "actual_price": 283000.0,
-      "error_npr": 500.0,
-      "ratio_direction": "INCREASE",
-      "rate_pct": 0.18,
-      "is_correct": false,
-      "rolling_mae_npr": 885.0,
-      "cumulative_accuracy_pct": 76.93,
-      "confidence_score": 59.33,
-      "rewind_triggered": true,
-      "rewinds": [
-        {
-          "step_day_index": 968,
-          "target_date": "2026-11-08",
-          "attempt_number": 1,
-          "rewound_to_date": "2026-10-12",
-          "corrected_rows": [
-            {
-              "row_date": "2026-10-12",
-              "anomaly_reason": "High residual leverage / regime outlier",
-              "weight_before": 0.0,
-              "weight_after": 0.0
-            }
-          ],
-          "pred_before": 283300.0,
-          "pred_after": 283400.0,
-          "error_before": 300.0,
-          "error_after": 400.0,
-          "solved": false
-        },
-        {
-          "step_day_index": 968,
-          "target_date": "2026-11-08",
-          "attempt_number": 2,
-          "rewound_to_date": "2026-10-12",
-          "corrected_rows": [
-            {
-              "row_date": "2026-10-12",
-              "anomaly_reason": "High residual leverage / regime outlier",
-              "weight_before": 0.0,
-              "weight_after": 0.0
-            }
-          ],
-          "pred_before": 283400.0,
-          "pred_after": 283300.0,
-          "error_before": 400.0,
-          "error_after": 300.0,
-          "solved": false
-        },
-        {
-          "step_day_index": 968,
-          "target_date": "2026-11-08",
-          "attempt_number": 3,
-          "rewound_to_date": "2026-10-12",
-          "corrected_rows": [
-            {
-              "row_date": "2026-10-12",
-              "anomaly_reason": "High residual leverage / regime outlier",
-              "weight_before": 0.0,
-              "weight_after": 0.0
-            }
-          ],
-          "pred_before": 283300.0,
-          "pred_after": 283500.0,
-          "error_before": 300.0,
-          "error_after": 500.0,
-          "solved": false
-        }
-      ]
+      "error_npr": 200.0,
+      "ratio_direction": "UNCHANGED",
+      "rate_pct": 0.07,
+      "is_correct": true,
+      "rolling_mae_npr": 845.0,
+      "cumulative_accuracy_pct": 77.06,
+      "confidence_score": 26.15,
+      "rewind_triggered": false,
+      "rewinds": []
     },
     {
       "current_day_index": 969,
@@ -33523,8 +33407,8 @@
       "ratio_direction": "INCREASE",
       "rate_pct": 0.85,
       "is_correct": true,
-      "rolling_mae_npr": 815.0,
-      "cumulative_accuracy_pct": 76.96,
+      "rolling_mae_npr": 775.0,
+      "cumulative_accuracy_pct": 77.09,
       "confidence_score": 98.5,
       "rewind_triggered": true,
       "rewinds": [
@@ -33541,10 +33425,10 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 285300.0,
-          "pred_after": 285300.0,
-          "error_before": 1000.0,
-          "error_after": 1000.0,
+          "pred_before": 285400.0,
+          "pred_after": 285400.0,
+          "error_before": 1100.0,
+          "error_after": 1100.0,
           "solved": false
         },
         {
@@ -33560,10 +33444,10 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 285300.0,
-          "pred_after": 285400.0,
-          "error_before": 1000.0,
-          "error_after": 1100.0,
+          "pred_before": 285400.0,
+          "pred_after": 285300.0,
+          "error_before": 1100.0,
+          "error_after": 1000.0,
           "solved": false
         },
         {
@@ -33579,9 +33463,9 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 285400.0,
+          "pred_before": 285300.0,
           "pred_after": 285400.0,
-          "error_before": 1100.0,
+          "error_before": 1000.0,
           "error_after": 1100.0,
           "solved": false
         }
@@ -33599,8 +33483,8 @@
       "ratio_direction": "DECREASE",
       "rate_pct": -4.89,
       "is_correct": true,
-      "rolling_mae_npr": 875.0,
-      "cumulative_accuracy_pct": 76.99,
+      "rolling_mae_npr": 830.0,
+      "cumulative_accuracy_pct": 77.12,
       "confidence_score": 98.5,
       "rewind_triggered": true,
       "rewinds": [
@@ -33617,10 +33501,10 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 270500.0,
-          "pred_after": 270400.0,
-          "error_before": -1200.0,
-          "error_after": -1300.0,
+          "pred_before": 270300.0,
+          "pred_after": 270300.0,
+          "error_before": -1400.0,
+          "error_after": -1400.0,
           "solved": false
         },
         {
@@ -33636,9 +33520,9 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 270400.0,
+          "pred_before": 270300.0,
           "pred_after": 270400.0,
-          "error_before": -1300.0,
+          "error_before": -1400.0,
           "error_after": -1300.0,
           "solved": false
         },
@@ -33675,9 +33559,9 @@
       "ratio_direction": "DECREASE",
       "rate_pct": -0.37,
       "is_correct": true,
-      "rolling_mae_npr": 885.0,
-      "cumulative_accuracy_pct": 77.02,
-      "confidence_score": 79.41,
+      "rolling_mae_npr": 835.0,
+      "cumulative_accuracy_pct": 77.15,
+      "confidence_score": 77.87,
       "rewind_triggered": false,
       "rewinds": []
     },
@@ -33687,15 +33571,15 @@
       "remaining_days": 12,
       "train_window_span": "2023-05-31 \u2192 2026-11-15",
       "date": "2026-11-16",
-      "predicted_price": 269600.0,
+      "predicted_price": 269700.0,
       "actual_price": 269100.0,
-      "error_npr": 500.0,
+      "error_npr": 600.0,
       "ratio_direction": "DECREASE",
-      "rate_pct": -0.22,
+      "rate_pct": -0.19,
       "is_correct": true,
-      "rolling_mae_npr": 885.0,
-      "cumulative_accuracy_pct": 77.05,
-      "confidence_score": 63.46,
+      "rolling_mae_npr": 840.0,
+      "cumulative_accuracy_pct": 77.18,
+      "confidence_score": 58.66,
       "rewind_triggered": false,
       "rewinds": []
     },
@@ -33711,9 +33595,9 @@
       "ratio_direction": "UNCHANGED",
       "rate_pct": -0.04,
       "is_correct": false,
-      "rolling_mae_npr": 950.0,
-      "cumulative_accuracy_pct": 76.95,
-      "confidence_score": 27.2,
+      "rolling_mae_npr": 900.0,
+      "cumulative_accuracy_pct": 77.08,
+      "confidence_score": 27.52,
       "rewind_triggered": true,
       "rewinds": [
         {
@@ -33730,9 +33614,9 @@
             }
           ],
           "pred_before": 269100.0,
-          "pred_after": 269000.0,
+          "pred_after": 269100.0,
           "error_before": 1900.0,
-          "error_after": 1800.0,
+          "error_after": 1900.0,
           "solved": false
         },
         {
@@ -33748,9 +33632,9 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 269000.0,
+          "pred_before": 269100.0,
           "pred_after": 269000.0,
-          "error_before": 1800.0,
+          "error_before": 1900.0,
           "error_after": 1800.0,
           "solved": false
         },
@@ -33787,8 +33671,8 @@
       "ratio_direction": "DECREASE",
       "rate_pct": -2.58,
       "is_correct": true,
-      "rolling_mae_npr": 930.0,
-      "cumulative_accuracy_pct": 76.98,
+      "rolling_mae_npr": 890.0,
+      "cumulative_accuracy_pct": 77.11,
       "confidence_score": 98.5,
       "rewind_triggered": false,
       "rewinds": []
@@ -33805,14 +33689,32 @@
       "ratio_direction": "DECREASE",
       "rate_pct": -1.57,
       "is_correct": true,
-      "rolling_mae_npr": 920.0,
-      "cumulative_accuracy_pct": 77.01,
+      "rolling_mae_npr": 900.0,
+      "cumulative_accuracy_pct": 77.14,
+      "confidence_score": 98.5,
+      "rewind_triggered": false,
+      "rewinds": []
+    },
+    {
+      "current_day_index": 976,
+      "total_days": 985,
+      "remaining_days": 8,
+      "train_window_span": "2023-05-31 \u2192 2026-11-19",
+      "date": "2026-11-20",
+      "predicted_price": 244500.0,
+      "actual_price": 245400.0,
+      "error_npr": -900.0,
+      "ratio_direction": "DECREASE",
+      "rate_pct": -5.09,
+      "is_correct": true,
+      "rolling_mae_npr": 870.0,
+      "cumulative_accuracy_pct": 77.16,
       "confidence_score": 98.5,
       "rewind_triggered": true,
       "rewinds": [
         {
-          "step_day_index": 975,
-          "target_date": "2026-11-19",
+          "step_day_index": 976,
+          "target_date": "2026-11-20",
           "attempt_number": 1,
           "rewound_to_date": "2026-10-12",
           "corrected_rows": [
@@ -33823,15 +33725,15 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 256700.0,
-          "pred_after": 256700.0,
+          "pred_before": 244500.0,
+          "pred_after": 244400.0,
           "error_before": -900.0,
-          "error_after": -900.0,
+          "error_after": -1000.0,
           "solved": false
         },
         {
-          "step_day_index": 975,
-          "target_date": "2026-11-19",
+          "step_day_index": 976,
+          "target_date": "2026-11-20",
           "attempt_number": 2,
           "rewound_to_date": "2026-10-12",
           "corrected_rows": [
@@ -33842,15 +33744,15 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 256700.0,
-          "pred_after": 256700.0,
-          "error_before": -900.0,
+          "pred_before": 244400.0,
+          "pred_after": 244500.0,
+          "error_before": -1000.0,
           "error_after": -900.0,
           "solved": false
         },
         {
-          "step_day_index": 975,
-          "target_date": "2026-11-19",
+          "step_day_index": 976,
+          "target_date": "2026-11-20",
           "attempt_number": 3,
           "rewound_to_date": "2026-10-12",
           "corrected_rows": [
@@ -33861,31 +33763,13 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 256700.0,
-          "pred_after": 256800.0,
+          "pred_before": 244500.0,
+          "pred_after": 244500.0,
           "error_before": -900.0,
-          "error_after": -800.0,
-          "solved": true
+          "error_after": -900.0,
+          "solved": false
         }
       ]
-    },
-    {
-      "current_day_index": 976,
-      "total_days": 985,
-      "remaining_days": 8,
-      "train_window_span": "2023-05-31 \u2192 2026-11-19",
-      "date": "2026-11-20",
-      "predicted_price": 244600.0,
-      "actual_price": 245400.0,
-      "error_npr": -800.0,
-      "ratio_direction": "DECREASE",
-      "rate_pct": -5.05,
-      "is_correct": true,
-      "rolling_mae_npr": 885.0,
-      "cumulative_accuracy_pct": 77.04,
-      "confidence_score": 98.5,
-      "rewind_triggered": false,
-      "rewinds": []
     },
     {
       "current_day_index": 977,
@@ -33899,8 +33783,8 @@
       "ratio_direction": "DECREASE",
       "rate_pct": -1.02,
       "is_correct": true,
-      "rolling_mae_npr": 765.0,
-      "cumulative_accuracy_pct": 77.07,
+      "rolling_mae_npr": 755.0,
+      "cumulative_accuracy_pct": 77.19,
       "confidence_score": 98.5,
       "rewind_triggered": false,
       "rewinds": []
@@ -33911,14 +33795,14 @@
       "remaining_days": 6,
       "train_window_span": "2023-05-31 \u2192 2026-11-22",
       "date": "2026-11-23",
-      "predicted_price": 247600.0,
+      "predicted_price": 247700.0,
       "actual_price": 247400.0,
-      "error_npr": 200.0,
+      "error_npr": 300.0,
       "ratio_direction": "INCREASE",
-      "rate_pct": 2.06,
+      "rate_pct": 2.1,
       "is_correct": true,
       "rolling_mae_npr": 755.0,
-      "cumulative_accuracy_pct": 77.1,
+      "cumulative_accuracy_pct": 77.22,
       "confidence_score": 98.5,
       "rewind_triggered": false,
       "rewinds": []
@@ -33936,8 +33820,8 @@
       "rate_pct": 0.4,
       "is_correct": true,
       "rolling_mae_npr": 730.0,
-      "cumulative_accuracy_pct": 77.12,
-      "confidence_score": 79.16,
+      "cumulative_accuracy_pct": 77.25,
+      "confidence_score": 79.37,
       "rewind_triggered": false,
       "rewinds": []
     },
@@ -33947,14 +33831,14 @@
       "remaining_days": 4,
       "train_window_span": "2023-05-31 \u2192 2026-11-24",
       "date": "2026-11-25",
-      "predicted_price": 243300.0,
+      "predicted_price": 243200.0,
       "actual_price": 241400.0,
-      "error_npr": 1900.0,
+      "error_npr": 1800.0,
       "ratio_direction": "DECREASE",
-      "rate_pct": -1.86,
+      "rate_pct": -1.9,
       "is_correct": true,
       "rolling_mae_npr": 805.0,
-      "cumulative_accuracy_pct": 77.15,
+      "cumulative_accuracy_pct": 77.28,
       "confidence_score": 98.5,
       "rewind_triggered": true,
       "rewinds": [
@@ -33991,9 +33875,9 @@
             }
           ],
           "pred_before": 243200.0,
-          "pred_after": 243300.0,
+          "pred_after": 243200.0,
           "error_before": 1800.0,
-          "error_after": 1900.0,
+          "error_after": 1800.0,
           "solved": false
         },
         {
@@ -34009,10 +33893,10 @@
               "weight_after": 0.0034
             }
           ],
-          "pred_before": 243300.0,
-          "pred_after": 243300.0,
-          "error_before": 1900.0,
-          "error_after": 1900.0,
+          "pred_before": 243200.0,
+          "pred_after": 243200.0,
+          "error_before": 1800.0,
+          "error_after": 1800.0,
           "solved": false
         }
       ]
@@ -34023,14 +33907,14 @@
       "remaining_days": 3,
       "train_window_span": "2023-05-31 \u2192 2026-11-25",
       "date": "2026-11-26",
-      "predicted_price": 243900.0,
+      "predicted_price": 243800.0,
       "actual_price": 242800.0,
-      "error_npr": 1100.0,
+      "error_npr": 1000.0,
       "ratio_direction": "INCREASE",
-      "rate_pct": 1.04,
+      "rate_pct": 0.99,
       "is_correct": true,
-      "rolling_mae_npr": 835.0,
-      "cumulative_accuracy_pct": 77.18,
+      "rolling_mae_npr": 830.0,
+      "cumulative_accuracy_pct": 77.31,
       "confidence_score": 98.5,
       "rewind_triggered": true,
       "rewinds": [
@@ -34047,10 +33931,10 @@
               "weight_after": 0.0005
             }
           ],
-          "pred_before": 243700.0,
-          "pred_after": 243700.0,
-          "error_before": 900.0,
-          "error_after": 900.0,
+          "pred_before": 243800.0,
+          "pred_after": 243900.0,
+          "error_before": 1000.0,
+          "error_after": 1100.0,
           "solved": false
         },
         {
@@ -34066,10 +33950,10 @@
               "weight_after": 0.0001
             }
           ],
-          "pred_before": 243700.0,
-          "pred_after": 243900.0,
-          "error_before": 900.0,
-          "error_after": 1100.0,
+          "pred_before": 243900.0,
+          "pred_after": 243800.0,
+          "error_before": 1100.0,
+          "error_after": 1000.0,
           "solved": false
         },
         {
@@ -34085,10 +33969,10 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 243900.0,
-          "pred_after": 243900.0,
-          "error_before": 1100.0,
-          "error_after": 1100.0,
+          "pred_before": 243800.0,
+          "pred_after": 243800.0,
+          "error_before": 1000.0,
+          "error_after": 1000.0,
           "solved": false
         }
       ]
@@ -34099,15 +33983,15 @@
       "remaining_days": 2,
       "train_window_span": "2023-05-31 \u2192 2026-11-26",
       "date": "2026-11-27",
-      "predicted_price": 243300.0,
+      "predicted_price": 243400.0,
       "actual_price": 246100.0,
-      "error_npr": -2800.0,
+      "error_npr": -2700.0,
       "ratio_direction": "INCREASE",
-      "rate_pct": 0.21,
+      "rate_pct": 0.25,
       "is_correct": true,
-      "rolling_mae_npr": 950.0,
-      "cumulative_accuracy_pct": 77.21,
-      "confidence_score": 60.12,
+      "rolling_mae_npr": 935.0,
+      "cumulative_accuracy_pct": 77.33,
+      "confidence_score": 64.69,
       "rewind_triggered": true,
       "rewinds": [
         {
@@ -34123,10 +34007,10 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 243300.0,
-          "pred_after": 243300.0,
-          "error_before": -2800.0,
-          "error_after": -2800.0,
+          "pred_before": 243400.0,
+          "pred_after": 243400.0,
+          "error_before": -2700.0,
+          "error_after": -2700.0,
           "solved": false
         },
         {
@@ -34142,10 +34026,10 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 243300.0,
-          "pred_after": 243300.0,
-          "error_before": -2800.0,
-          "error_after": -2800.0,
+          "pred_before": 243400.0,
+          "pred_after": 243400.0,
+          "error_before": -2700.0,
+          "error_after": -2700.0,
           "solved": false
         },
         {
@@ -34161,10 +34045,10 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 243300.0,
-          "pred_after": 243300.0,
-          "error_before": -2800.0,
-          "error_after": -2800.0,
+          "pred_before": 243400.0,
+          "pred_after": 243400.0,
+          "error_before": -2700.0,
+          "error_after": -2700.0,
           "solved": false
         }
       ]
@@ -34181,8 +34065,8 @@
       "ratio_direction": "INCREASE",
       "rate_pct": 1.3,
       "is_correct": true,
-      "rolling_mae_npr": 935.0,
-      "cumulative_accuracy_pct": 77.24,
+      "rolling_mae_npr": 920.0,
+      "cumulative_accuracy_pct": 77.36,
       "confidence_score": 98.5,
       "rewind_triggered": true,
       "rewinds": [
@@ -34199,9 +34083,9 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 249600.0,
+          "pred_before": 249500.0,
           "pred_after": 249500.0,
-          "error_before": 1500.0,
+          "error_before": 1400.0,
           "error_after": 1400.0,
           "solved": false
         },
@@ -34251,14 +34135,14 @@
       "remaining_days": 0,
       "train_window_span": "2023-05-31 \u2192 2026-11-29",
       "date": "2026-11-30",
-      "predicted_price": 250200.0,
+      "predicted_price": 250400.0,
       "actual_price": 249100.0,
-      "error_npr": 1100.0,
+      "error_npr": 1300.0,
       "ratio_direction": "INCREASE",
-      "rate_pct": 0.85,
+      "rate_pct": 0.93,
       "is_correct": true,
-      "rolling_mae_npr": 990.0,
-      "cumulative_accuracy_pct": 77.27,
+      "rolling_mae_npr": 975.0,
+      "cumulative_accuracy_pct": 77.39,
       "confidence_score": 98.5,
       "rewind_triggered": true,
       "rewinds": [
@@ -34275,10 +34159,10 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 250200.0,
-          "pred_after": 250200.0,
-          "error_before": 1100.0,
-          "error_after": 1100.0,
+          "pred_before": 250400.0,
+          "pred_after": 250400.0,
+          "error_before": 1300.0,
+          "error_after": 1300.0,
           "solved": false
         },
         {
@@ -34294,10 +34178,10 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 250200.0,
-          "pred_after": 250100.0,
-          "error_before": 1100.0,
-          "error_after": 1000.0,
+          "pred_before": 250400.0,
+          "pred_after": 250500.0,
+          "error_before": 1300.0,
+          "error_after": 1400.0,
           "solved": false
         },
         {
@@ -34313,10 +34197,10 @@
               "weight_after": 0.0
             }
           ],
-          "pred_before": 250100.0,
-          "pred_after": 250200.0,
-          "error_before": 1000.0,
-          "error_after": 1100.0,
+          "pred_before": 250500.0,
+          "pred_after": 250400.0,
+          "error_before": 1400.0,
+          "error_after": 1300.0,
           "solved": false
         }
       ]
@@ -51494,9 +51378,9 @@
         }
       ],
       "pred_before": 303700.0,
-      "pred_after": 303800.0,
+      "pred_after": 303700.0,
       "error_before": 1500.0,
-      "error_after": 1600.0,
+      "error_after": 1500.0,
       "solved": false
     },
     {
@@ -51512,9 +51396,9 @@
           "weight_after": 0.0002
         }
       ],
-      "pred_before": 303800.0,
+      "pred_before": 303700.0,
       "pred_after": 303700.0,
-      "error_before": 1600.0,
+      "error_before": 1500.0,
       "error_after": 1500.0,
       "solved": false
     },
@@ -51570,9 +51454,9 @@
         }
       ],
       "pred_before": 311800.0,
-      "pred_after": 311700.0,
+      "pred_after": 311800.0,
       "error_before": 5100.0,
-      "error_after": 5000.0,
+      "error_after": 5100.0,
       "solved": false
     },
     {
@@ -51588,9 +51472,9 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 311700.0,
+      "pred_before": 311800.0,
       "pred_after": 311700.0,
-      "error_before": 5000.0,
+      "error_before": 5100.0,
       "error_after": 5000.0,
       "solved": false
     },
@@ -51607,10 +51491,10 @@
           "weight_after": 0.21
         }
       ],
-      "pred_before": 306600.0,
-      "pred_after": 306800.0,
-      "error_before": 400.0,
-      "error_after": 600.0,
+      "pred_before": 306700.0,
+      "pred_after": 306600.0,
+      "error_before": 500.0,
+      "error_after": 400.0,
       "solved": false
     },
     {
@@ -51626,10 +51510,10 @@
           "weight_after": 0.0441
         }
       ],
-      "pred_before": 306800.0,
-      "pred_after": 306700.0,
-      "error_before": 600.0,
-      "error_after": 500.0,
+      "pred_before": 306600.0,
+      "pred_after": 306800.0,
+      "error_before": 400.0,
+      "error_after": 600.0,
       "solved": false
     },
     {
@@ -51645,9 +51529,9 @@
           "weight_after": 0.0092
         }
       ],
-      "pred_before": 306700.0,
+      "pred_before": 306800.0,
       "pred_after": 306700.0,
-      "error_before": 500.0,
+      "error_before": 600.0,
       "error_after": 500.0,
       "solved": false
     },
@@ -51664,10 +51548,10 @@
           "weight_after": 0.0014
         }
       ],
-      "pred_before": 302600.0,
-      "pred_after": 302700.0,
-      "error_before": 1000.0,
-      "error_after": 1100.0,
+      "pred_before": 302800.0,
+      "pred_after": 302800.0,
+      "error_before": 1200.0,
+      "error_after": 1200.0,
       "solved": false
     },
     {
@@ -51683,10 +51567,10 @@
           "weight_after": 0.0002
         }
       ],
-      "pred_before": 302700.0,
-      "pred_after": 302900.0,
-      "error_before": 1100.0,
-      "error_after": 1300.0,
+      "pred_before": 302800.0,
+      "pred_after": 302800.0,
+      "error_before": 1200.0,
+      "error_after": 1200.0,
       "solved": false
     },
     {
@@ -51702,9 +51586,9 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 302900.0,
+      "pred_before": 302800.0,
       "pred_after": 302800.0,
-      "error_before": 1300.0,
+      "error_before": 1200.0,
       "error_after": 1200.0,
       "solved": false
     },
@@ -51722,9 +51606,9 @@
         }
       ],
       "pred_before": 307700.0,
-      "pred_after": 307800.0,
+      "pred_after": 307700.0,
       "error_before": 900.0,
-      "error_after": 1000.0,
+      "error_after": 900.0,
       "solved": false
     },
     {
@@ -51740,9 +51624,9 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 307800.0,
+      "pred_before": 307700.0,
       "pred_after": 307700.0,
-      "error_before": 1000.0,
+      "error_before": 900.0,
       "error_after": 900.0,
       "solved": false
     },
@@ -51779,9 +51663,9 @@
         }
       ],
       "pred_before": 312300.0,
-      "pred_after": 312400.0,
+      "pred_after": 312300.0,
       "error_before": -1100.0,
-      "error_after": -1000.0,
+      "error_after": -1100.0,
       "solved": false
     },
     {
@@ -51797,9 +51681,9 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 312400.0,
+      "pred_before": 312300.0,
       "pred_after": 312300.0,
-      "error_before": -1000.0,
+      "error_before": -1100.0,
       "error_after": -1100.0,
       "solved": false
     },
@@ -51817,9 +51701,9 @@
         }
       ],
       "pred_before": 312300.0,
-      "pred_after": 312400.0,
+      "pred_after": 312300.0,
       "error_before": -1100.0,
-      "error_after": -1000.0,
+      "error_after": -1100.0,
       "solved": false
     },
     {
@@ -51883,6 +51767,25 @@
       "step_day_index": 906,
       "target_date": "2026-08-23",
       "attempt_number": 1,
+      "rewound_to_date": "2026-08-12",
+      "corrected_rows": [
+        {
+          "row_date": "2026-08-12",
+          "anomaly_reason": "High residual leverage / regime outlier",
+          "weight_before": 0.0,
+          "weight_after": 0.0
+        }
+      ],
+      "pred_before": 321200.0,
+      "pred_after": 321100.0,
+      "error_before": 1700.0,
+      "error_after": 1600.0,
+      "solved": false
+    },
+    {
+      "step_day_index": 906,
+      "target_date": "2026-08-23",
+      "attempt_number": 2,
       "rewound_to_date": "2026-08-12",
       "corrected_rows": [
         {
@@ -51901,25 +51804,6 @@
     {
       "step_day_index": 906,
       "target_date": "2026-08-23",
-      "attempt_number": 2,
-      "rewound_to_date": "2026-08-12",
-      "corrected_rows": [
-        {
-          "row_date": "2026-08-12",
-          "anomaly_reason": "High residual leverage / regime outlier",
-          "weight_before": 0.0,
-          "weight_after": 0.0
-        }
-      ],
-      "pred_before": 321100.0,
-      "pred_after": 321000.0,
-      "error_before": 1600.0,
-      "error_after": 1500.0,
-      "solved": false
-    },
-    {
-      "step_day_index": 906,
-      "target_date": "2026-08-23",
       "attempt_number": 3,
       "rewound_to_date": "2026-08-12",
       "corrected_rows": [
@@ -51930,9 +51814,9 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 321000.0,
+      "pred_before": 321100.0,
       "pred_after": 321100.0,
-      "error_before": 1500.0,
+      "error_before": 1600.0,
       "error_after": 1600.0,
       "solved": false
     },
@@ -51950,9 +51834,9 @@
         }
       ],
       "pred_before": 320400.0,
-      "pred_after": 320500.0,
+      "pred_after": 320400.0,
       "error_before": -2300.0,
-      "error_after": -2200.0,
+      "error_after": -2300.0,
       "solved": false
     },
     {
@@ -51968,9 +51852,9 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 320500.0,
+      "pred_before": 320400.0,
       "pred_after": 320400.0,
-      "error_before": -2200.0,
+      "error_before": -2300.0,
       "error_after": -2300.0,
       "solved": false
     },
@@ -51988,9 +51872,9 @@
         }
       ],
       "pred_before": 320400.0,
-      "pred_after": 320300.0,
+      "pred_after": 320400.0,
       "error_before": -2300.0,
-      "error_after": -2400.0,
+      "error_after": -2300.0,
       "solved": false
     },
     {
@@ -52007,9 +51891,9 @@
         }
       ],
       "pred_before": 322500.0,
-      "pred_after": 322500.0,
+      "pred_after": 322700.0,
       "error_before": 400.0,
-      "error_after": 400.0,
+      "error_after": 600.0,
       "solved": false
     },
     {
@@ -52025,10 +51909,10 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 322500.0,
-      "pred_after": 322500.0,
-      "error_before": 400.0,
-      "error_after": 400.0,
+      "pred_before": 322700.0,
+      "pred_after": 322600.0,
+      "error_before": 600.0,
+      "error_after": 500.0,
       "solved": false
     },
     {
@@ -52044,16 +51928,35 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 322500.0,
-      "pred_after": 322500.0,
-      "error_before": 400.0,
-      "error_after": 400.0,
+      "pred_before": 322600.0,
+      "pred_after": 322600.0,
+      "error_before": 500.0,
+      "error_after": 500.0,
       "solved": false
     },
     {
       "step_day_index": 911,
       "target_date": "2026-08-28",
       "attempt_number": 1,
+      "rewound_to_date": "2026-08-12",
+      "corrected_rows": [
+        {
+          "row_date": "2026-08-12",
+          "anomaly_reason": "High residual leverage / regime outlier",
+          "weight_before": 0.0,
+          "weight_after": 0.0
+        }
+      ],
+      "pred_before": 319500.0,
+      "pred_after": 319500.0,
+      "error_before": 1000.0,
+      "error_after": 1000.0,
+      "solved": false
+    },
+    {
+      "step_day_index": 911,
+      "target_date": "2026-08-28",
+      "attempt_number": 2,
       "rewound_to_date": "2026-08-12",
       "corrected_rows": [
         {
@@ -52072,7 +51975,7 @@
     {
       "step_day_index": 911,
       "target_date": "2026-08-28",
-      "attempt_number": 2,
+      "attempt_number": 3,
       "rewound_to_date": "2026-08-12",
       "corrected_rows": [
         {
@@ -52083,28 +51986,9 @@
         }
       ],
       "pred_before": 319600.0,
-      "pred_after": 319700.0,
+      "pred_after": 319600.0,
       "error_before": 1100.0,
-      "error_after": 1200.0,
-      "solved": false
-    },
-    {
-      "step_day_index": 911,
-      "target_date": "2026-08-28",
-      "attempt_number": 3,
-      "rewound_to_date": "2026-08-12",
-      "corrected_rows": [
-        {
-          "row_date": "2026-08-12",
-          "anomaly_reason": "High residual leverage / regime outlier",
-          "weight_before": 0.0,
-          "weight_after": 0.0
-        }
-      ],
-      "pred_before": 319700.0,
-      "pred_after": 319700.0,
-      "error_before": 1200.0,
-      "error_after": 1200.0,
+      "error_after": 1100.0,
       "solved": false
     },
     {
@@ -52120,10 +52004,10 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 310300.0,
-      "pred_after": 310300.0,
-      "error_before": 1300.0,
-      "error_after": 1300.0,
+      "pred_before": 312000.0,
+      "pred_after": 312000.0,
+      "error_before": 3000.0,
+      "error_after": 3000.0,
       "solved": false
     },
     {
@@ -52139,10 +52023,10 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 310300.0,
-      "pred_after": 310300.0,
-      "error_before": 1300.0,
-      "error_after": 1300.0,
+      "pred_before": 312000.0,
+      "pred_after": 312000.0,
+      "error_before": 3000.0,
+      "error_after": 3000.0,
       "solved": false
     },
     {
@@ -52158,34 +52042,34 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 310300.0,
-      "pred_after": 310100.0,
-      "error_before": 1300.0,
+      "pred_before": 312000.0,
+      "pred_after": 311900.0,
+      "error_before": 3000.0,
+      "error_after": 2900.0,
+      "solved": false
+    },
+    {
+      "step_day_index": 915,
+      "target_date": "2026-09-02",
+      "attempt_number": 1,
+      "rewound_to_date": "2026-08-12",
+      "corrected_rows": [
+        {
+          "row_date": "2026-08-12",
+          "anomaly_reason": "High residual leverage / regime outlier",
+          "weight_before": 0.0,
+          "weight_after": 0.0
+        }
+      ],
+      "pred_before": 298400.0,
+      "pred_after": 298400.0,
+      "error_before": 1100.0,
       "error_after": 1100.0,
       "solved": false
     },
     {
       "step_day_index": 915,
       "target_date": "2026-09-02",
-      "attempt_number": 1,
-      "rewound_to_date": "2026-08-12",
-      "corrected_rows": [
-        {
-          "row_date": "2026-08-12",
-          "anomaly_reason": "High residual leverage / regime outlier",
-          "weight_before": 0.0,
-          "weight_after": 0.0
-        }
-      ],
-      "pred_before": 298300.0,
-      "pred_after": 298300.0,
-      "error_before": 1000.0,
-      "error_after": 1000.0,
-      "solved": false
-    },
-    {
-      "step_day_index": 915,
-      "target_date": "2026-09-02",
       "attempt_number": 2,
       "rewound_to_date": "2026-08-12",
       "corrected_rows": [
@@ -52196,10 +52080,10 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 298300.0,
-      "pred_after": 298200.0,
-      "error_before": 1000.0,
-      "error_after": 900.0,
+      "pred_before": 298400.0,
+      "pred_after": 298300.0,
+      "error_before": 1100.0,
+      "error_after": 1000.0,
       "solved": false
     },
     {
@@ -52215,9 +52099,9 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 298200.0,
+      "pred_before": 298300.0,
       "pred_after": 298300.0,
-      "error_before": 900.0,
+      "error_before": 1000.0,
       "error_after": 1000.0,
       "solved": false
     },
@@ -52234,9 +52118,9 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 305700.0,
+      "pred_before": 305600.0,
       "pred_after": 305600.0,
-      "error_before": -1700.0,
+      "error_before": -1800.0,
       "error_after": -1800.0,
       "solved": false
     },
@@ -52349,9 +52233,9 @@
         }
       ],
       "pred_before": 302600.0,
-      "pred_after": 302500.0,
+      "pred_after": 302700.0,
       "error_before": -2800.0,
-      "error_after": -2900.0,
+      "error_after": -2700.0,
       "solved": false
     },
     {
@@ -52367,9 +52251,9 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 302500.0,
+      "pred_before": 302700.0,
       "pred_after": 302500.0,
-      "error_before": -2900.0,
+      "error_before": -2700.0,
       "error_after": -2900.0,
       "solved": false
     },
@@ -52387,15 +52271,34 @@
         }
       ],
       "pred_before": 302500.0,
-      "pred_after": 302500.0,
+      "pred_after": 302400.0,
       "error_before": -2900.0,
-      "error_after": -2900.0,
+      "error_after": -3000.0,
       "solved": false
     },
     {
       "step_day_index": 921,
       "target_date": "2026-09-09",
       "attempt_number": 1,
+      "rewound_to_date": "2026-08-12",
+      "corrected_rows": [
+        {
+          "row_date": "2026-08-12",
+          "anomaly_reason": "High residual leverage / regime outlier",
+          "weight_before": 0.0,
+          "weight_after": 0.0
+        }
+      ],
+      "pred_before": 303300.0,
+      "pred_after": 303300.0,
+      "error_before": 900.0,
+      "error_after": 900.0,
+      "solved": false
+    },
+    {
+      "step_day_index": 921,
+      "target_date": "2026-09-09",
+      "attempt_number": 2,
       "rewound_to_date": "2026-08-12",
       "corrected_rows": [
         {
@@ -52425,9 +52328,9 @@
         }
       ],
       "pred_before": 304700.0,
-      "pred_after": 304800.0,
+      "pred_after": 304700.0,
       "error_before": -1100.0,
-      "error_after": -1000.0,
+      "error_after": -1100.0,
       "solved": false
     },
     {
@@ -52443,9 +52346,9 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 304800.0,
+      "pred_before": 304700.0,
       "pred_after": 304700.0,
-      "error_before": -1000.0,
+      "error_before": -1100.0,
       "error_after": -1100.0,
       "solved": false
     },
@@ -52463,9 +52366,9 @@
         }
       ],
       "pred_before": 304700.0,
-      "pred_after": 304700.0,
+      "pred_after": 304800.0,
       "error_before": -1100.0,
-      "error_after": -1100.0,
+      "error_after": -1000.0,
       "solved": false
     },
     {
@@ -52482,9 +52385,9 @@
         }
       ],
       "pred_before": 302000.0,
-      "pred_after": 302000.0,
+      "pred_after": 301900.0,
       "error_before": 1000.0,
-      "error_after": 1000.0,
+      "error_after": 900.0,
       "solved": false
     },
     {
@@ -52500,10 +52403,10 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 302000.0,
-      "pred_after": 302000.0,
-      "error_before": 1000.0,
-      "error_after": 1000.0,
+      "pred_before": 301900.0,
+      "pred_after": 301900.0,
+      "error_before": 900.0,
+      "error_after": 900.0,
       "solved": false
     },
     {
@@ -52519,9 +52422,9 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 302000.0,
+      "pred_before": 301900.0,
       "pred_after": 302000.0,
-      "error_before": 1000.0,
+      "error_before": 900.0,
       "error_after": 1000.0,
       "solved": false
     },
@@ -52538,9 +52441,9 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 303400.0,
+      "pred_before": 303500.0,
       "pred_after": 303500.0,
-      "error_before": 1200.0,
+      "error_before": 1300.0,
       "error_after": 1300.0,
       "solved": false
     },
@@ -52558,9 +52461,9 @@
         }
       ],
       "pred_before": 303500.0,
-      "pred_after": 303400.0,
+      "pred_after": 303500.0,
       "error_before": 1300.0,
-      "error_after": 1200.0,
+      "error_after": 1300.0,
       "solved": false
     },
     {
@@ -52576,10 +52479,10 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 303400.0,
-      "pred_after": 303400.0,
-      "error_before": 1200.0,
-      "error_after": 1200.0,
+      "pred_before": 303500.0,
+      "pred_after": 303500.0,
+      "error_before": 1300.0,
+      "error_after": 1300.0,
       "solved": false
     },
     {
@@ -52595,10 +52498,10 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 299400.0,
-      "pred_after": 299400.0,
-      "error_before": -1600.0,
-      "error_after": -1600.0,
+      "pred_before": 299700.0,
+      "pred_after": 299700.0,
+      "error_before": -1300.0,
+      "error_after": -1300.0,
       "solved": false
     },
     {
@@ -52614,10 +52517,10 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 299400.0,
-      "pred_after": 299500.0,
-      "error_before": -1600.0,
-      "error_after": -1500.0,
+      "pred_before": 299700.0,
+      "pred_after": 299600.0,
+      "error_before": -1300.0,
+      "error_after": -1400.0,
       "solved": false
     },
     {
@@ -52633,10 +52536,10 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 299500.0,
-      "pred_after": 299500.0,
-      "error_before": -1500.0,
-      "error_after": -1500.0,
+      "pred_before": 299600.0,
+      "pred_after": 299600.0,
+      "error_before": -1400.0,
+      "error_after": -1400.0,
       "solved": false
     },
     {
@@ -52697,8 +52600,8 @@
       "solved": false
     },
     {
-      "step_day_index": 943,
-      "target_date": "2026-10-05",
+      "step_day_index": 936,
+      "target_date": "2026-09-27",
       "attempt_number": 1,
       "rewound_to_date": "2026-09-07",
       "corrected_rows": [
@@ -52709,16 +52612,16 @@
           "weight_after": 0.0014
         }
       ],
-      "pred_before": 291700.0,
-      "pred_after": 291600.0,
-      "error_before": 200.0,
-      "error_after": 100.0,
-      "solved": true
+      "pred_before": 300200.0,
+      "pred_after": 300200.0,
+      "error_before": 900.0,
+      "error_after": 900.0,
+      "solved": false
     },
     {
-      "step_day_index": 944,
-      "target_date": "2026-10-06",
-      "attempt_number": 1,
+      "step_day_index": 936,
+      "target_date": "2026-09-27",
+      "attempt_number": 2,
       "rewound_to_date": "2026-09-07",
       "corrected_rows": [
         {
@@ -52728,16 +52631,16 @@
           "weight_after": 0.0002
         }
       ],
-      "pred_before": 290600.0,
-      "pred_after": 290700.0,
-      "error_before": -900.0,
-      "error_after": -800.0,
-      "solved": false
+      "pred_before": 300200.0,
+      "pred_after": 300100.0,
+      "error_before": 900.0,
+      "error_after": 800.0,
+      "solved": true
     },
     {
       "step_day_index": 944,
       "target_date": "2026-10-06",
-      "attempt_number": 2,
+      "attempt_number": 1,
       "rewound_to_date": "2026-09-07",
       "corrected_rows": [
         {
@@ -52756,6 +52659,25 @@
     {
       "step_day_index": 944,
       "target_date": "2026-10-06",
+      "attempt_number": 2,
+      "rewound_to_date": "2026-09-07",
+      "corrected_rows": [
+        {
+          "row_date": "2026-09-07",
+          "anomaly_reason": "High residual leverage / regime outlier",
+          "weight_before": 0.0,
+          "weight_after": 0.0
+        }
+      ],
+      "pred_before": 290700.0,
+      "pred_after": 290700.0,
+      "error_before": -800.0,
+      "error_after": -800.0,
+      "solved": false
+    },
+    {
+      "step_day_index": 944,
+      "target_date": "2026-10-06",
       "attempt_number": 3,
       "rewound_to_date": "2026-09-07",
       "corrected_rows": [
@@ -52785,10 +52707,10 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 297000.0,
-      "pred_after": 296900.0,
-      "error_before": 2600.0,
-      "error_after": 2500.0,
+      "pred_before": 297100.0,
+      "pred_after": 297100.0,
+      "error_before": 2700.0,
+      "error_after": 2700.0,
       "solved": false
     },
     {
@@ -52804,10 +52726,10 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 296900.0,
-      "pred_after": 296900.0,
-      "error_before": 2500.0,
-      "error_after": 2500.0,
+      "pred_before": 297100.0,
+      "pred_after": 297000.0,
+      "error_before": 2700.0,
+      "error_after": 2600.0,
       "solved": false
     },
     {
@@ -52823,9 +52745,9 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 296900.0,
+      "pred_before": 297000.0,
       "pred_after": 296900.0,
-      "error_before": 2500.0,
+      "error_before": 2600.0,
       "error_after": 2500.0,
       "solved": false
     },
@@ -52842,16 +52764,16 @@
           "weight_after": 0.15
         }
       ],
-      "pred_before": 288700.0,
-      "pred_after": 288700.0,
-      "error_before": -1000.0,
-      "error_after": -1000.0,
-      "solved": false
+      "pred_before": 288800.0,
+      "pred_after": 288900.0,
+      "error_before": -900.0,
+      "error_after": -800.0,
+      "solved": true
     },
     {
-      "step_day_index": 954,
-      "target_date": "2026-10-18",
-      "attempt_number": 2,
+      "step_day_index": 956,
+      "target_date": "2026-10-25",
+      "attempt_number": 1,
       "rewound_to_date": "2026-10-12",
       "corrected_rows": [
         {
@@ -52861,16 +52783,16 @@
           "weight_after": 0.0225
         }
       ],
-      "pred_before": 288700.0,
-      "pred_after": 288700.0,
-      "error_before": -1000.0,
-      "error_after": -1000.0,
+      "pred_before": 277000.0,
+      "pred_after": 276900.0,
+      "error_before": -1500.0,
+      "error_after": -1600.0,
       "solved": false
     },
     {
-      "step_day_index": 954,
-      "target_date": "2026-10-18",
-      "attempt_number": 3,
+      "step_day_index": 956,
+      "target_date": "2026-10-25",
+      "attempt_number": 2,
       "rewound_to_date": "2026-10-12",
       "corrected_rows": [
         {
@@ -52880,16 +52802,16 @@
           "weight_after": 0.0034
         }
       ],
-      "pred_before": 288700.0,
-      "pred_after": 288700.0,
-      "error_before": -1000.0,
-      "error_after": -1000.0,
+      "pred_before": 276900.0,
+      "pred_after": 277000.0,
+      "error_before": -1600.0,
+      "error_after": -1500.0,
       "solved": false
     },
     {
-      "step_day_index": 955,
-      "target_date": "2026-10-19",
-      "attempt_number": 1,
+      "step_day_index": 956,
+      "target_date": "2026-10-25",
+      "attempt_number": 3,
       "rewound_to_date": "2026-10-12",
       "corrected_rows": [
         {
@@ -52899,16 +52821,16 @@
           "weight_after": 0.0005
         }
       ],
-      "pred_before": 291200.0,
-      "pred_after": 291200.0,
-      "error_before": 1000.0,
-      "error_after": 1000.0,
+      "pred_before": 277000.0,
+      "pred_after": 277000.0,
+      "error_before": -1500.0,
+      "error_after": -1500.0,
       "solved": false
     },
     {
-      "step_day_index": 955,
-      "target_date": "2026-10-19",
-      "attempt_number": 2,
+      "step_day_index": 957,
+      "target_date": "2026-10-26",
+      "attempt_number": 1,
       "rewound_to_date": "2026-10-12",
       "corrected_rows": [
         {
@@ -52918,16 +52840,16 @@
           "weight_after": 0.0001
         }
       ],
-      "pred_before": 291200.0,
-      "pred_after": 291200.0,
-      "error_before": 1000.0,
-      "error_after": 1000.0,
+      "pred_before": 279100.0,
+      "pred_after": 279100.0,
+      "error_before": -2400.0,
+      "error_after": -2400.0,
       "solved": false
     },
     {
-      "step_day_index": 955,
-      "target_date": "2026-10-19",
-      "attempt_number": 3,
+      "step_day_index": 957,
+      "target_date": "2026-10-26",
+      "attempt_number": 2,
       "rewound_to_date": "2026-10-12",
       "corrected_rows": [
         {
@@ -52937,92 +52859,16 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 291200.0,
-      "pred_after": 291200.0,
-      "error_before": 1000.0,
-      "error_after": 1000.0,
-      "solved": false
-    },
-    {
-      "step_day_index": 956,
-      "target_date": "2026-10-25",
-      "attempt_number": 1,
-      "rewound_to_date": "2026-10-12",
-      "corrected_rows": [
-        {
-          "row_date": "2026-10-12",
-          "anomaly_reason": "High residual leverage / regime outlier",
-          "weight_before": 0.0,
-          "weight_after": 0.0
-        }
-      ],
-      "pred_before": 277000.0,
-      "pred_after": 277000.0,
-      "error_before": -1500.0,
-      "error_after": -1500.0,
-      "solved": false
-    },
-    {
-      "step_day_index": 956,
-      "target_date": "2026-10-25",
-      "attempt_number": 2,
-      "rewound_to_date": "2026-10-12",
-      "corrected_rows": [
-        {
-          "row_date": "2026-10-12",
-          "anomaly_reason": "High residual leverage / regime outlier",
-          "weight_before": 0.0,
-          "weight_after": 0.0
-        }
-      ],
-      "pred_before": 277000.0,
-      "pred_after": 277000.0,
-      "error_before": -1500.0,
-      "error_after": -1500.0,
-      "solved": false
-    },
-    {
-      "step_day_index": 956,
-      "target_date": "2026-10-25",
-      "attempt_number": 3,
-      "rewound_to_date": "2026-10-12",
-      "corrected_rows": [
-        {
-          "row_date": "2026-10-12",
-          "anomaly_reason": "High residual leverage / regime outlier",
-          "weight_before": 0.0,
-          "weight_after": 0.0
-        }
-      ],
-      "pred_before": 277000.0,
-      "pred_after": 277000.0,
-      "error_before": -1500.0,
-      "error_after": -1500.0,
-      "solved": false
-    },
-    {
-      "step_day_index": 957,
-      "target_date": "2026-10-26",
-      "attempt_number": 1,
-      "rewound_to_date": "2026-10-12",
-      "corrected_rows": [
-        {
-          "row_date": "2026-10-12",
-          "anomaly_reason": "High residual leverage / regime outlier",
-          "weight_before": 0.0,
-          "weight_after": 0.0
-        }
-      ],
-      "pred_before": 278900.0,
+      "pred_before": 279100.0,
       "pred_after": 279000.0,
-      "error_before": -2600.0,
+      "error_before": -2400.0,
       "error_after": -2500.0,
       "solved": false
     },
     {
       "step_day_index": 957,
       "target_date": "2026-10-26",
-      "attempt_number": 2,
+      "attempt_number": 3,
       "rewound_to_date": "2026-10-12",
       "corrected_rows": [
         {
@@ -53036,25 +52882,6 @@
       "pred_after": 278900.0,
       "error_before": -2500.0,
       "error_after": -2600.0,
-      "solved": false
-    },
-    {
-      "step_day_index": 957,
-      "target_date": "2026-10-26",
-      "attempt_number": 3,
-      "rewound_to_date": "2026-10-12",
-      "corrected_rows": [
-        {
-          "row_date": "2026-10-12",
-          "anomaly_reason": "High residual leverage / regime outlier",
-          "weight_before": 0.0,
-          "weight_after": 0.0
-        }
-      ],
-      "pred_before": 278900.0,
-      "pred_after": 278800.0,
-      "error_before": -2600.0,
-      "error_after": -2700.0,
       "solved": false
     },
     {
@@ -53090,9 +52917,9 @@
         }
       ],
       "pred_before": 282300.0,
-      "pred_after": 282300.0,
+      "pred_after": 282200.0,
       "error_before": -900.0,
-      "error_after": -900.0,
+      "error_after": -1000.0,
       "solved": false
     },
     {
@@ -53108,9 +52935,9 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 282300.0,
+      "pred_before": 282200.0,
       "pred_after": 282200.0,
-      "error_before": -900.0,
+      "error_before": -1000.0,
       "error_after": -1000.0,
       "solved": false
     },
@@ -53127,9 +52954,9 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 272700.0,
+      "pred_before": 272800.0,
       "pred_after": 272800.0,
-      "error_before": -1600.0,
+      "error_before": -1500.0,
       "error_after": -1500.0,
       "solved": false
     },
@@ -53147,9 +52974,9 @@
         }
       ],
       "pred_before": 272800.0,
-      "pred_after": 272700.0,
+      "pred_after": 272900.0,
       "error_before": -1500.0,
-      "error_after": -1600.0,
+      "error_after": -1400.0,
       "solved": false
     },
     {
@@ -53165,9 +52992,9 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 272700.0,
+      "pred_before": 272900.0,
       "pred_after": 272800.0,
-      "error_before": -1600.0,
+      "error_before": -1400.0,
       "error_after": -1500.0,
       "solved": false
     },
@@ -53184,10 +53011,10 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 286800.0,
-      "pred_after": 286800.0,
-      "error_before": -2100.0,
-      "error_after": -2100.0,
+      "pred_before": 286900.0,
+      "pred_after": 287000.0,
+      "error_before": -2000.0,
+      "error_after": -1900.0,
       "solved": false
     },
     {
@@ -53203,10 +53030,10 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 286800.0,
-      "pred_after": 286800.0,
-      "error_before": -2100.0,
-      "error_after": -2100.0,
+      "pred_before": 287000.0,
+      "pred_after": 287000.0,
+      "error_before": -1900.0,
+      "error_after": -1900.0,
       "solved": false
     },
     {
@@ -53222,111 +53049,16 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 286800.0,
-      "pred_after": 286800.0,
-      "error_before": -2100.0,
-      "error_after": -2100.0,
-      "solved": false
-    },
-    {
-      "step_day_index": 968,
-      "target_date": "2026-11-08",
-      "attempt_number": 1,
-      "rewound_to_date": "2026-10-12",
-      "corrected_rows": [
-        {
-          "row_date": "2026-10-12",
-          "anomaly_reason": "High residual leverage / regime outlier",
-          "weight_before": 0.0,
-          "weight_after": 0.0
-        }
-      ],
-      "pred_before": 283300.0,
-      "pred_after": 283400.0,
-      "error_before": 300.0,
-      "error_after": 400.0,
-      "solved": false
-    },
-    {
-      "step_day_index": 968,
-      "target_date": "2026-11-08",
-      "attempt_number": 2,
-      "rewound_to_date": "2026-10-12",
-      "corrected_rows": [
-        {
-          "row_date": "2026-10-12",
-          "anomaly_reason": "High residual leverage / regime outlier",
-          "weight_before": 0.0,
-          "weight_after": 0.0
-        }
-      ],
-      "pred_before": 283400.0,
-      "pred_after": 283300.0,
-      "error_before": 400.0,
-      "error_after": 300.0,
-      "solved": false
-    },
-    {
-      "step_day_index": 968,
-      "target_date": "2026-11-08",
-      "attempt_number": 3,
-      "rewound_to_date": "2026-10-12",
-      "corrected_rows": [
-        {
-          "row_date": "2026-10-12",
-          "anomaly_reason": "High residual leverage / regime outlier",
-          "weight_before": 0.0,
-          "weight_after": 0.0
-        }
-      ],
-      "pred_before": 283300.0,
-      "pred_after": 283500.0,
-      "error_before": 300.0,
-      "error_after": 500.0,
+      "pred_before": 287000.0,
+      "pred_after": 286900.0,
+      "error_before": -1900.0,
+      "error_after": -2000.0,
       "solved": false
     },
     {
       "step_day_index": 969,
       "target_date": "2026-11-09",
       "attempt_number": 1,
-      "rewound_to_date": "2026-10-12",
-      "corrected_rows": [
-        {
-          "row_date": "2026-10-12",
-          "anomaly_reason": "High residual leverage / regime outlier",
-          "weight_before": 0.0,
-          "weight_after": 0.0
-        }
-      ],
-      "pred_before": 285300.0,
-      "pred_after": 285300.0,
-      "error_before": 1000.0,
-      "error_after": 1000.0,
-      "solved": false
-    },
-    {
-      "step_day_index": 969,
-      "target_date": "2026-11-09",
-      "attempt_number": 2,
-      "rewound_to_date": "2026-10-12",
-      "corrected_rows": [
-        {
-          "row_date": "2026-10-12",
-          "anomaly_reason": "High residual leverage / regime outlier",
-          "weight_before": 0.0,
-          "weight_after": 0.0
-        }
-      ],
-      "pred_before": 285300.0,
-      "pred_after": 285400.0,
-      "error_before": 1000.0,
-      "error_after": 1100.0,
-      "solved": false
-    },
-    {
-      "step_day_index": 969,
-      "target_date": "2026-11-09",
-      "attempt_number": 3,
       "rewound_to_date": "2026-10-12",
       "corrected_rows": [
         {
@@ -53343,6 +53075,44 @@
       "solved": false
     },
     {
+      "step_day_index": 969,
+      "target_date": "2026-11-09",
+      "attempt_number": 2,
+      "rewound_to_date": "2026-10-12",
+      "corrected_rows": [
+        {
+          "row_date": "2026-10-12",
+          "anomaly_reason": "High residual leverage / regime outlier",
+          "weight_before": 0.0,
+          "weight_after": 0.0
+        }
+      ],
+      "pred_before": 285400.0,
+      "pred_after": 285300.0,
+      "error_before": 1100.0,
+      "error_after": 1000.0,
+      "solved": false
+    },
+    {
+      "step_day_index": 969,
+      "target_date": "2026-11-09",
+      "attempt_number": 3,
+      "rewound_to_date": "2026-10-12",
+      "corrected_rows": [
+        {
+          "row_date": "2026-10-12",
+          "anomaly_reason": "High residual leverage / regime outlier",
+          "weight_before": 0.0,
+          "weight_after": 0.0
+        }
+      ],
+      "pred_before": 285300.0,
+      "pred_after": 285400.0,
+      "error_before": 1000.0,
+      "error_after": 1100.0,
+      "solved": false
+    },
+    {
       "step_day_index": 970,
       "target_date": "2026-11-13",
       "attempt_number": 1,
@@ -53355,10 +53125,10 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 270500.0,
-      "pred_after": 270400.0,
-      "error_before": -1200.0,
-      "error_after": -1300.0,
+      "pred_before": 270300.0,
+      "pred_after": 270300.0,
+      "error_before": -1400.0,
+      "error_after": -1400.0,
       "solved": false
     },
     {
@@ -53374,9 +53144,9 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 270400.0,
+      "pred_before": 270300.0,
       "pred_after": 270400.0,
-      "error_before": -1300.0,
+      "error_before": -1400.0,
       "error_after": -1300.0,
       "solved": false
     },
@@ -53413,9 +53183,9 @@
         }
       ],
       "pred_before": 269100.0,
-      "pred_after": 269000.0,
+      "pred_after": 269100.0,
       "error_before": 1900.0,
-      "error_after": 1800.0,
+      "error_after": 1900.0,
       "solved": false
     },
     {
@@ -53431,9 +53201,9 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 269000.0,
+      "pred_before": 269100.0,
       "pred_after": 269000.0,
-      "error_before": 1800.0,
+      "error_before": 1900.0,
       "error_after": 1800.0,
       "solved": false
     },
@@ -53457,8 +53227,8 @@
       "solved": false
     },
     {
-      "step_day_index": 975,
-      "target_date": "2026-11-19",
+      "step_day_index": 976,
+      "target_date": "2026-11-20",
       "attempt_number": 1,
       "rewound_to_date": "2026-10-12",
       "corrected_rows": [
@@ -53469,15 +53239,15 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 256700.0,
-      "pred_after": 256700.0,
+      "pred_before": 244500.0,
+      "pred_after": 244400.0,
       "error_before": -900.0,
-      "error_after": -900.0,
+      "error_after": -1000.0,
       "solved": false
     },
     {
-      "step_day_index": 975,
-      "target_date": "2026-11-19",
+      "step_day_index": 976,
+      "target_date": "2026-11-20",
       "attempt_number": 2,
       "rewound_to_date": "2026-10-12",
       "corrected_rows": [
@@ -53488,15 +53258,15 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 256700.0,
-      "pred_after": 256700.0,
-      "error_before": -900.0,
+      "pred_before": 244400.0,
+      "pred_after": 244500.0,
+      "error_before": -1000.0,
       "error_after": -900.0,
       "solved": false
     },
     {
-      "step_day_index": 975,
-      "target_date": "2026-11-19",
+      "step_day_index": 976,
+      "target_date": "2026-11-20",
       "attempt_number": 3,
       "rewound_to_date": "2026-10-12",
       "corrected_rows": [
@@ -53507,11 +53277,11 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 256700.0,
-      "pred_after": 256800.0,
+      "pred_before": 244500.0,
+      "pred_after": 244500.0,
       "error_before": -900.0,
-      "error_after": -800.0,
-      "solved": true
+      "error_after": -900.0,
+      "solved": false
     },
     {
       "step_day_index": 980,
@@ -53546,9 +53316,9 @@
         }
       ],
       "pred_before": 243200.0,
-      "pred_after": 243300.0,
+      "pred_after": 243200.0,
       "error_before": 1800.0,
-      "error_after": 1900.0,
+      "error_after": 1800.0,
       "solved": false
     },
     {
@@ -53564,10 +53334,10 @@
           "weight_after": 0.0034
         }
       ],
-      "pred_before": 243300.0,
-      "pred_after": 243300.0,
-      "error_before": 1900.0,
-      "error_after": 1900.0,
+      "pred_before": 243200.0,
+      "pred_after": 243200.0,
+      "error_before": 1800.0,
+      "error_after": 1800.0,
       "solved": false
     },
     {
@@ -53583,10 +53353,10 @@
           "weight_after": 0.0005
         }
       ],
-      "pred_before": 243700.0,
-      "pred_after": 243700.0,
-      "error_before": 900.0,
-      "error_after": 900.0,
+      "pred_before": 243800.0,
+      "pred_after": 243900.0,
+      "error_before": 1000.0,
+      "error_after": 1100.0,
       "solved": false
     },
     {
@@ -53602,10 +53372,10 @@
           "weight_after": 0.0001
         }
       ],
-      "pred_before": 243700.0,
-      "pred_after": 243900.0,
-      "error_before": 900.0,
-      "error_after": 1100.0,
+      "pred_before": 243900.0,
+      "pred_after": 243800.0,
+      "error_before": 1100.0,
+      "error_after": 1000.0,
       "solved": false
     },
     {
@@ -53621,10 +53391,10 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 243900.0,
-      "pred_after": 243900.0,
-      "error_before": 1100.0,
-      "error_after": 1100.0,
+      "pred_before": 243800.0,
+      "pred_after": 243800.0,
+      "error_before": 1000.0,
+      "error_after": 1000.0,
       "solved": false
     },
     {
@@ -53640,10 +53410,10 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 243300.0,
-      "pred_after": 243300.0,
-      "error_before": -2800.0,
-      "error_after": -2800.0,
+      "pred_before": 243400.0,
+      "pred_after": 243400.0,
+      "error_before": -2700.0,
+      "error_after": -2700.0,
       "solved": false
     },
     {
@@ -53659,10 +53429,10 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 243300.0,
-      "pred_after": 243300.0,
-      "error_before": -2800.0,
-      "error_after": -2800.0,
+      "pred_before": 243400.0,
+      "pred_after": 243400.0,
+      "error_before": -2700.0,
+      "error_after": -2700.0,
       "solved": false
     },
     {
@@ -53678,10 +53448,10 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 243300.0,
-      "pred_after": 243300.0,
-      "error_before": -2800.0,
-      "error_after": -2800.0,
+      "pred_before": 243400.0,
+      "pred_after": 243400.0,
+      "error_before": -2700.0,
+      "error_after": -2700.0,
       "solved": false
     },
     {
@@ -53697,9 +53467,9 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 249600.0,
+      "pred_before": 249500.0,
       "pred_after": 249500.0,
-      "error_before": 1500.0,
+      "error_before": 1400.0,
       "error_after": 1400.0,
       "solved": false
     },
@@ -53754,10 +53524,10 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 250200.0,
-      "pred_after": 250200.0,
-      "error_before": 1100.0,
-      "error_after": 1100.0,
+      "pred_before": 250400.0,
+      "pred_after": 250400.0,
+      "error_before": 1300.0,
+      "error_after": 1300.0,
       "solved": false
     },
     {
@@ -53773,10 +53543,10 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 250200.0,
-      "pred_after": 250100.0,
-      "error_before": 1100.0,
-      "error_after": 1000.0,
+      "pred_before": 250400.0,
+      "pred_after": 250500.0,
+      "error_before": 1300.0,
+      "error_after": 1400.0,
       "solved": false
     },
     {
@@ -53792,10 +53562,10 @@
           "weight_after": 0.0
         }
       ],
-      "pred_before": 250100.0,
-      "pred_after": 250200.0,
-      "error_before": 1000.0,
-      "error_after": 1100.0,
+      "pred_before": 250500.0,
+      "pred_after": 250400.0,
+      "error_before": 1400.0,
+      "error_after": 1300.0,
       "solved": false
     }
   ]
