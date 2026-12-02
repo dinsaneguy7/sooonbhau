@@ -44,6 +44,7 @@
     <button class="tab-btn" onclick="showTab('errors', this)">4. Error Attribution & Drift</button>
     <button class="tab-btn" onclick="showTab('params', this)">5. All Parameters (30+)</button>
     <button class="tab-btn" onclick="showTab('past', this)">6. Past Predictions</button>
+    <button class="tab-btn" onclick="showTab('model2', this)">7. Model 2 (Untitled3.ipynb)</button>
   </div>
 
   <div id="live" class="panel active">
@@ -96,6 +97,13 @@
     <div class="card">
       <div class="label">Past Predictions Log (Predicted vs Actual & Reason)</div>
       <table id="past-table"></table>
+    </div>
+  </div>
+
+  <div id="model2" class="panel">
+    <div class="card">
+      <div class="label">Model 2 Output (Exact Untitled3.ipynb Runner)</div>
+      <div id="model2-box" style="margin-top:12px;font-size:0.9rem;line-height:1.7;">Loading Model 2...</div>
     </div>
   </div>
 
@@ -186,6 +194,17 @@
         document.getElementById("past-table").innerHTML = rows.map((r, i) =>
           `<tr>${r.map(cell => i === 0 ? `<th>${cell}</th>` : `<td>${cell}</td>`).join("")}</tr>`
         ).join("");
+
+        try {
+          const m2 = await fetch(`${BASE}/model2/prediction.json${bust}`).then(r => r.ok ? r.json() : null);
+          document.getElementById("model2-box").innerHTML = m2 ? `
+            <b>Generated:</b> ${m2.generated_npt} | <b>Predicted For:</b> ${m2.predicted_for}<br/>
+            <b>Confidence Score:</b> <span style="color:var(--green)">${m2.confidence_pct}%</span> |
+            <b>Verdict (±300 NPR):</b> <b>${m2.verdict}</b><br/>
+            <b>Current Official:</b> Rs ${(m2.current_npr ?? 0).toLocaleString()} |
+            <b>24h Predicted:</b> <span style="color:var(--gold)">Rs ${(m2.predicted_npr ?? 0).toLocaleString()} (${m2.delta_npr >= 0 ? "+" : ""}${m2.delta_npr})</span>
+          ` : "Waiting for Model 2 GitHub Actions workflow to finish...";
+        } catch (_) {}
       } catch (err) {
         document.getElementById("last-updated").textContent = "Error loading data from GitHub outputs/. Run the GitHub Actions workflow first.";
       }

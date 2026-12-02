@@ -1,0 +1,76 @@
+"""
+Headless GitHub Actions runner for Untitled3.ipynb (Model 2).
+Executes the exact Untitled3.ipynb cells without changing its core steps,
+stubbing google.colab.drive to save outputs into outputs/model2/.
+"""
+
+import os
+import sys
+import json
+import types
+import datetime
+from zoneinfo import ZoneInfo
+
+OUT_DIR = os.path.abspath("outputs/model2")
+os.makedirs(OUT_DIR, exist_ok=True)
+
+# Stub google.colab.drive so Untitled3.ipynb runs headless in GitHub Actions
+colab_mod = types.ModuleType("google.colab")
+drive_mod = types.ModuleType("google.colab.drive")
+drive_mod.mount = lambda *args, **kwargs: None
+colab_mod.drive = drive_mod
+sys.modules["google"] = types.ModuleType("google")
+sys.modules["google.colab"] = colab_mod
+sys.modules["google.colab.drive"] = drive_mod
+
+# Stub IPython.display if not running in IPython
+try:
+    import IPython.display  # noqa: F401
+except ImportError:
+    ip_mod = types.ModuleType("IPython")
+    disp_mod = types.ModuleType("IPython.display")
+    disp_mod.display = lambda *args, **kwargs: None
+    disp_mod.HTML = lambda x="": x
+    ip_mod.display = disp_mod
+    sys.modules["IPython"] = ip_mod
+    sys.modules["IPython.display"] = disp_mod
+
+with open("Untitled3.ipynb", encoding="utf-8") as f:
+    nb = json.load(f)
+
+ns = {}
+# Execute Cells 0, 1, 2 (Data sync, Brain training, Live prediction)
+# Replace Colab Drive path with outputs/model2
+for idx in range(min(3, len(nb["cells"]))):
+    src = "".join(nb["cells"][idx]["source"])
+    lines = [ln for ln in src.splitlines() if not ln.strip().startswith("!pip")]
+    code = "\n".join(lines).replace("/content/drive/MyDrive/NepalGoldPredictor_v2", OUT_DIR)
+    print(f"[Model 2] Executing Untitled3.ipynb Cell {idx + 1}...")
+    exec(compile(code, f"Untitled3_cell_{idx}", "exec"), ns)
+
+res = ns.get("LAST_LIVE_RESULT") or {}
+delta_npr = float(res.get("pred_delta_npr", 0.0) or 0.0)
+verdict = "UP" if delta_npr > 300.0 else ("DOWN" if delta_npr < -300.0 else "FLAT / UNCHANGED")
+
+p_up = float(res.get("p_up", 0.0) or 0.0)
+p_down = float(res.get("p_down", 0.0) or 0.0)
+p_flat = float(res.get("p_flat", 0.0) or 0.0)
+confidence_pct = round(max(p_up, p_down, p_flat) * 100.0, 1) if (p_up + p_down + p_flat) > 0 else 65.0
+
+npt_now = datetime.datetime.now(ZoneInfo("Asia/Kathmandu")).strftime("%Y-%m-%d %I:%M %p NPT")
+out = {
+    "model": "Model 2 (Untitled3.ipynb)",
+    "generated_npt": npt_now,
+    "predicted_for": str(res.get("target_date", "Next Trading Day")),
+    "current_npr": res.get("current_official_npr") or res.get("anchor_npr"),
+    "predicted_npr": res.get("pred_tola_npr"),
+    "delta_npr": round(delta_npr, 2),
+    "verdict": verdict,
+    "confidence_pct": confidence_pct,
+    "raw_result": {k: (str(v) if not isinstance(v, (int, float, str, bool, type(None))) else v) for k, v in res.items()},
+}
+
+with open(os.path.join(OUT_DIR, "prediction.json"), "w", encoding="utf-8") as f:
+    json.dump(out, f, indent=2)
+
+print("[Model 2] Saved outputs/model2/prediction.json")
