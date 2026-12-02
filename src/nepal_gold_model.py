@@ -552,6 +552,29 @@ def run_pipeline():
     with open(os.path.join(OUTPUT_DIR, "walkforward_metrics.json"), "w", encoding="utf-8") as f:
         json.dump(metrics_out, f, indent=2)
 
+    # Save scheduled slot snapshot (13:00, 16:00, 20:00, 03:00 AM NPT)
+    slots_path = os.path.join(OUTPUT_DIR, "intraday_slots.json")
+    h = now_npt_dt.hour
+    slot_label = "03:00 AM NPT" if h < 8 else ("13:00 NPT" if h < 15 else ("16:00 NPT" if h < 18 else "20:00 NPT"))
+    slots_data = {}
+    if os.path.exists(slots_path):
+        try:
+            slots_data = json.load(open(slots_path, encoding="utf-8"))
+        except Exception:
+            slots_data = {}
+    slots_data[slot_label] = {
+        "slot": slot_label,
+        "updated_npt": prediction_out["generated_npt"],
+        "predicted_for": prediction_out["predicted_for_datetime_npt"],
+        "predicted_npr": prediction_out["predicted_locked_npr_tola_24h"],
+        "current_npr": prediction_out["current_locked_npr_tola"],
+        "delta_npr": prediction_out["predicted_delta_npr"],
+        "verdict": verdict,
+        "confidence_pct": confidence_pct,
+    }
+    with open(slots_path, "w", encoding="utf-8") as f:
+        json.dump(slots_data, f, indent=2)
+
     # Append to persistent past_predictions.csv
     past_path = os.path.join(DATA_DIR, "past_predictions.csv")
     new_row = pd.DataFrame([{

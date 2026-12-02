@@ -5,8 +5,11 @@ on:
   push:
     branches: [ main, master ]
   schedule:
-    # 04:00 UTC = 09:45 NPT (ahead of FENEGOSIDA 11:00 NPT daily rate)
-    - cron: '0 4 * * *'
+    # 13:00, 16:00, 20:00, and 03:00 AM NPT (UTC+5:45)
+    - cron: '15 7 * * *'
+    - cron: '15 10 * * *'
+    - cron: '15 14 * * *'
+    - cron: '15 21 * * *'
 
 permissions:
   contents: write

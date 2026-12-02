@@ -48,6 +48,10 @@
 
   <div id="live" class="panel active">
     <div class="grid" id="live-cards"></div>
+    <div class="card" style="margin-bottom:18px;">
+      <div class="label">Scheduled Slot Predictions (13:00 / 16:00 / 20:00 / 03:00 AM NPT)</div>
+      <table id="slots-table"></table>
+    </div>
     <div class="card">
       <div class="label">FENEGOSIDA Locked Cost Stack Calculation (Current vs 24h Predicted)</div>
       <table id="calc-table"></table>
@@ -109,14 +113,26 @@
     async function loadAll() {
       const bust = `?t=${Date.now()}`;
       try {
-        const [pred, metrics, clusters, frames, params, pastCsv] = await Promise.all([
+        const [pred, metrics, clusters, frames, params, pastCsv, slots] = await Promise.all([
           fetch(`${BASE}/prediction_24h.json${bust}`).then(r => r.json()),
           fetch(`${BASE}/walkforward_metrics.json${bust}`).then(r => r.json()),
           fetch(`${BASE}/clusters.json${bust}`).then(r => r.json()),
           fetch(`${BASE}/training_frames.json${bust}`).then(r => r.json()),
           fetch(`${BASE}/parameters.json${bust}`).then(r => r.json()),
-          fetch(`${BASE}/data/past_predictions.csv${bust}`).then(r => r.text())
+          fetch(`${BASE}/data/past_predictions.csv${bust}`).then(r => r.text()),
+          fetch(`${BASE}/intraday_slots.json${bust}`).then(r => r.ok ? r.json() : {}).catch(() => ({}))
         ]);
+
+        const slotOrder = ["13:00 NPT", "16:00 NPT", "20:00 NPT", "03:00 AM NPT"];
+        document.getElementById("slots-table").innerHTML = `
+          <tr><th>Slot (NPT)</th><th>Updated At</th><th>Predicted For</th><th>Predicted (NPR)</th><th>Verdict</th><th>Confidence</th></tr>
+          ${slotOrder.map(s => {
+            const d = slots[s];
+            return d
+              ? `<tr><td><b>${s}</b></td><td>${d.updated_npt}</td><td>${d.predicted_for}</td><td>Rs ${d.predicted_npr.toLocaleString()} (${d.delta_npr >= 0 ? "+" : ""}${d.delta_npr})</td><td>${d.verdict}</td><td>${d.confidence_pct}%</td></tr>`
+              : `<tr><td><b>${s}</b></td><td colspan="5" style="color:var(--muted)">Waiting for scheduled run...</td></tr>`;
+          }).join("")}
+        `;
 
         document.getElementById("last-updated").textContent = `Prediction Made At: ${pred.generated_npt} | Prediction Made For: ${pred.predicted_for_datetime_npt || "Next Trading Day 11:00 AM NPT"} | Today Locked: ${pred.today_locked ? "Yes" : "No"}`;
 
