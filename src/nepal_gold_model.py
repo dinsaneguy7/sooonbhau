@@ -164,13 +164,11 @@ def fetch_latest_fenegosida_npr() -> float | None:
                 data = r.json()
                 if isinstance(data, list) and data:
                     for item in data:
-                        rt = str(item.get("rateType", "")).upper()
-                        if "FINE" in rt or "9999" in rt or "TOLA" in rt:
+                        rt = str(item.get("rateType", "")).strip()
+                        if ("छापावाल सुन" in rt and "तोला" in rt) or ("FINE" in rt.upper() and "TOLA" in rt.upper()):
                             val = item.get("baseRatePerGram")
                             if val is not None:
-                                v = float(str(val).replace(",", ""))
-                                # baseRatePerGram is per 10g; convert 10g -> 1 tola (11.6638g) if needed
-                                return round(v * 1.16638, 2) if v < 225000 else v
+                                return float(str(val).replace(",", ""))
                     # Fallback to first item with baseRatePerGram
                     for item in data:
                         val = item.get("baseRatePerGram")
