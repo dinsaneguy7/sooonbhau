@@ -9,10 +9,7 @@ on:
       - 'src/run_model2_notebook.py'
       - '.github/workflows/model2_forecast.yml'
   schedule:
-    - cron: '20 7 * * *'
-    - cron: '20 10 * * *'
-    - cron: '20 14 * * *'
-    - cron: '20 21 * * *'
+    - cron: '*/10 * * * *'
 
 permissions:
   contents: write
