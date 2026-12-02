@@ -196,7 +196,8 @@
         ).join("");
 
         try {
-          const m2 = await fetch(`${BASE}/model2/prediction.json${bust}`).then(r => r.ok ? r.json() : null);
+          const m2Text = await fetch(`${BASE}/model2/prediction.json${bust}`).then(r => r.ok ? r.text() : null);
+          const m2 = m2Text ? JSON.parse(m2Text.replace(/\bNaN\b|-?\bInfinity\b/g, "null")) : null;
           if (m2) {
             const cur = Number(m2.current_npr || 0);
             const pred2 = Number(m2.predicted_npr || 0);

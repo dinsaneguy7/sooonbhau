@@ -68,7 +68,7 @@ out = {
     "delta_npr": round(delta_npr, 2),
     "verdict": verdict,
     "confidence_pct": confidence_pct,
-    "raw_result": {k: (str(v) if not isinstance(v, (int, float, str, bool, type(None))) else v) for k, v in res.items()},
+    "raw_result": {k: (None if isinstance(v, float) and (v != v) else (str(v) if not isinstance(v, (int, float, str, bool, type(None))) else v)) for k, v in res.items()},
 }
 
 with open(os.path.join(OUT_DIR, "prediction.json"), "w", encoding="utf-8") as f:
