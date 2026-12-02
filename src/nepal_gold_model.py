@@ -361,8 +361,8 @@ def run_pipeline():
 
         scaler = StandardScaler()
         ridge = Ridge(alpha=10.0).fit(scaler.fit_transform(X_tr), y_tr)
-        lgbm = lgb.LGBMRegressor(n_estimators=200, learning_rate=0.03, max_depth=4, subsample=0.8, random_state=42, verbose=-1).fit(X_tr, y_tr)
-        xgbr = xgb.XGBRegressor(n_estimators=200, learning_rate=0.03, max_depth=4, subsample=0.8, random_state=42, verbosity=0).fit(X_tr, y_tr)
+        lgbm = lgb.LGBMRegressor(objective="huber", n_estimators=250, learning_rate=0.03, max_depth=4, subsample=0.8, random_state=42, verbose=-1).fit(X_tr, y_tr)
+        xgbr = xgb.XGBRegressor(objective="reg:pseudohubererror", n_estimators=250, learning_rate=0.03, max_depth=4, subsample=0.8, random_state=42, verbosity=0).fit(X_tr, y_tr)
 
         p_lgb = lgbm.predict(X_te)
         p_xgb = xgbr.predict(X_te)
@@ -421,8 +421,8 @@ def run_pipeline():
 
     final_scaler = StandardScaler()
     final_ridge = Ridge(alpha=10.0).fit(final_scaler.fit_transform(X_all), y_all, sample_weight=sample_weights)
-    final_lgbm = lgb.LGBMRegressor(n_estimators=250, learning_rate=0.03, max_depth=4, subsample=0.8, random_state=42, verbose=-1).fit(X_all, y_all, sample_weight=sample_weights)
-    final_xgb = xgb.XGBRegressor(n_estimators=250, learning_rate=0.03, max_depth=4, subsample=0.8, random_state=42, verbosity=0).fit(X_all, y_all, sample_weight=sample_weights)
+    final_lgbm = lgb.LGBMRegressor(objective="huber", n_estimators=300, learning_rate=0.03, max_depth=4, subsample=0.8, random_state=42, verbose=-1).fit(X_all, y_all, sample_weight=sample_weights)
+    final_xgb = xgb.XGBRegressor(objective="reg:pseudohubererror", n_estimators=300, learning_rate=0.03, max_depth=4, subsample=0.8, random_state=42, verbosity=0).fit(X_all, y_all, sample_weight=sample_weights)
 
     latest_X = latest_row.copy()
     latest_X["regime"] = latest_regime
@@ -445,7 +445,10 @@ def run_pipeline():
 
     pred_xau_24h = cur_xau + pred_norm_atr * cur_atr
     residuals = np.array(actuals_all) - np.array(preds_all)
-    empirical_ci95_atr = float(np.percentile(np.abs(residuals), 95))
+    # Regime-specific empirical 95% CI so calm regimes aren't inflated by crisis days
+    reg_mask = (recent_te["regime"].values == latest_regime)
+    reg_res = residuals[reg_mask] if np.sum(reg_mask) >= 20 else residuals
+    empirical_ci95_atr = float(np.percentile(np.abs(reg_res), 95))
     ci_half_usd = empirical_ci95_atr * cur_atr
     ci_low_usd = pred_xau_24h - ci_half_usd
     ci_high_usd = pred_xau_24h + ci_half_usd
