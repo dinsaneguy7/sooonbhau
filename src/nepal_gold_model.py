@@ -155,17 +155,22 @@ def fetch_nrb_usd_history(days: int = 365) -> pd.Series:
 
 
 def fetch_latest_fenegosida_npr() -> float | None:
-    try:
-        r = requests.get(FENE_API, timeout=15)
-        if r.ok:
-            data = r.json().get("data", [])
-            if isinstance(data, list) and len(data) > 0:
-                latest = data[0]
-                for key in ("fine_gold_tola", "hallmark_tola", "price", "rate"):
-                    if key in latest and latest[key]:
-                        return float(str(latest[key]).replace(",", ""))
-    except Exception as e:
-        print(f"[WARN] FENEGOSIDA fetch issue: {e}")
+    today_npt = datetime.datetime.now(NPT_TZ).date()
+    for offset in range(4):
+        ds = (today_npt - datetime.timedelta(days=offset)).isoformat()
+        try:
+            r = requests.get(FENE_API, params={"date": ds}, timeout=15)
+            if r.ok:
+                data = r.json()
+                if isinstance(data, list) and data:
+                    for item in data:
+                        rt = str(item.get("rateType", "")).upper()
+                        if "FINE" in rt or "9999" in rt or "TOLA" in rt:
+                            val = item.get("baseRatePerGram")
+                            if val is not None:
+                                return float(str(val).replace(",", ""))
+        except Exception as e:
+            print(f"[WARN] FENEGOSIDA fetch issue ({ds}): {e}")
     return None
 
 
