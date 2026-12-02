@@ -1,41 +1,43 @@
 {
-  "generated_utc": "2026-12-02T09:56:50.624746+00:00",
-  "generated_npt": "2026-12-02T15:41:50.624733+05:45",
+  "generated_utc": "2026-12-02T10:28:37.796875+00:00",
+  "generated_npt": "2026-12-02 04:13 PM NPT",
   "predicted_for_date_npt": "2026-12-03",
   "predicted_for_datetime_npt": "2026-12-03 11:00 AM NPT",
-  "confidence_score_pct": 68.4,
+  "today_locked": true,
+  "simple_reason": "Nepal's gold price is expected to drop over the next 24 hours mainly due to xau ret 1d, gvz ret 5d, and USD to Indian Rupee movement. Combined with the current USD/NPR rate of Rs 140.56 and 20.0% customs duty, the estimated wholesale price moves from Rs 234,286 to Rs 231,098 per tola.",
+  "confidence_score_pct": 66.6,
   "verdict_deadband_300": "DOWN",
   "regime_cluster": 1,
-  "current_xau_usd": 3649.6,
-  "predicted_xau_usd_24h": 3599.68,
-  "current_usd_npr": 132.7,
+  "current_xau_usd": 3649.0,
+  "predicted_xau_usd_24h": 3599.35,
+  "current_usd_npr": 140.56,
   "customs_pct": 20.0,
-  "current_locked_npr_tola": 221221.21,
-  "predicted_locked_npr_tola_24h": 218195.02,
-  "predicted_delta_npr": -3026.19,
+  "current_locked_npr_tola": 234285.91,
+  "predicted_locked_npr_tola_24h": 231098.4,
+  "predicted_delta_npr": -3187.51,
   "calculation_stack_current": {
-    "raw_npr": 181613.17,
-    "cif_npr": 182521.23,
-    "after_customs_npr": 219025.48,
-    "after_bank_npr": 220120.61,
-    "final_locked_npr": 221221.21
+    "raw_npr": 192338.73,
+    "cif_npr": 193300.42,
+    "after_customs_npr": 231960.51,
+    "after_bank_npr": 233120.31,
+    "final_locked_npr": 234285.91
   },
   "calculation_stack_predicted": {
-    "raw_npr": 179128.8,
-    "cif_npr": 180024.44,
-    "after_customs_npr": 216029.33,
-    "after_bank_npr": 217109.48,
-    "final_locked_npr": 218195.02
+    "raw_npr": 189721.92,
+    "cif_npr": 190670.53,
+    "after_customs_npr": 228804.63,
+    "after_bank_npr": 229948.66,
+    "final_locked_npr": 231098.4
   },
   "top_reasons": [
+    "xau_ret_1d (val=0.0059)",
     "gvz_ret_5d (val=-0.2015)",
-    "dxy_ret_1d (val=-0.0002)",
-    "silver_ret_1d (val=0.0239)",
-    "usd_inr_ret_1d (val=0.0077)"
+    "usd_inr_ret_1d (val=0.0077)",
+    "cnh_ret_5d (val=-0.0021)"
   ],
   "ensemble_weights": {
-    "lgbm": 0.3284,
-    "xgb": 0.3351,
-    "ridge": 0.3365
+    "lgbm": 0.3302,
+    "xgb": 0.337,
+    "ridge": 0.3328
   }
 }
