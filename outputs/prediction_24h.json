@@ -1,46 +1,46 @@
 {
-  "generated_utc": "2026-12-02T10:34:17.435854+00:00",
-  "generated_npt": "2026-12-02 04:19 PM NPT",
+  "generated_utc": "2026-12-02T10:40:11.548319+00:00",
+  "generated_npt": "2026-12-02 04:25 PM NPT",
   "predicted_for_date_npt": "2026-12-03",
   "predicted_for_datetime_npt": "2026-12-03 11:00 AM NPT",
   "today_locked": true,
-  "simple_reason": "Nepal's gold price is expected to drop over the next 24 hours mainly due to USD to Indian Rupee movement, US Dollar strength against major currencies, and gvz ret 5d. Combined with the current USD/NPR rate of Rs 152.91 and 20.0% customs duty, the estimated wholesale price moves from Rs 254,899 to Rs 250,657 per tola.",
-  "confidence_score_pct": 64.6,
+  "simple_reason": "Nepal's gold price is expected to drop over the next 24 hours mainly due to gvz ret 5d, US Dollar strength against major currencies, and USD to Indian Rupee movement. Combined with the current USD/NPR rate of Rs 134.65 and 20.0% customs duty, the estimated wholesale price moves from Rs 224,761 to Rs 221,668 per tola.",
+  "confidence_score_pct": 67.1,
   "verdict_deadband_300": "DOWN",
   "regime_cluster": 1,
-  "current_xau_usd": 3649.4,
-  "predicted_xau_usd_24h": 3588.67,
-  "atr_14_usd": 110.85,
-  "pred_move_atr_units": -0.5478,
-  "pred_move_usd": -60.73,
-  "current_usd_npr": 152.91,
+  "current_xau_usd": 3654.3,
+  "predicted_xau_usd_24h": 3604.02,
+  "atr_14_usd": 110.99,
+  "pred_move_atr_units": -0.4531,
+  "pred_move_usd": -50.28,
+  "current_usd_npr": 134.65,
   "customs_pct": 20.0,
-  "current_locked_npr_tola": 254898.87,
-  "predicted_locked_npr_tola_24h": 250657.03,
-  "predicted_delta_npr": -4241.84,
+  "current_locked_npr_tola": 224761.08,
+  "predicted_locked_npr_tola_24h": 221668.29,
+  "predicted_delta_npr": -3092.79,
   "calculation_stack_current": {
-    "raw_npr": 209261.08,
-    "cif_npr": 210307.39,
-    "after_customs_npr": 252368.87,
-    "after_bank_npr": 253630.71,
-    "final_locked_npr": 254898.87
+    "raw_npr": 184519.25,
+    "cif_npr": 185441.85,
+    "after_customs_npr": 222530.22,
+    "after_bank_npr": 223642.87,
+    "final_locked_npr": 224761.08
   },
   "calculation_stack_predicted": {
-    "raw_npr": 205778.72,
-    "cif_npr": 206807.62,
-    "after_customs_npr": 248169.14,
-    "after_bank_npr": 249409.98,
-    "final_locked_npr": 250657.03
+    "raw_npr": 181980.2,
+    "cif_npr": 182890.11,
+    "after_customs_npr": 219468.13,
+    "after_bank_npr": 220565.47,
+    "final_locked_npr": 221668.29
   },
   "top_reasons": [
-    "usd_inr_ret_1d (val=0.0077)",
-    "dxy_ret_1d (val=0.0005)",
     "gvz_ret_5d (val=-0.2015)",
-    "gvz_ret_1d (val=0.0)"
+    "dxy_ret_1d (val=0.0002)",
+    "usd_inr_ret_1d (val=0.0077)",
+    "gsr_zscore_20d (val=0.1866)"
   ],
   "ensemble_weights": {
-    "lgbm": 0.3376,
-    "xgb": 0.3299,
-    "ridge": 0.3325
+    "lgbm": 0.3295,
+    "xgb": 0.3353,
+    "ridge": 0.3352
   }
 }
