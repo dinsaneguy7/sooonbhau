@@ -168,12 +168,15 @@ def fetch_latest_fenegosida_npr() -> float | None:
                         if "FINE" in rt or "9999" in rt or "TOLA" in rt:
                             val = item.get("baseRatePerGram")
                             if val is not None:
-                                return float(str(val).replace(",", ""))
+                                v = float(str(val).replace(",", ""))
+                                # baseRatePerGram is per 10g; convert 10g -> 1 tola (11.6638g) if needed
+                                return round(v * 1.16638, 2) if v < 225000 else v
                     # Fallback to first item with baseRatePerGram
                     for item in data:
                         val = item.get("baseRatePerGram")
                         if val is not None:
-                            return float(str(val).replace(",", ""))
+                            v = float(str(val).replace(",", ""))
+                            return round(v * 1.16638, 2) if v < 225000 else v
         except Exception as e:
             print(f"[WARN] FENEGOSIDA fetch issue ({ds}): {e}")
     return None
@@ -491,6 +494,8 @@ def run_pipeline():
     actual_fene_npr = fetch_latest_fenegosida_npr()
     current_official_npr = actual_fene_npr if actual_fene_npr is not None else cur_stack["final_locked_npr"]
     predicted_official_npr = round(current_official_npr + delta_npr, 2)
+    ci_low_npr = round(predicted_official_npr - error_margin_npr, 2)
+    ci_high_npr = round(predicted_official_npr + error_margin_npr, 2)
     verdict = "UP" if delta_npr > DEADBAND_NPR else ("DOWN" if delta_npr < -DEADBAND_NPR else "FLAT / UNCHANGED")
 
     # Feature importance & parameters list
