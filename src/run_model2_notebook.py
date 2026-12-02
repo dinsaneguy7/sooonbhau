@@ -14,12 +14,13 @@ from zoneinfo import ZoneInfo
 OUT_DIR = os.path.abspath("outputs/model2")
 os.makedirs(OUT_DIR, exist_ok=True)
 
-# Stub google.colab.drive so Untitled3.ipynb runs headless in GitHub Actions
+# Stub google.colab.drive without overwriting the real google.protobuf namespace
+import google  # noqa: E402
 colab_mod = types.ModuleType("google.colab")
 drive_mod = types.ModuleType("google.colab.drive")
 drive_mod.mount = lambda *args, **kwargs: None
 colab_mod.drive = drive_mod
-sys.modules["google"] = types.ModuleType("google")
+google.colab = colab_mod
 sys.modules["google.colab"] = colab_mod
 sys.modules["google.colab.drive"] = drive_mod
 
