@@ -1,2 +1,2 @@
 date_npt,predicted_npr,actual_npr,delta_npr,confidence_pct,verdict,reason
-2026-12-02,251289.97,255220.17,-3930.2,61.1,DOWN,gsr_zscore_20d (val=0.1424) | usd_inr_ret_1d (val=0.0077) | cnh_ret_1d (val=-0.0022) | dxy_ret_1d (val=0.0008)
+2026-12-02,251136.82,255394.78,-4257.96,62.2,DOWN,gsr_zscore_20d (val=0.1549) | cnh_ret_1d (val=-0.0023) | usd_inr_ret_1d (val=0.0077) | silver_ret_1d (val=0.0277)
