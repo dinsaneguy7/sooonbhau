@@ -139,19 +139,41 @@
         const pDn = row.prob_decrease_pct || m2.p_down_pct || "—";
         const pFl = row.prob_flat_pct || m2.p_flat_pct || "—";
 
+        const pUpNum = Number(pUp || 0);
+        const pDnNum = Number(pDn || 0);
+        const adj = Number(row.ml_spread_adj_npr || 0) + Number(row.online_bias_adj_npr || 0);
+
         document.getElementById("m2-status").textContent = `Generated: ${genAt} | Target: ${targetFor}`;
         document.getElementById("m2-hero").innerHTML = `
-          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center;">
-            <div>
-              <div style="font-size:0.82rem;color:var(--muted);">Target: ${targetFor}</div>
-              <div style="font-size:1.5rem;font-weight:700;color:var(--gold);margin-top:4px;">
-                ${verdict} (${del >= 0 ? "+" : ""}Rs ${del.toLocaleString()}) → Rs ${predNpr.toLocaleString()}
-              </div>
-              <div style="font-size:0.85rem;color:var(--muted);margin-top:6px;">
-                ▲ Increasing: ${pUp}% &nbsp;|&nbsp; ▼ Decreasing: ${pDn}% &nbsp;|&nbsp; Flat (±Rs 300): ${pFl}%
-              </div>
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px;">
+            <div style="font-size:0.82rem;color:var(--muted);">TARGET OFFICIAL FIX: ${targetFor} · ${row.mode_phase || ""}</div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span style="background:#1f2937;padding:4px 10px;border-radius:999px;font-size:0.8rem;">Time Slot: ${row.time_slot_10m || "—"}</span>
+              <span style="background:#dc2626;padding:4px 12px;border-radius:999px;font-size:0.82rem;font-weight:700;">Confidence: ${conf}%</span>
             </div>
-            <div style="background:#065f46;padding:8px 14px;border-radius:8px;font-weight:700;">Confidence: ${conf}%</div>
+          </div>
+          <div style="border-left:4px solid ${del >= 0 ? "var(--green)" : "var(--red)"};padding:10px 14px;background:#090d16;border-radius:6px;margin-bottom:10px;">
+            <div style="font-size:1.35rem;font-weight:700;color:${del >= 0 ? "var(--green)" : "var(--red)"};">
+              ${verdict} by ${row.predicted_delta_pct ?? "—"}% (${del >= 0 ? "+" : ""}Rs ${del.toLocaleString()}) and becomes Rs ${predNpr.toLocaleString()}
+            </div>
+          </div>
+          <div style="font-size:0.85rem;color:var(--muted);margin-bottom:12px;">
+            Expected Range: <b>Rs ${Number(row.range_low_npr || 0).toLocaleString()} – Rs ${Number(row.range_high_npr || 0).toLocaleString()}</b> &middot; Verdict: <b>${verdict}</b> &middot; Horizon: <b>${row.requested_horizon_time || "Next Official Fix (~11:00 AM NPT)"}</b>
+          </div>
+          <div style="background:#090d16;padding:12px;border-radius:8px;border:1px solid var(--border);">
+            <div style="display:flex;justify-content:space-between;font-size:0.85rem;font-weight:600;margin-bottom:6px;">
+              <span style="color:var(--green);">▲ Increasing Probability: ${pUp}%</span>
+              <span style="color:var(--red);">▼ Decreasing Probability: ${pDn}%</span>
+            </div>
+            <div style="height:10px;border-radius:999px;overflow:hidden;display:flex;background:#1f2937;margin-bottom:8px;">
+              <div style="width:${pUpNum}%;background:var(--green);"></div>
+              <div style="width:${pDnNum}%;background:var(--red);"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:0.8rem;color:var(--muted);">
+              <span>Favoring Odds: <b style="color:var(--green)">${row.odds_favoring || "—"}</b></span>
+              <span>Unfavoring Odds: <b style="color:var(--red)">${row.odds_unfavoring || "—"}</b></span>
+              <span>Flat (±Rs 300) Chance: <b>${pFl}%</b></span>
+            </div>
           </div>
         `;
 
@@ -170,7 +192,9 @@
           <tr><td>+ Freight & Insurance CIF (0.5%)</td><td>+Rs ${Number(row.cif_add_npr || 0).toLocaleString()}</td></tr>
           <tr><td>+ Nepal Customs Duty (${row.customs_pct ?? 20}%)</td><td>+Rs ${Number(row.customs_add_npr || 0).toLocaleString()}</td></tr>
           <tr><td>+ Bank & Dealer Caps (0.5% + 0.5%)</td><td>+Rs ${Number(Number(row.bank_margin_npr || 0) + Number(row.dealer_margin_npr || 0)).toLocaleString()}</td></tr>
-          <tr><td><b>C. Predicted Final Nepal Price</b></td><td><b>Rs ${predNpr.toLocaleString()}</b></td></tr>
+          <tr><td><b>B. Landed Formula Price</b></td><td><b>Rs ${Number(row.formula_landed_npr || 0).toLocaleString()}</b></td></tr>
+          <tr><td>± AI Spread & Online Bias Adjustment</td><td>${adj >= 0 ? "+" : ""}Rs ${adj.toLocaleString()}</td></tr>
+          <tr><td><b>C. Predicted Final Nepal Price (per tola)</b></td><td><b style="color:var(--gold)">Rs ${predNpr.toLocaleString()}</b></td></tr>
         `;
 
         if (pastCsv) document.getElementById("m2-past").innerHTML = parseCsvTable(pastCsv, 60, true);
