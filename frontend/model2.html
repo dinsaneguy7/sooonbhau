@@ -108,51 +108,70 @@
     async function loadModel2() {
       const bust = `?t=${Date.now()}`;
       try {
-        const predTxt = await fetch(`${BASE}/prediction.json${bust}`).then(r => r.text());
-        const m2 = JSON.parse(predTxt.replace(/\bNaN\b|-?\bInfinity\b/g, "null"));
-        const raw = m2.raw_result || {};
-
-        document.getElementById("m2-status").textContent = `Generated: ${m2.generated_npt} | Target: ${m2.predicted_for}`;
-        const del = Number(m2.delta_npr || 0);
-        document.getElementById("m2-hero").innerHTML = `
-          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center;">
-            <div>
-              <div style="font-size:0.82rem;color:var(--muted);">Target: ${m2.predicted_for}</div>
-              <div style="font-size:1.5rem;font-weight:700;color:var(--gold);margin-top:4px;">
-                ${m2.verdict} (${del >= 0 ? "+" : ""}Rs ${del.toLocaleString()}) → Rs ${Number(m2.predicted_npr || 0).toLocaleString()}
-              </div>
-              <div style="font-size:0.85rem;color:var(--muted);margin-top:6px;">
-                ▲ Increasing: ${m2.p_up_pct}% &nbsp;|&nbsp; ▼ Decreasing: ${m2.p_down_pct}% &nbsp;|&nbsp; Flat (±Rs 300): ${m2.p_flat_pct}%
-              </div>
-            </div>
-            <div style="background:#065f46;padding:8px 14px;border-radius:8px;font-weight:700;">Confidence: ${m2.confidence_pct}%</div>
-          </div>
-        `;
-
-        document.getElementById("m2-params").innerHTML = `
-          <tr><td>Global Gold (COMEX GC=F)</td><td>$${raw.comex_live ?? "—"} / oz</td></tr>
-          <tr><td>Nepal Last Official Gold</td><td>Rs ${Number(m2.current_npr || 0).toLocaleString()}</td></tr>
-          <tr><td>NRB USD/NPR (Curr → Pred)</td><td>Rs ${raw.usd_curr ?? "—"} → Rs ${raw.usd_pred ?? "—"}</td></tr>
-          <tr><td>USD/INR & Global DXY</td><td>₹${raw.usd_inr ?? "—"} | DXY ${raw.dxy ?? "—"}</td></tr>
-          <tr><td>India Gold ETF (GOLDBEES)</td><td>₹${raw.india_etf ?? "—"}</td></tr>
-          <tr><td>China Gold ETF (Shanghai)</td><td>¥${raw.china_etf ?? "—"}</td></tr>
-          <tr><td>Fuel / Brent Crude</td><td>$${raw.fuel ?? "—"} / bbl</td></tr>
-        `;
-
-        document.getElementById("m2-cost").innerHTML = `
-          <tr><td>A. Gold Cost WITHOUT Customs</td><td>Rs ${Number(raw.raw_npr || 0).toLocaleString()}</td></tr>
-          <tr><td>+ Freight & Insurance CIF (0.5%)</td><td>+Rs ${Number(raw.cif_add || 0).toLocaleString()}</td></tr>
-          <tr><td>+ Nepal Customs Duty</td><td>+Rs ${Number(raw.customs_add || 0).toLocaleString()}</td></tr>
-          <tr><td>+ Bank & Dealer Caps (0.5% + 0.5%)</td><td>+Rs ${Number((raw.bank_add || 0) + (raw.dealer_add || 0)).toLocaleString()}</td></tr>
-          <tr><td><b>C. Predicted Final Nepal Price</b></td><td><b>Rs ${Number(m2.predicted_npr || 0).toLocaleString()}</b></td></tr>
-        `;
-
-        const [pastCsv, wrongCsv, correctCsv, clusterCsv] = await Promise.all([
+        const [predTxt, pastCsv, wrongCsv, correctCsv, clusterCsv] = await Promise.all([
+          fetch(`${BASE}/prediction.json${bust}`).then(r => r.ok ? r.text() : "{}"),
           fetch(`${BASE}/08_live_10min_predictions_master_log.csv${bust}`).then(r => r.ok ? r.text() : ""),
           fetch(`${BASE}/10_report_wrong_predictions.csv${bust}`).then(r => r.ok ? r.text() : ""),
           fetch(`${BASE}/09_report_correct_predictions.csv${bust}`).then(r => r.ok ? r.text() : ""),
           fetch(`${BASE}/11_parameter_time_cluster_report.csv${bust}`).then(r => r.ok ? r.text() : ""),
         ]);
+
+        const m2 = JSON.parse(predTxt.replace(/\bNaN\b|-?\bInfinity\b/g, "null"));
+        // Parse latest row from 08_live_10min_predictions_master_log.csv as primary source
+        let row = {};
+        if (pastCsv) {
+          const lines = pastCsv.trim().split("\n");
+          if (lines.length >= 2) {
+            const headers = lines[0].split(",");
+            const vals = lines[lines.length - 1].split(",");
+            headers.forEach((h, i) => { row[h.trim()] = vals[i]; });
+          }
+        }
+
+        const genAt = row.logged_at_npt || m2.generated_npt || "—";
+        const targetFor = `${row.target_fix_date || ""} ${row.requested_horizon_time || m2.predicted_for || "Next Trading Day"}`.trim();
+        const curNpr = Number(row.nepal_prev_gold_npr || m2.current_npr || 0);
+        const predNpr = Number(row.predicted_nepal_tola || m2.predicted_npr || 0);
+        const del = Number(row.predicted_delta_npr || m2.delta_npr || 0);
+        const verdict = row.predicted_verdict || m2.verdict || (del > 300 ? "INCREASE (UP)" : (del < -300 ? "DECREASE (DOWN)" : "FLAT / UNCHANGED"));
+        const conf = row.confidence_pct || m2.confidence_pct || "—";
+        const pUp = row.prob_increase_pct || m2.p_up_pct || "—";
+        const pDn = row.prob_decrease_pct || m2.p_down_pct || "—";
+        const pFl = row.prob_flat_pct || m2.p_flat_pct || "—";
+
+        document.getElementById("m2-status").textContent = `Generated: ${genAt} | Target: ${targetFor}`;
+        document.getElementById("m2-hero").innerHTML = `
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center;">
+            <div>
+              <div style="font-size:0.82rem;color:var(--muted);">Target: ${targetFor}</div>
+              <div style="font-size:1.5rem;font-weight:700;color:var(--gold);margin-top:4px;">
+                ${verdict} (${del >= 0 ? "+" : ""}Rs ${del.toLocaleString()}) → Rs ${predNpr.toLocaleString()}
+              </div>
+              <div style="font-size:0.85rem;color:var(--muted);margin-top:6px;">
+                ▲ Increasing: ${pUp}% &nbsp;|&nbsp; ▼ Decreasing: ${pDn}% &nbsp;|&nbsp; Flat (±Rs 300): ${pFl}%
+              </div>
+            </div>
+            <div style="background:#065f46;padding:8px 14px;border-radius:8px;font-weight:700;">Confidence: ${conf}%</div>
+          </div>
+        `;
+
+        document.getElementById("m2-params").innerHTML = `
+          <tr><td>Global Gold (COMEX GC=F)</td><td>$${row.global_xau_usd ?? "—"} / oz</td></tr>
+          <tr><td>Nepal Last Official Gold</td><td>Rs ${curNpr.toLocaleString()}</td></tr>
+          <tr><td>NRB USD/NPR (Curr → Pred)</td><td>Rs ${row.nrb_usd_current ?? "—"} → Rs ${row.usd_predicted_next ?? "—"}</td></tr>
+          <tr><td>USD/INR & Global DXY</td><td>₹${row.usd_inr_live ?? "—"} | DXY ${row.dxy_live ?? "—"}</td></tr>
+          <tr><td>India Gold ETF (GOLDBEES)</td><td>₹${row.india_gold_live ?? "—"}</td></tr>
+          <tr><td>China Gold ETF (Shanghai)</td><td>¥${row.china_gold_live ?? "—"}</td></tr>
+          <tr><td>Fuel / Brent Crude</td><td>$${row.fuel_crude_live ?? "—"} / bbl</td></tr>
+        `;
+
+        document.getElementById("m2-cost").innerHTML = `
+          <tr><td>A. Gold Cost WITHOUT Customs</td><td>Rs ${Number(row.cost_without_customs_npr || 0).toLocaleString()}</td></tr>
+          <tr><td>+ Freight & Insurance CIF (0.5%)</td><td>+Rs ${Number(row.cif_add_npr || 0).toLocaleString()}</td></tr>
+          <tr><td>+ Nepal Customs Duty (${row.customs_pct ?? 20}%)</td><td>+Rs ${Number(row.customs_add_npr || 0).toLocaleString()}</td></tr>
+          <tr><td>+ Bank & Dealer Caps (0.5% + 0.5%)</td><td>+Rs ${Number(Number(row.bank_margin_npr || 0) + Number(row.dealer_margin_npr || 0)).toLocaleString()}</td></tr>
+          <tr><td><b>C. Predicted Final Nepal Price</b></td><td><b>Rs ${predNpr.toLocaleString()}</b></td></tr>
+        `;
 
         if (pastCsv) document.getElementById("m2-past").innerHTML = parseCsvTable(pastCsv, 60, true);
         if (wrongCsv) document.getElementById("m2-wrong").innerHTML = parseCsvTable(wrongCsv, 40, false);
