@@ -451,6 +451,9 @@ def run_pipeline():
     ci_high_usd = pred_xau_24h + ci_half_usd
     ci_low_npr = calc_locked_fenegosida(ci_low_usd, cur_usd_npr, cur_customs)
     ci_high_npr = calc_locked_fenegosida(ci_high_usd, cur_usd_npr, cur_customs)
+    error_margin_npr = round((ci_high_npr - ci_low_npr) / 2.0, 2)
+    safety_margin_npr = round(error_margin_npr * 1.25, 2)
+    wf_mape_pct = round(float(np.mean(np.abs(residuals)) * float(latest_row["atr_pct"].iloc[0]) * 100.0), 2)
 
     cur_stack = calc_locked_fenegosida_stack(cur_xau, cur_usd_npr, cur_customs)
     pred_stack = calc_locked_fenegosida_stack(pred_xau_24h, cur_usd_npr, cur_customs)
@@ -541,6 +544,9 @@ def run_pipeline():
         "predicted_locked_npr_tola_24h": pred_stack["final_locked_npr"],
         "ci_95_low_npr": ci_low_npr,
         "ci_95_high_npr": ci_high_npr,
+        "error_margin_npr": error_margin_npr,
+        "safety_margin_npr": safety_margin_npr,
+        "wf_mape_pct": wf_mape_pct,
         "ci_95_low_usd": round(ci_low_usd, 2),
         "ci_95_high_usd": round(ci_high_usd, 2),
         "predicted_delta_npr": round(delta_npr, 2),
