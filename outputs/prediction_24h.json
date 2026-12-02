@@ -1,39 +1,41 @@
 {
-  "generated_utc": "2026-12-02T09:50:04.777879+00:00",
-  "generated_npt": "2026-12-02T15:35:04.777890+05:45",
-  "confidence_score_pct": 72.6,
+  "generated_utc": "2026-12-02T09:56:50.624746+00:00",
+  "generated_npt": "2026-12-02T15:41:50.624733+05:45",
+  "predicted_for_date_npt": "2026-12-03",
+  "predicted_for_datetime_npt": "2026-12-03 11:00 AM NPT",
+  "confidence_score_pct": 68.4,
   "verdict_deadband_300": "DOWN",
   "regime_cluster": 1,
-  "current_xau_usd": 3649.5,
-  "predicted_xau_usd_24h": 3612.57,
-  "current_usd_npr": 148.89,
+  "current_xau_usd": 3649.6,
+  "predicted_xau_usd_24h": 3599.68,
+  "current_usd_npr": 132.7,
   "customs_pct": 20.0,
-  "current_locked_npr_tola": 248207.73,
-  "predicted_locked_npr_tola_24h": 245695.77,
-  "predicted_delta_npr": -2511.96,
+  "current_locked_npr_tola": 221221.21,
+  "predicted_locked_npr_tola_24h": 218195.02,
+  "predicted_delta_npr": -3026.19,
   "calculation_stack_current": {
-    "raw_npr": 203767.95,
-    "cif_npr": 204786.79,
-    "after_customs_npr": 245744.14,
-    "after_bank_npr": 246972.87,
-    "final_locked_npr": 248207.73
+    "raw_npr": 181613.17,
+    "cif_npr": 182521.23,
+    "after_customs_npr": 219025.48,
+    "after_bank_npr": 220120.61,
+    "final_locked_npr": 221221.21
   },
   "calculation_stack_predicted": {
-    "raw_npr": 201705.74,
-    "cif_npr": 202714.26,
-    "after_customs_npr": 243257.12,
-    "after_bank_npr": 244473.4,
-    "final_locked_npr": 245695.77
+    "raw_npr": 179128.8,
+    "cif_npr": 180024.44,
+    "after_customs_npr": 216029.33,
+    "after_bank_npr": 217109.48,
+    "final_locked_npr": 218195.02
   },
   "top_reasons": [
-    "gld_ret_1d (val=0.0)",
     "gvz_ret_5d (val=-0.2015)",
-    "xau_ret_1d (val=0.006)",
-    "india_gold_ret_1d (val=-0.0038)"
+    "dxy_ret_1d (val=-0.0002)",
+    "silver_ret_1d (val=0.0239)",
+    "usd_inr_ret_1d (val=0.0077)"
   ],
   "ensemble_weights": {
-    "lgbm": 0.3666,
-    "xgb": 0.3659,
-    "ridge": 0.2675
+    "lgbm": 0.3284,
+    "xgb": 0.3351,
+    "ridge": 0.3365
   }
 }

@@ -1,2 +1,2 @@
 date_npt,predicted_npr,actual_npr,delta_npr,confidence_pct,verdict,reason
-2026-12-02,245695.77,248207.73,-2511.96,72.6,DOWN,gld_ret_1d (val=0.0) | gvz_ret_5d (val=-0.2015) | xau_ret_1d (val=0.006) | india_gold_ret_1d (val=-0.0038)
+2026-12-02,218195.02,221221.21,-3026.19,68.4,DOWN,gvz_ret_5d (val=-0.2015) | dxy_ret_1d (val=-0.0002) | silver_ret_1d (val=0.0239) | usd_inr_ret_1d (val=0.0077)
