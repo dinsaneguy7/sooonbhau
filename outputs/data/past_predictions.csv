@@ -1,2 +1,2 @@
 date_npt,predicted_npr,actual_npr,delta_npr,confidence_pct,verdict,reason
-2026-12-02,251075.39,255408.75,-4333.36,62.8,DOWN,dxy_ret_1d (val=0.0002) | usd_inr_ret_1d (val=0.0077) | gvz_ret_5d (val=-0.2015) | vix_ret_1d (val=0.0226)
+2026-12-02,251178.31,255297.01,-4118.7,62.9,DOWN,dxy_ret_1d (val=0.0005) | gvz_ret_5d (val=-0.2015) | usd_inr_ret_1d (val=0.0077) | gvz_ret_1d (val=0.0)
