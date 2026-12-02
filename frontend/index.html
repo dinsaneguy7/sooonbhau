@@ -143,6 +143,7 @@
           <p style="color:var(--text);line-height:1.5;margin-bottom:10px;"><b>Why this prediction?</b> ${pred.simple_reason || pred.top_reasons.join(" • ")}</p>
           <button class="btn" onclick="const d=document.getElementById('deep-steps'); d.style.display=d.style.display==='none'?'block':'none';">Show / Hide Detailed Calculation Steps</button>
           <div id="deep-steps" style="display:none;margin-top:10px;padding:12px;background:#090d16;border:1px solid var(--border);border-radius:8px;font-size:0.84rem;line-height:1.6;">
+            0. <b>Predict Tomorrow's Global Gold Rate (XAU/USD):</b> Current $${pred.current_xau_usd} + (Model Predicted Move ${pred.pred_move_atr_units ?? "?"} × 14-Day Volatility $${pred.atr_14_usd ?? "?"} = <b>$${pred.pred_move_usd ?? "?"}</b>) → <b>$${pred.predicted_xau_usd_24h}</b><br/>
             1. <b>Convert Global Gold to 1 Tola:</b> $${pred.predicted_xau_usd_24h} × 0.375 troy oz/tola × Rs ${pred.current_usd_npr} = <b>Rs ${p.raw_npr.toLocaleString()}</b> (Price without custom)<br/>
             2. <b>Add Freight / CIF (0.50%):</b> Rs ${p.raw_npr.toLocaleString()} × 1.005 = <b>Rs ${p.cif_npr.toLocaleString()}</b><br/>
             3. <b>Add Customs Duty (${pred.customs_pct}%):</b> Rs ${p.cif_npr.toLocaleString()} × ${(1 + pred.customs_pct/100).toFixed(2)} = <b>Rs ${p.after_customs_npr.toLocaleString()}</b><br/>
