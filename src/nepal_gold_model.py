@@ -609,7 +609,7 @@ def run_pipeline():
     # Save scheduled slot snapshot (13:00, 16:00, 20:00, 03:00 AM NPT)
     slots_path = os.path.join(OUTPUT_DIR, "intraday_slots.json")
     h = now_npt_dt.hour
-    slot_label = "03:00 AM NPT" if h < 8 else ("13:00 NPT" if h < 15 else ("16:00 NPT" if h < 18 else "20:00 NPT"))
+    slot_label = "03:00 AM NPT" if h < 8 else ("13:00 NPT" if h < 15 else ("16:00 NPT" if h < 19 else "20:00 NPT"))
     slots_data = {}
     if os.path.exists(slots_path):
         try:
