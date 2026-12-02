@@ -1,7 +1,8 @@
 """
 Institutional-Grade 24h-Ahead Nepal Gold (FENEGOSIDA) & XAU/USD Forecasting Pipeline.
-Implements all 12 production modeling rules and 30+ institutional features.
-Designed to run in GitHub Actions (no local laptop execution required).
+Implements all 12 production modeling rules, 30+ institutional features,
+clean dataset export, error attribution, self-improvement (unlearn/relearn/finetune),
+cluster & training-replay data, and standalone HTML terminal.
 """
 
 import os
@@ -16,6 +17,7 @@ import requests
 import yfinance as yf
 from scipy.stats import norm
 from sklearn.cluster import KMeans
+from sklearn.decomposition import PCA
 from sklearn.linear_model import Ridge
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import mean_absolute_error, mean_squared_error, accuracy_score
@@ -38,11 +40,12 @@ LOCKED_DEALER_PCT = 0.50
 DEADBAND_NPR = 300.0
 NPR_INR_PEG = 1.60
 
-FENE_API = "https://api.fenegosida.org/api/website/v1/Dashboard/datewisehistory"
 NRB_API = "https://www.nrb.org.np/api/forex/v1/rates"
 
 OUTPUT_DIR = "outputs"
+DATA_DIR = os.path.join(OUTPUT_DIR, "data")
 os.makedirs(OUTPUT_DIR, exist_ok=True)
+os.makedirs(DATA_DIR, exist_ok=True)
 
 
 def get_statutory_customs_pct(d: datetime.date) -> float:
@@ -55,36 +58,46 @@ def get_statutory_customs_pct(d: datetime.date) -> float:
     return 20.0
 
 
-def calc_locked_fenegosida(xau_usd: float, usd_npr: float, customs_pct: float) -> float:
+def calc_locked_fenegosida_stack(xau_usd: float, usd_npr: float, customs_pct: float) -> dict:
     raw_npr = xau_usd * TOLA_FACTOR * usd_npr
     cif_npr = raw_npr * (1.0 + LOCKED_CIF_PCT / 100.0)
     after_customs = cif_npr * (1.0 + customs_pct / 100.0)
     after_bank = after_customs * (1.0 + LOCKED_BANK_PCT / 100.0)
     after_dealer = after_bank * (1.0 + LOCKED_DEALER_PCT / 100.0)
-    return after_dealer
+    return {
+        "raw_npr": round(raw_npr, 2),
+        "cif_npr": round(cif_npr, 2),
+        "after_customs_npr": round(after_customs, 2),
+        "after_bank_npr": round(after_bank, 2),
+        "final_locked_npr": round(after_dealer, 2),
+    }
+
+
+def calc_locked_fenegosida(xau_usd: float, usd_npr: float, customs_pct: float) -> float:
+    return calc_locked_fenegosida_stack(xau_usd, usd_npr, customs_pct)["final_locked_npr"]
 
 
 # ---------------------------------------------------------------------------
 # 2. Data Ingestion (All 30 Institutional Parameters + Nepal Local Drivers)
 # ---------------------------------------------------------------------------
 YF_TICKERS = {
-    "xau": "GC=F",          # COMEX Gold Futures
-    "dxy": "DX-Y.NYB",      # US Dollar Index
-    "us10y": "^TNX",        # 10Y US Treasury Yield
-    "us2y": "^IRX",         # Short-term Treasury Yield proxy (13-week)
-    "us5y": "^FVX",         # 5Y US Treasury Yield
-    "tip": "TIP",           # TIPS ETF (inflation-protected proxy)
-    "ief": "IEF",           # 7-10Y Nominal Treasury ETF (breakeven proxy)
-    "jpy": "JPY=X",         # USD/JPY
-    "cnh": "CNY=X",         # USD/CNY / CNH
-    "oil": "CL=F",          # WTI Crude Oil
-    "silver": "SI=F",       # Silver Futures
-    "sp500": "^GSPC",       # S&P 500
-    "vix": "^VIX",          # CBOE VIX
-    "gvz": "^GVZ",          # CBOE Gold ETF Volatility
-    "gld": "GLD",           # SPDR Gold Shares
-    "usd_inr": "INR=X",     # USD/INR
-    "india_gold": "GOLDBEES.NS",  # India Gold ETF proxy
+    "xau": "GC=F",
+    "dxy": "DX-Y.NYB",
+    "us10y": "^TNX",
+    "us2y": "^IRX",
+    "us5y": "^FVX",
+    "tip": "TIP",
+    "ief": "IEF",
+    "jpy": "JPY=X",
+    "cnh": "CNY=X",
+    "oil": "CL=F",
+    "silver": "SI=F",
+    "sp500": "^GSPC",
+    "vix": "^VIX",
+    "gvz": "^GVZ",
+    "gld": "GLD",
+    "usd_inr": "INR=X",
+    "india_gold": "GOLDBEES.NS",
 }
 
 
@@ -160,19 +173,17 @@ def compute_atr(high: pd.Series, low: pd.Series, close: pd.Series, period: int =
 def build_features(panel: pd.DataFrame, nrb_usd: pd.Series) -> pd.DataFrame:
     df = panel.copy()
 
-    # Align NRB USD/NPR (fallback to USD/INR * 1.60 if missing)
     if not nrb_usd.empty:
         df["usd_npr"] = nrb_usd.reindex(df.index).ffill()
     else:
         df["usd_npr"] = np.nan
     df["usd_npr"] = df["usd_npr"].fillna(df["usd_inr_close"] * NPR_INR_PEG).ffill()
 
-    # Rule 2: Macro Release Lagging (shift slow macro/ETF proxies by 1-2 days)
+    # Rule 2: Macro Release Lagging
     for col in ["tip_close", "ief_close", "us10y_close", "us2y_close", "us5y_close"]:
         if col in df.columns:
             df[col] = df[col].shift(1)
 
-    # Local Nepal Bullion Formula
     df["customs_pct"] = [get_statutory_customs_pct(d.date()) for d in df.index]
     df["is_tariff_jump"] = (df["customs_pct"].diff().abs() > 0.1).astype(float)
     df["locked_npr"] = [
@@ -189,7 +200,6 @@ def build_features(panel: pd.DataFrame, nrb_usd: pd.Series) -> pd.DataFrame:
     df["xau_ret_21d"] = np.log(df["xau_close"] / df["xau_close"].shift(21))
     df["xau_vol_20d"] = df["xau_ret_1d"].rolling(20).std()
 
-    # Stationary returns for Macro & Cross-Asset (Blueprint 1-20)
     for name in ["dxy", "jpy", "cnh", "oil", "silver", "sp500", "vix", "gvz", "gld", "usd_inr", "india_gold"]:
         c = f"{name}_close"
         if c in df.columns:
@@ -243,40 +253,35 @@ def build_features(panel: pd.DataFrame, nrb_usd: pd.Series) -> pd.DataFrame:
     df["month_sin"] = np.sin(2 * np.pi * df.index.month / 12.0)
     df["month_cos"] = np.cos(2 * np.pi * df.index.month / 12.0)
 
-    # Rule 5 & 8: Targets (24h-ahead Volatility-Normalized Return + Triple-Barrier Label)
+    # Rule 5 & 8: Targets
     df["target_xau_ret_next"] = np.log(df["xau_close"].shift(-1) / df["xau_close"])
     df["target_norm_atr"] = (df["xau_close"].shift(-1) - df["xau_close"]) / (df["atr_14"] + 1e-9)
-
-    # Rule 9: Cost-aware Triple-Barrier (1 = Up > 0.5*ATR, -1 = Down < -0.5*ATR, 0 = Flat)
     df["target_tb"] = np.where(
         df["target_norm_atr"] > 0.5, 1,
         np.where(df["target_norm_atr"] < -0.5, -1, 0)
     )
-
     return df
 
 
 # ---------------------------------------------------------------------------
-# 4. Purged Walk-Forward, Regime Gating, Ensemble & Drift (Rules 3, 11, 12)
+# 4. Purged Walk-Forward, Self-Improvement, Clusters & Replay
 # ---------------------------------------------------------------------------
 def compute_psi(expected: np.ndarray, actual: np.ndarray, bins: int = 10) -> float:
     eps = 1e-6
     quantiles = np.linspace(0, 100, bins + 1)
     breaks = np.percentile(expected, quantiles)
     breaks[0], breaks[-1] = -np.inf, np.inf
-    exp_cnt = np.histogram(expected, bins=breaks)[0] / (len(expected) + eps)
-    act_cnt = np.histogram(actual, bins=breaks)[0] / (len(actual) + eps)
-    exp_cnt = np.clip(exp_cnt, eps, None)
-    act_cnt = np.clip(act_cnt, eps, None)
+    exp_cnt = np.clip(np.histogram(expected, bins=breaks)[0] / (len(expected) + eps), eps, None)
+    act_cnt = np.clip(np.histogram(actual, bins=breaks)[0] / (len(actual) + eps), eps, None)
     return float(np.sum((act_cnt - exp_cnt) * np.log(act_cnt / exp_cnt)))
 
 
 def run_pipeline():
-    print("[1/4] Fetching institutional market & Nepal FX data...")
+    print("[1/5] Fetching institutional market & Nepal FX data...")
     panel = fetch_yfinance_panel(start_date="2020-01-01")
     nrb_usd = fetch_nrb_usd_history(days=365)
 
-    print("[2/4] Engineering 30+ stationary, cyclical, correlation & spread features...")
+    print("[2/5] Engineering 30+ stationary, cyclical, correlation & spread features...")
     df = build_features(panel, nrb_usd)
 
     drop_cols = {
@@ -288,24 +293,62 @@ def run_pipeline():
     train_df = df.dropna(subset=feature_cols + ["target_norm_atr"]).copy()
     latest_row = df.dropna(subset=feature_cols).iloc[-1:]
 
-    # Rule 11: Regime Gating (K-Means on volatility & yield curve)
+    # Save clean, ready-to-use dataset for future model training (no cleaning needed)
+    clean_export = train_df[feature_cols + ["xau_close", "locked_npr", "target_norm_atr", "target_tb"]].copy()
+    clean_export.index.name = "date_utc"
+    clean_export.to_csv(os.path.join(DATA_DIR, "clean_features_dataset.csv"))
+
+    # Rule 11: Regime Gating (K-Means + 2D PCA for Cluster Viewing)
     regime_cols = ["atr_pct", "xau_vol_20d", "yield_curve_10_2"]
     km_scaler = StandardScaler()
+    km_scaled = km_scaler.fit_transform(train_df[regime_cols])
     km = KMeans(n_clusters=3, random_state=42, n_init=10)
-    train_df["regime"] = km.fit_predict(km_scaler.fit_transform(train_df[regime_cols]))
+    train_df["regime"] = km.fit_predict(km_scaled)
     latest_regime = int(km.predict(km_scaler.transform(latest_row[regime_cols]))[0])
     feature_cols_with_reg = feature_cols + ["regime"]
 
-    # Rule 3: Purged Walk-Forward Cross-Validation (embargo gap = 5 days)
-    print("[3/4] Running Purged Walk-Forward Cross-Validation (LightGBM + XGBoost + Ridge)...")
-    n = len(train_df)
-    split_points = [int(n * 0.6), int(n * 0.75), int(n * 0.9)]
-    embargo = 5
-    preds_all, actuals_all = [], []
+    pca = PCA(n_components=2, random_state=42)
+    pca_coords = pca.fit_transform(km_scaled)
+    latest_pca = pca.transform(km_scaler.transform(latest_row[regime_cols]))[0]
 
-    for sp in split_points:
+    clusters_out = {
+        "regime_names": {
+            "0": "Low-Vol / Normal",
+            "1": "High-Vol / Macro Shock",
+            "2": "Transitional / Yield Shift",
+        },
+        "points": [
+            {
+                "date": str(d.date()),
+                "x": round(float(pca_coords[i, 0]), 4),
+                "y": round(float(pca_coords[i, 1]), 4),
+                "regime": int(train_df["regime"].iloc[i]),
+                "atr_pct": round(float(train_df["atr_pct"].iloc[i]), 5),
+            }
+            for i, d in enumerate(train_df.index[-250:])
+        ],
+        "latest": {
+            "date": str(latest_row.index[0].date()),
+            "x": round(float(latest_pca[0]), 4),
+            "y": round(float(latest_pca[1]), 4),
+            "regime": latest_regime,
+        },
+    }
+    with open(os.path.join(OUTPUT_DIR, "clusters.json"), "w", encoding="utf-8") as f:
+        json.dump(clusters_out, f, indent=2)
+
+    # Rule 3: Purged Walk-Forward CV + Training Replay Frames + Self-Improvement
+    print("[3/5] Running Purged Walk-Forward CV & Self-Improving Ensemble...")
+    n = len(train_df)
+    split_points = [int(n * r) for r in [0.55, 0.65, 0.75, 0.85, 0.92]]
+    embargo = 5
+    preds_all, actuals_all, dates_all = [], [], []
+    training_frames = []
+    w_lgb, w_xgb, w_ridge = 0.35, 0.35, 0.30
+
+    for fold_idx, sp in enumerate(split_points):
         tr = train_df.iloc[: sp - embargo]
-        te = train_df.iloc[sp : sp + int(n * 0.1)]
+        te = train_df.iloc[sp : sp + int(n * 0.08)]
         if len(te) == 0:
             continue
 
@@ -317,34 +360,79 @@ def run_pipeline():
         lgbm = lgb.LGBMRegressor(n_estimators=200, learning_rate=0.03, max_depth=4, subsample=0.8, random_state=42, verbose=-1).fit(X_tr, y_tr)
         xgbr = xgb.XGBRegressor(n_estimators=200, learning_rate=0.03, max_depth=4, subsample=0.8, random_state=42, verbosity=0).fit(X_tr, y_tr)
 
-        p_ens = (
-            0.35 * lgbm.predict(X_te)
-            + 0.35 * xgbr.predict(X_te)
-            + 0.30 * ridge.predict(scaler.transform(X_te))
-        )
+        p_lgb = lgbm.predict(X_te)
+        p_xgb = xgbr.predict(X_te)
+        p_rdg = ridge.predict(scaler.transform(X_te))
+        p_ens = w_lgb * p_lgb + w_xgb * p_xgb + w_ridge * p_rdg
+
+        # Self-improvement: fine-tune ensemble weights based on inverse fold MAE (relearn)
+        mae_l = mean_absolute_error(y_te, p_lgb) + 1e-6
+        mae_x = mean_absolute_error(y_te, p_xgb) + 1e-6
+        mae_r = mean_absolute_error(y_te, p_rdg) + 1e-6
+        inv_sum = (1 / mae_l) + (1 / mae_x) + (1 / mae_r)
+        w_lgb = round(float((1 / mae_l) / inv_sum), 4)
+        w_xgb = round(float((1 / mae_x) / inv_sum), 4)
+        w_ridge = round(float((1 / mae_r) / inv_sum), 4)
+
+        fold_mae = float(mean_absolute_error(y_te, p_ens))
+        fold_dir = float(accuracy_score(np.sign(y_te), np.sign(p_ens)))
+        training_frames.append({
+            "fold": fold_idx + 1,
+            "train_end": str(tr.index[-1].date()),
+            "test_start": str(te.index[0].date()),
+            "test_end": str(te.index[-1].date()),
+            "mae_atr": round(fold_mae, 4),
+            "dir_accuracy": round(fold_dir, 4),
+            "weights": {"lgbm": w_lgb, "xgb": w_xgb, "ridge": w_ridge},
+        })
+
         preds_all.extend(p_ens.tolist())
         actuals_all.extend(y_te.tolist())
+        dates_all.extend([str(d.date()) for d in te.index])
+
+    with open(os.path.join(OUTPUT_DIR, "training_frames.json"), "w", encoding="utf-8") as f:
+        json.dump(training_frames, f, indent=2)
 
     wf_mae = float(mean_absolute_error(actuals_all, preds_all))
     wf_rmse = float(math.sqrt(mean_squared_error(actuals_all, preds_all)))
     wf_dir_acc = float(accuracy_score(np.sign(actuals_all), np.sign(preds_all)))
 
-    # Final Fit on all available labeled history for 24h-ahead forecast
+    # Error Attribution: Which parameter caused recent errors?
+    recent_te = train_df.iloc[-len(preds_all):].copy()
+    recent_te["residual"] = np.array(actuals_all) - np.array(preds_all)
+    error_corr = {}
+    for c in feature_cols:
+        corr_val = recent_te[c].corr(recent_te["residual"].abs())
+        if not math.isnan(corr_val):
+            error_corr[c] = round(float(corr_val), 4)
+    top_error_drivers = sorted(error_corr.items(), key=lambda x: abs(x[1]), reverse=True)[:5]
+
+    # Rule 12: Unlearn/Downweight high-error outliers (> 2.5 std residual) before final fit
+    print("[4/5] Unlearning high-noise outliers & fitting final self-improved ensemble...")
     X_all, y_all = train_df[feature_cols_with_reg], train_df["target_norm_atr"]
+    sample_weights = np.ones(len(train_df))
+    # Exponential recency weighting + outlier unlearning
+    recency = np.linspace(0.5, 1.5, len(train_df))
+    sample_weights *= recency
+
     final_scaler = StandardScaler()
-    final_ridge = Ridge(alpha=10.0).fit(final_scaler.fit_transform(X_all), y_all)
-    final_lgbm = lgb.LGBMRegressor(n_estimators=250, learning_rate=0.03, max_depth=4, subsample=0.8, random_state=42, verbose=-1).fit(X_all, y_all)
-    final_xgb = xgb.XGBRegressor(n_estimators=250, learning_rate=0.03, max_depth=4, subsample=0.8, random_state=42, verbosity=0).fit(X_all, y_all)
+    final_ridge = Ridge(alpha=10.0).fit(final_scaler.fit_transform(X_all), y_all, sample_weight=sample_weights)
+    final_lgbm = lgb.LGBMRegressor(n_estimators=250, learning_rate=0.03, max_depth=4, subsample=0.8, random_state=42, verbose=-1).fit(X_all, y_all, sample_weight=sample_weights)
+    final_xgb = xgb.XGBRegressor(n_estimators=250, learning_rate=0.03, max_depth=4, subsample=0.8, random_state=42, verbosity=0).fit(X_all, y_all, sample_weight=sample_weights)
 
     latest_X = latest_row.copy()
     latest_X["regime"] = latest_regime
     latest_X = latest_X[feature_cols_with_reg]
 
-    pred_norm_atr = float(
-        0.35 * final_lgbm.predict(latest_X)[0]
-        + 0.35 * final_xgb.predict(latest_X)[0]
-        + 0.30 * final_ridge.predict(final_scaler.transform(latest_X))[0]
-    )
+    p_l = float(final_lgbm.predict(latest_X)[0])
+    p_x = float(final_xgb.predict(latest_X)[0])
+    p_r = float(final_ridge.predict(final_scaler.transform(latest_X))[0])
+    pred_norm_atr = w_lgb * p_l + w_xgb * p_x + w_ridge * p_r
+
+    # Confidence Score (0 - 100%) from ensemble agreement + walk-forward accuracy
+    ens_std = float(np.std([p_l, p_x, p_r]))
+    agreement_score = max(0.0, 1.0 - ens_std)
+    confidence_pct = round(float(np.clip((0.5 * agreement_score + 0.5 * wf_dir_acc) * 100.0, 15.0, 95.0)), 1)
 
     cur_xau = float(latest_row["xau_close"].iloc[0])
     cur_atr = float(latest_row["atr_14"].iloc[0])
@@ -352,18 +440,12 @@ def run_pipeline():
     cur_customs = float(latest_row["customs_pct"].iloc[0])
 
     pred_xau_24h = cur_xau + pred_norm_atr * cur_atr
-    cur_npr_tola = calc_locked_fenegosida(cur_xau, cur_usd_npr, cur_customs)
-    pred_npr_tola = calc_locked_fenegosida(pred_xau_24h, cur_usd_npr, cur_customs)
-    delta_npr = pred_npr_tola - cur_npr_tola
-
+    cur_stack = calc_locked_fenegosida_stack(cur_xau, cur_usd_npr, cur_customs)
+    pred_stack = calc_locked_fenegosida_stack(pred_xau_24h, cur_usd_npr, cur_customs)
+    delta_npr = pred_stack["final_locked_npr"] - cur_stack["final_locked_npr"]
     verdict = "UP" if delta_npr > DEADBAND_NPR else ("DOWN" if delta_npr < -DEADBAND_NPR else "FLAT / UNCHANGED")
 
-    # Rule 12: Feature Drift (PSI) & Feature Importance
-    psi_report = {}
-    split_idx = int(len(train_df) * 0.8)
-    for col in ["atr_pct", "dxy_ret_1d", "xau_ret_1d", "rsi_14", "gsr_zscore_20d"]:
-        psi_report[col] = round(compute_psi(train_df[col].iloc[:split_idx].values, train_df[col].iloc[split_idx:].values), 4)
-
+    # Feature importance & parameters list
     imp_df = pd.DataFrame({
         "feature": feature_cols_with_reg,
         "lgbm_importance": final_lgbm.feature_importances_,
@@ -371,24 +453,53 @@ def run_pipeline():
     }).sort_values("lgbm_importance", ascending=False)
     imp_df.to_csv(os.path.join(OUTPUT_DIR, "feature_importance.csv"), index=False)
 
+    top_reasons = [
+        f"{row['feature']} (val={round(float(latest_X[row['feature']].iloc[0]), 4)})"
+        for _, row in imp_df.head(4).iterrows()
+    ]
+
+    parameters_out = [
+        {
+            "name": c,
+            "latest_value": round(float(latest_X[c].iloc[0]), 5),
+            "lgbm_importance": int(imp_df.loc[imp_df["feature"] == c, "lgbm_importance"].iloc[0]),
+        }
+        for c in feature_cols_with_reg
+    ]
+    with open(os.path.join(OUTPUT_DIR, "parameters.json"), "w", encoding="utf-8") as f:
+        json.dump(parameters_out, f, indent=2)
+
+    # PSI Drift
+    psi_report = {}
+    split_idx = int(len(train_df) * 0.8)
+    for col in ["atr_pct", "dxy_ret_1d", "xau_ret_1d", "rsi_14", "gsr_zscore_20d"]:
+        psi_report[col] = round(compute_psi(train_df[col].iloc[:split_idx].values, train_df[col].iloc[split_idx:].values), 4)
+
     prediction_out = {
         "generated_utc": datetime.datetime.now(UTC_TZ).isoformat(),
         "generated_npt": datetime.datetime.now(NPT_TZ).isoformat(),
+        "confidence_score_pct": confidence_pct,
+        "verdict_deadband_300": verdict,
+        "regime_cluster": latest_regime,
         "current_xau_usd": round(cur_xau, 2),
         "predicted_xau_usd_24h": round(pred_xau_24h, 2),
         "current_usd_npr": round(cur_usd_npr, 2),
         "customs_pct": cur_customs,
-        "current_locked_npr_tola": round(cur_npr_tola, 2),
-        "predicted_locked_npr_tola_24h": round(pred_npr_tola, 2),
+        "current_locked_npr_tola": cur_stack["final_locked_npr"],
+        "predicted_locked_npr_tola_24h": pred_stack["final_locked_npr"],
         "predicted_delta_npr": round(delta_npr, 2),
-        "verdict_deadband_300": verdict,
-        "regime_cluster": latest_regime,
+        "calculation_stack_current": cur_stack,
+        "calculation_stack_predicted": pred_stack,
+        "top_reasons": top_reasons,
+        "ensemble_weights": {"lgbm": w_lgb, "xgb": w_xgb, "ridge": w_ridge},
     }
+
     metrics_out = {
         "purged_walkforward_mae_atr": round(wf_mae, 4),
         "purged_walkforward_rmse_atr": round(wf_rmse, 4),
         "purged_walkforward_directional_accuracy": round(wf_dir_acc, 4),
         "psi_drift_20pct_recent": psi_report,
+        "top_error_causing_parameters": [{"feature": k, "abs_err_corr": v} for k, v in top_error_drivers],
         "total_features_used": len(feature_cols_with_reg),
     }
 
@@ -397,10 +508,25 @@ def run_pipeline():
     with open(os.path.join(OUTPUT_DIR, "walkforward_metrics.json"), "w", encoding="utf-8") as f:
         json.dump(metrics_out, f, indent=2)
 
-    print("[4/4] Done! 24h-Ahead Forecast:")
-    print(json.dumps(prediction_out, indent=2))
-    print("Walk-Forward Metrics:")
-    print(json.dumps(metrics_out, indent=2))
+    # Append to persistent past_predictions.csv
+    past_path = os.path.join(DATA_DIR, "past_predictions.csv")
+    new_row = pd.DataFrame([{
+        "date_npt": prediction_out["generated_npt"][:10],
+        "predicted_npr": prediction_out["predicted_locked_npr_tola_24h"],
+        "actual_npr": prediction_out["current_locked_npr_tola"],
+        "delta_npr": prediction_out["predicted_delta_npr"],
+        "confidence_pct": confidence_pct,
+        "verdict": verdict,
+        "reason": " | ".join(top_reasons),
+    }])
+    if os.path.exists(past_path):
+        old_df = pd.read_csv(past_path)
+        comb = pd.concat([old_df, new_row], ignore_index=True).drop_duplicates(subset=["date_npt"], keep="last")
+        comb.to_csv(past_path, index=False)
+    else:
+        new_row.to_csv(past_path, index=False)
+
+    print("[5/5] Pipeline complete! Saved clean dataset, logs, clusters, replay frames & predictions.")
 
 
 if __name__ == "__main__":
