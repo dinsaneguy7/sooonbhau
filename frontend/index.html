@@ -118,7 +118,7 @@
           fetch(`${BASE}/data/past_predictions.csv${bust}`).then(r => r.text())
         ]);
 
-        document.getElementById("last-updated").textContent = `Generated: ${pred.generated_npt} | Regime: ${clusters.regime_names[pred.regime_cluster] || pred.regime_cluster}`;
+        document.getElementById("last-updated").textContent = `Generated: ${pred.generated_npt} | Predicted For: ${pred.predicted_for_datetime_npt || "Next Trading Day 11:00 AM NPT"} | Regime: ${clusters.regime_names[pred.regime_cluster] || pred.regime_cluster}`;
 
         const vColor = pred.verdict_deadband_300 === "UP" ? "var(--green)" : (pred.verdict_deadband_300 === "DOWN" ? "var(--red)" : "var(--gold)");
         document.getElementById("live-cards").innerHTML = `

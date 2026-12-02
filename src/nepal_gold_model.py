@@ -130,13 +130,17 @@ def fetch_yfinance_panel(start_date: str = "2020-01-01") -> pd.DataFrame:
 
 def fetch_nrb_usd_history(days: int = 365) -> pd.Series:
     end_d = datetime.date.today()
-    start_d = end_d - datetime.timedelta(days=days)
+    start_d = max(datetime.date(2023, 5, 29), end_d - datetime.timedelta(days=days))
     records = {}
     try:
-        url = f"{NRB_API}?page=1&per_page=100&from={start_d}&to={end_d}"
-        r = requests.get(url, timeout=15)
-        if r.ok:
+        for page in range(1, 15):
+            url = f"{NRB_API}?page={page}&per_page=100&from={start_d}&to={end_d}"
+            r = requests.get(url, timeout=15)
+            if not r.ok:
+                break
             payload = r.json().get("data", {}).get("payload", [])
+            if not payload:
+                break
             for item in payload:
                 d_str = item.get("date")
                 for rate in item.get("rates", []):
@@ -277,9 +281,9 @@ def compute_psi(expected: np.ndarray, actual: np.ndarray, bins: int = 10) -> flo
 
 
 def run_pipeline():
-    print("[1/5] Fetching institutional market & Nepal FX data...")
-    panel = fetch_yfinance_panel(start_date="2020-01-01")
-    nrb_usd = fetch_nrb_usd_history(days=365)
+    print("[1/5] Fetching institutional market & Nepal FX data (2023-05-29 onward)...")
+    panel = fetch_yfinance_panel(start_date="2023-05-29")
+    nrb_usd = fetch_nrb_usd_history(days=1500)
 
     print("[2/5] Engineering 30+ stationary, cyclical, correlation & spread features...")
     df = build_features(panel, nrb_usd)
@@ -475,9 +479,14 @@ def run_pipeline():
     for col in ["atr_pct", "dxy_ret_1d", "xau_ret_1d", "rsi_14", "gsr_zscore_20d"]:
         psi_report[col] = round(compute_psi(train_df[col].iloc[:split_idx].values, train_df[col].iloc[split_idx:].values), 4)
 
+    now_npt_dt = datetime.datetime.now(NPT_TZ)
+    pred_for_dt = (now_npt_dt + datetime.timedelta(days=1)).replace(hour=11, minute=0, second=0, microsecond=0)
+
     prediction_out = {
         "generated_utc": datetime.datetime.now(UTC_TZ).isoformat(),
-        "generated_npt": datetime.datetime.now(NPT_TZ).isoformat(),
+        "generated_npt": now_npt_dt.isoformat(),
+        "predicted_for_date_npt": str(pred_for_dt.date()),
+        "predicted_for_datetime_npt": pred_for_dt.strftime("%Y-%m-%d 11:00 AM NPT"),
         "confidence_score_pct": confidence_pct,
         "verdict_deadband_300": verdict,
         "regime_cluster": latest_regime,
