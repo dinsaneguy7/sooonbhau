@@ -480,13 +480,45 @@ def run_pipeline():
         psi_report[col] = round(compute_psi(train_df[col].iloc[:split_idx].values, train_df[col].iloc[split_idx:].values), 4)
 
     now_npt_dt = datetime.datetime.now(NPT_TZ)
-    pred_for_dt = (now_npt_dt + datetime.timedelta(days=1)).replace(hour=11, minute=0, second=0, microsecond=0)
+    # Guardrail: Lock Today vs Next Nepal Trading Day (skip Saturday, 11:00 AM NPT cutoff)
+    is_today_locked = now_npt_dt.time() >= datetime.time(11, 0)
+    target_d = now_npt_dt.date() + datetime.timedelta(days=1) if is_today_locked else now_npt_dt.date()
+    while target_d.weekday() == 5:  # Skip Saturday (Nepal market closed)
+        target_d += datetime.timedelta(days=1)
+    pred_for_dt = datetime.datetime.combine(target_d, datetime.time(11, 0), tzinfo=NPT_TZ)
+
+    # Plain-English reasoning mapper (no technical jargon)
+    PLAIN_NAMES = {
+        "dxy_ret_1d": "US Dollar strength against major currencies",
+        "dxy_ret_5d": "5-day US Dollar trend",
+        "usd_npr_ret_1d": "USD to NPR exchange rate fluctuation",
+        "usd_inr_ret_1d": "USD to Indian Rupee movement",
+        "india_gold_ret_1d": "sudden price movement in India's gold market",
+        "oil_ret_1d": "crude oil price changes",
+        "silver_ret_1d": "silver market momentum",
+        "vix_ret_1d": "global stock market fear/volatility",
+        "rsi_14": "recent buying/selling momentum in gold",
+        "atr_pct": "daily gold price volatility",
+        "yield_curve_10_2": "US interest rate expectations",
+        "gsr_zscore_20d": "gold-to-silver price ratio",
+        "customs_pct": "Nepal's statutory customs duty rate",
+    }
+    readable_drivers = [PLAIN_NAMES.get(row["feature"], row["feature"].replace("_", " ")) for _, row in imp_df.head(3).iterrows()]
+    direction_word = "rise" if delta_npr > DEADBAND_NPR else ("drop" if delta_npr < -DEADBAND_NPR else "stay mostly flat")
+    simple_reason = (
+        f"Nepal's gold price is expected to {direction_word} over the next 24 hours mainly due to "
+        f"{readable_drivers[0]}, {readable_drivers[1]}, and {readable_drivers[2]}. "
+        f"Combined with the current USD/NPR rate of Rs {round(cur_usd_npr, 2)} and {cur_customs}% customs duty, "
+        f"the estimated wholesale price moves from Rs {cur_stack['final_locked_npr']:,.0f} to Rs {pred_stack['final_locked_npr']:,.0f} per tola."
+    )
 
     prediction_out = {
         "generated_utc": datetime.datetime.now(UTC_TZ).isoformat(),
-        "generated_npt": now_npt_dt.isoformat(),
+        "generated_npt": now_npt_dt.strftime("%Y-%m-%d %I:%M %p NPT"),
         "predicted_for_date_npt": str(pred_for_dt.date()),
-        "predicted_for_datetime_npt": pred_for_dt.strftime("%Y-%m-%d 11:00 AM NPT"),
+        "predicted_for_datetime_npt": pred_for_dt.strftime("%Y-%m-%d %I:%M %p NPT"),
+        "today_locked": is_today_locked,
+        "simple_reason": simple_reason,
         "confidence_score_pct": confidence_pct,
         "verdict_deadband_300": verdict,
         "regime_cluster": latest_regime,

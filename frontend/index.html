@@ -118,7 +118,7 @@
           fetch(`${BASE}/data/past_predictions.csv${bust}`).then(r => r.text())
         ]);
 
-        document.getElementById("last-updated").textContent = `Generated: ${pred.generated_npt} | Predicted For: ${pred.predicted_for_datetime_npt || "Next Trading Day 11:00 AM NPT"} | Regime: ${clusters.regime_names[pred.regime_cluster] || pred.regime_cluster}`;
+        document.getElementById("last-updated").textContent = `Prediction Made At: ${pred.generated_npt} | Prediction Made For: ${pred.predicted_for_datetime_npt || "Next Trading Day 11:00 AM NPT"} | Today Locked: ${pred.today_locked ? "Yes" : "No"}`;
 
         const vColor = pred.verdict_deadband_300 === "UP" ? "var(--green)" : (pred.verdict_deadband_300 === "DOWN" ? "var(--red)" : "var(--gold)");
         document.getElementById("live-cards").innerHTML = `
@@ -130,15 +130,26 @@
 
         const c = pred.calculation_stack_current, p = pred.calculation_stack_predicted;
         document.getElementById("calc-table").innerHTML = `
-          <tr><th>Step</th><th>Current (Actual)</th><th>24h Predicted</th></tr>
-          <tr><td>COMEX XAU/USD</td><td>$${pred.current_xau_usd}</td><td>$${pred.predicted_xau_usd_24h}</td></tr>
-          <tr><td>Raw Spot (NPR/tola)</td><td>Rs ${c.raw_npr.toLocaleString()}</td><td>Rs ${p.raw_npr.toLocaleString()}</td></tr>
-          <tr><td>+ CIF (0.50%)</td><td>Rs ${c.cif_npr.toLocaleString()}</td><td>Rs ${p.cif_npr.toLocaleString()}</td></tr>
-          <tr><td>+ Customs (${pred.customs_pct}%)</td><td>Rs ${c.after_customs_npr.toLocaleString()}</td><td>Rs ${p.after_customs_npr.toLocaleString()}</td></tr>
-          <tr><td>+ Bank (0.50%)</td><td>Rs ${c.after_bank_npr.toLocaleString()}</td><td>Rs ${p.after_bank_npr.toLocaleString()}</td></tr>
-          <tr><td><b>Final Locked (+Dealer 0.50%)</b></td><td><b>Rs ${c.final_locked_npr.toLocaleString()}</b></td><td><b>Rs ${p.final_locked_npr.toLocaleString()}</b></td></tr>
+          <tr><th>Price Component</th><th>Current (Actual)</th><th>Predicted (24h)</th></tr>
+          <tr><td>Global Gold Rate (XAU/USD)</td><td>$${pred.current_xau_usd}</td><td>$${pred.predicted_xau_usd_24h}</td></tr>
+          <tr><td>USD to NPR Exchange Rate</td><td>Rs ${pred.current_usd_npr}</td><td>Rs ${pred.current_usd_npr}</td></tr>
+          <tr><td>Price Without Custom (Raw Spot)</td><td>Rs ${c.raw_npr.toLocaleString()}</td><td>Rs ${p.raw_npr.toLocaleString()}</td></tr>
+          <tr><td>+ Freight &amp; Insurance (0.50%)</td><td>Rs ${c.cif_npr.toLocaleString()}</td><td>Rs ${p.cif_npr.toLocaleString()}</td></tr>
+          <tr><td>+ Customs Duty (${pred.customs_pct}%)</td><td>Rs ${c.after_customs_npr.toLocaleString()}</td><td>Rs ${p.after_customs_npr.toLocaleString()}</td></tr>
+          <tr><td>+ Importer / Bank Margin (0.50%)</td><td>Rs ${c.after_bank_npr.toLocaleString()}</td><td>Rs ${p.after_bank_npr.toLocaleString()}</td></tr>
+          <tr><td><b>Final Wholesale (+Distributor Margin 0.50%)</b></td><td><b>Rs ${c.final_locked_npr.toLocaleString()}</b></td><td><b>Rs ${p.final_locked_npr.toLocaleString()}</b></td></tr>
         `;
-        document.getElementById("reasons-box").innerHTML = `<b>Top Drivers:</b> ${pred.top_reasons.join(" &bull; ")}<br/><b>Ensemble Weights:</b> LightGBM=${pred.ensemble_weights.lgbm}, XGBoost=${pred.ensemble_weights.xgb}, Ridge=${pred.ensemble_weights.ridge}`;
+        document.getElementById("reasons-box").innerHTML = `
+          <p style="color:var(--text);line-height:1.5;margin-bottom:10px;"><b>Why this prediction?</b> ${pred.simple_reason || pred.top_reasons.join(" • ")}</p>
+          <button class="btn" onclick="const d=document.getElementById('deep-steps'); d.style.display=d.style.display==='none'?'block':'none';">Show / Hide Detailed Calculation Steps</button>
+          <div id="deep-steps" style="display:none;margin-top:10px;padding:12px;background:#090d16;border:1px solid var(--border);border-radius:8px;font-size:0.84rem;line-height:1.6;">
+            1. <b>Convert Global Gold to 1 Tola:</b> $${pred.predicted_xau_usd_24h} × 0.375 troy oz/tola × Rs ${pred.current_usd_npr} = <b>Rs ${p.raw_npr.toLocaleString()}</b> (Price without custom)<br/>
+            2. <b>Add Freight / CIF (0.50%):</b> Rs ${p.raw_npr.toLocaleString()} × 1.005 = <b>Rs ${p.cif_npr.toLocaleString()}</b><br/>
+            3. <b>Add Customs Duty (${pred.customs_pct}%):</b> Rs ${p.cif_npr.toLocaleString()} × ${(1 + pred.customs_pct/100).toFixed(2)} = <b>Rs ${p.after_customs_npr.toLocaleString()}</b><br/>
+            4. <b>Add Importer / Bank Margin (0.50%):</b> Rs ${p.after_customs_npr.toLocaleString()} × 1.005 = <b>Rs ${p.after_bank_npr.toLocaleString()}</b><br/>
+            5. <b>Add Distributor Margin (0.50%):</b> Rs ${p.after_bank_npr.toLocaleString()} × 1.005 = <b>Rs ${p.final_locked_npr.toLocaleString()}</b>
+          </div>
+        `;
 
         replayFrames = frames;
         drawReplayFrame(0);
