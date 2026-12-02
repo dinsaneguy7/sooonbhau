@@ -40,6 +40,7 @@ LOCKED_DEALER_PCT = 0.50
 DEADBAND_NPR = 300.0
 NPR_INR_PEG = 1.60
 
+FENE_API = "https://api.fenegosida.org/api/website/v1/Dashboard/datewisehistory"
 NRB_API = "https://www.nrb.org.np/api/forex/v1/rates"
 
 OUTPUT_DIR = "outputs"
@@ -151,6 +152,21 @@ def fetch_nrb_usd_history(days: int = 365) -> pd.Series:
     if not records:
         return pd.Series(dtype=float)
     return pd.Series(records).sort_index()
+
+
+def fetch_latest_fenegosida_npr() -> float | None:
+    try:
+        r = requests.get(FENE_API, timeout=15)
+        if r.ok:
+            data = r.json().get("data", [])
+            if isinstance(data, list) and len(data) > 0:
+                latest = data[0]
+                for key in ("fine_gold_tola", "hallmark_tola", "price", "rate"):
+                    if key in latest and latest[key]:
+                        return float(str(latest[key]).replace(",", ""))
+    except Exception as e:
+        print(f"[WARN] FENEGOSIDA fetch issue: {e}")
+    return None
 
 
 # ---------------------------------------------------------------------------
@@ -461,6 +477,10 @@ def run_pipeline():
     cur_stack = calc_locked_fenegosida_stack(cur_xau, cur_usd_npr, cur_customs)
     pred_stack = calc_locked_fenegosida_stack(pred_xau_24h, cur_usd_npr, cur_customs)
     delta_npr = pred_stack["final_locked_npr"] - cur_stack["final_locked_npr"]
+
+    actual_fene_npr = fetch_latest_fenegosida_npr()
+    current_official_npr = actual_fene_npr if actual_fene_npr is not None else cur_stack["final_locked_npr"]
+    predicted_official_npr = round(current_official_npr + delta_npr, 2)
     verdict = "UP" if delta_npr > DEADBAND_NPR else ("DOWN" if delta_npr < -DEADBAND_NPR else "FLAT / UNCHANGED")
 
     # Feature importance & parameters list
@@ -543,8 +563,8 @@ def run_pipeline():
         "pred_move_usd": round(pred_norm_atr * cur_atr, 2),
         "current_usd_npr": round(cur_usd_npr, 2),
         "customs_pct": cur_customs,
-        "current_locked_npr_tola": cur_stack["final_locked_npr"],
-        "predicted_locked_npr_tola_24h": pred_stack["final_locked_npr"],
+        "current_locked_npr_tola": current_official_npr,
+        "predicted_locked_npr_tola_24h": predicted_official_npr,
         "ci_95_low_npr": ci_low_npr,
         "ci_95_high_npr": ci_high_npr,
         "error_margin_npr": error_margin_npr,
