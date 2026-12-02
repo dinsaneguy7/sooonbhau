@@ -156,7 +156,7 @@ def fetch_nrb_usd_history(days: int = 365) -> pd.Series:
 
 def fetch_latest_fenegosida_npr() -> float | None:
     today_npt = datetime.datetime.now(NPT_TZ).date()
-    for offset in range(4):
+    for offset in range(7):
         ds = (today_npt - datetime.timedelta(days=offset)).isoformat()
         try:
             r = requests.get(FENE_API, params={"date": ds}, timeout=15)
@@ -169,6 +169,11 @@ def fetch_latest_fenegosida_npr() -> float | None:
                             val = item.get("baseRatePerGram")
                             if val is not None:
                                 return float(str(val).replace(",", ""))
+                    # Fallback to first item with baseRatePerGram
+                    for item in data:
+                        val = item.get("baseRatePerGram")
+                        if val is not None:
+                            return float(str(val).replace(",", ""))
         except Exception as e:
             print(f"[WARN] FENEGOSIDA fetch issue ({ds}): {e}")
     return None
