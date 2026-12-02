@@ -1,0 +1,35 @@
+{
+  "purged_walkforward_mae_atr": 0.5459,
+  "purged_walkforward_rmse_atr": 0.7184,
+  "purged_walkforward_directional_accuracy": 0.4969,
+  "psi_drift_20pct_recent": {
+    "atr_pct": 6.1255,
+    "dxy_ret_1d": 0.0998,
+    "xau_ret_1d": 0.2173,
+    "rsi_14": 0.2247,
+    "gsr_zscore_20d": 0.0768
+  },
+  "top_error_causing_parameters": [
+    {
+      "feature": "gvz_ret_1d",
+      "abs_err_corr": 0.1232
+    },
+    {
+      "feature": "month_cos",
+      "abs_err_corr": 0.1225
+    },
+    {
+      "feature": "xau_ret_1d",
+      "abs_err_corr": -0.1181
+    },
+    {
+      "feature": "gld_ret_1d",
+      "abs_err_corr": -0.1158
+    },
+    {
+      "feature": "silver_ret_1d",
+      "abs_err_corr": -0.1099
+    }
+  ],
+  "total_features_used": 61
+}

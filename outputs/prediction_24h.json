@@ -1,0 +1,39 @@
+{
+  "generated_utc": "2026-12-02T09:50:04.777879+00:00",
+  "generated_npt": "2026-12-02T15:35:04.777890+05:45",
+  "confidence_score_pct": 72.6,
+  "verdict_deadband_300": "DOWN",
+  "regime_cluster": 1,
+  "current_xau_usd": 3649.5,
+  "predicted_xau_usd_24h": 3612.57,
+  "current_usd_npr": 148.89,
+  "customs_pct": 20.0,
+  "current_locked_npr_tola": 248207.73,
+  "predicted_locked_npr_tola_24h": 245695.77,
+  "predicted_delta_npr": -2511.96,
+  "calculation_stack_current": {
+    "raw_npr": 203767.95,
+    "cif_npr": 204786.79,
+    "after_customs_npr": 245744.14,
+    "after_bank_npr": 246972.87,
+    "final_locked_npr": 248207.73
+  },
+  "calculation_stack_predicted": {
+    "raw_npr": 201705.74,
+    "cif_npr": 202714.26,
+    "after_customs_npr": 243257.12,
+    "after_bank_npr": 244473.4,
+    "final_locked_npr": 245695.77
+  },
+  "top_reasons": [
+    "gld_ret_1d (val=0.0)",
+    "gvz_ret_5d (val=-0.2015)",
+    "xau_ret_1d (val=0.006)",
+    "india_gold_ret_1d (val=-0.0038)"
+  ],
+  "ensemble_weights": {
+    "lgbm": 0.3666,
+    "xgb": 0.3659,
+    "ridge": 0.2675
+  }
+}
