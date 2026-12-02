@@ -206,6 +206,7 @@
               <b>Generated:</b> ${m2.generated_npt || "—"} | <b>Predicted For:</b> ${m2.predicted_for || "—"}<br/>
               <b>Confidence Score:</b> <span style="color:var(--green)">${m2.confidence_pct ?? "—"}%</span> |
               <b>Verdict (±300 NPR):</b> <b>${m2.verdict || "—"}</b><br/>
+              <b>Probabilities:</b> Up ${m2.p_up_pct ?? "—"}% | Down ${m2.p_down_pct ?? "—"}% | Flat ${m2.p_flat_pct ?? "—"}%<br/>
               <b>Current Official:</b> Rs ${cur.toLocaleString()} |
               <b>24h Predicted:</b> <span style="color:var(--gold)">Rs ${pred2.toLocaleString()} (${del >= 0 ? "+" : ""}${del})</span>
             `;

@@ -50,24 +50,30 @@ for idx in range(min(3, len(nb["cells"]))):
     exec(compile(code, f"Untitled3_cell_{idx}", "exec"), ns)
 
 res = ns.get("LAST_LIVE_RESULT") or {}
-delta_npr = float(res.get("pred_delta_npr", 0.0) or 0.0)
+delta_npr = float(res.get("delta_npr") or res.get("pred_delta_npr") or 0.0)
 verdict = "UP" if delta_npr > 300.0 else ("DOWN" if delta_npr < -300.0 else "FLAT / UNCHANGED")
 
-p_up = float(res.get("p_up", 0.0) or 0.0)
-p_down = float(res.get("p_down", 0.0) or 0.0)
-p_flat = float(res.get("p_flat", 0.0) or 0.0)
+p_up = float(res.get("p_up") or 0.0)
+p_down = float(res.get("p_down") or 0.0)
+p_flat = float(res.get("p_flat") or 0.0)
 confidence_pct = round(max(p_up, p_down, p_flat) * 100.0, 1) if (p_up + p_down + p_flat) > 0 else 65.0
+
+cur_npr = res.get("anchor_tola") or res.get("current_official_npr") or res.get("anchor_npr") or 0
+pred_npr = res.get("pred_tola") or res.get("pred_tola_npr") or 0
 
 npt_now = datetime.datetime.now(ZoneInfo("Asia/Kathmandu")).strftime("%Y-%m-%d %I:%M %p NPT")
 out = {
     "model": "Model 2 (Untitled3.ipynb)",
     "generated_npt": npt_now,
-    "predicted_for": str(res.get("target_date", "Next Trading Day")),
-    "current_npr": res.get("current_official_npr") or res.get("anchor_npr"),
-    "predicted_npr": res.get("pred_tola_npr"),
+    "predicted_for": str(res.get("target_label") or res.get("target_date") or "Next Trading Day"),
+    "current_npr": None if (isinstance(cur_npr, float) and cur_npr != cur_npr) else cur_npr,
+    "predicted_npr": None if (isinstance(pred_npr, float) and pred_npr != pred_npr) else pred_npr,
     "delta_npr": round(delta_npr, 2),
     "verdict": verdict,
     "confidence_pct": confidence_pct,
+    "p_up_pct": round(p_up * 100.0, 1),
+    "p_down_pct": round(p_down * 100.0, 1),
+    "p_flat_pct": round(p_flat * 100.0, 1),
     "raw_result": {k: (None if isinstance(v, float) and (v != v) else (str(v) if not isinstance(v, (int, float, str, bool, type(None))) else v)) for k, v in res.items()},
 }
 
