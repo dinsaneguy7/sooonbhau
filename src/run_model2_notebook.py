@@ -49,17 +49,36 @@ for idx in range(min(3, len(nb["cells"]))):
     print(f"[Model 2] Executing Untitled3.ipynb Cell {idx + 1}...")
     exec(compile(code, f"Untitled3_cell_{idx}", "exec"), ns)
 
-res = ns.get("LAST_LIVE_RESULT") or {}
-delta_npr = float(res.get("delta_npr") or res.get("pred_delta_npr") or 0.0)
+res = ns.get("LAST_LIVE_RESULT")
+if not res and "run_live_prediction" in ns:
+    try:
+        res = ns["run_live_prediction"](mode="auto", save_to_drive=True)
+    except Exception as e:
+        print(f"[Model 2] run_live_prediction fallback error: {e}")
+res = res or {}
+
+# Also read latest row from 08_live_10min_predictions_master_log.csv as rock-solid fallback
+import pandas as pd  # noqa: E402
+log_csv = os.path.join(OUT_DIR, "08_live_10min_predictions_master_log.csv")
+latest_csv_row = {}
+if os.path.exists(log_csv):
+    try:
+        _df = pd.read_csv(log_csv)
+        if not _df.empty:
+            latest_csv_row = _df.iloc[-1].to_dict()
+    except Exception:
+        pass
+
+delta_npr = float(res.get("delta_npr") or res.get("pred_delta_npr") or latest_csv_row.get("pred_delta_npr") or 0.0)
 verdict = "UP" if delta_npr > 300.0 else ("DOWN" if delta_npr < -300.0 else "FLAT / UNCHANGED")
 
-p_up = float(res.get("p_up") or 0.0)
-p_down = float(res.get("p_down") or 0.0)
-p_flat = float(res.get("p_flat") or 0.0)
+p_up = float(res.get("p_up") or latest_csv_row.get("p_up") or 0.0)
+p_down = float(res.get("p_down") or latest_csv_row.get("p_down") or 0.0)
+p_flat = float(res.get("p_flat") or latest_csv_row.get("p_flat") or 0.0)
 confidence_pct = round(max(p_up, p_down, p_flat) * 100.0, 1) if (p_up + p_down + p_flat) > 0 else 65.0
 
-cur_npr = res.get("anchor_tola") or res.get("current_official_npr") or res.get("anchor_npr") or 0
-pred_npr = res.get("pred_tola") or res.get("pred_tola_npr") or 0
+cur_npr = res.get("anchor_tola") or res.get("current_official_npr") or res.get("anchor_npr") or latest_csv_row.get("anchor_tola") or 0
+pred_npr = res.get("pred_tola") or res.get("pred_tola_npr") or latest_csv_row.get("pred_tola") or 0
 
 npt_now = datetime.datetime.now(ZoneInfo("Asia/Kathmandu")).strftime("%Y-%m-%d %I:%M %p NPT")
 out = {
