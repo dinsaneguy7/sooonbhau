@@ -444,6 +444,12 @@ def run_pipeline():
     cur_customs = float(latest_row["customs_pct"].iloc[0])
 
     pred_xau_24h = cur_xau + pred_norm_atr * cur_atr
+    sigma_usd = wf_rmse * cur_atr
+    ci_low_usd = pred_xau_24h - 1.96 * sigma_usd
+    ci_high_usd = pred_xau_24h + 1.96 * sigma_usd
+    ci_low_npr = calc_locked_fenegosida(ci_low_usd, cur_usd_npr, cur_customs)
+    ci_high_npr = calc_locked_fenegosida(ci_high_usd, cur_usd_npr, cur_customs)
+
     cur_stack = calc_locked_fenegosida_stack(cur_xau, cur_usd_npr, cur_customs)
     pred_stack = calc_locked_fenegosida_stack(pred_xau_24h, cur_usd_npr, cur_customs)
     delta_npr = pred_stack["final_locked_npr"] - cur_stack["final_locked_npr"]
@@ -531,6 +537,10 @@ def run_pipeline():
         "customs_pct": cur_customs,
         "current_locked_npr_tola": cur_stack["final_locked_npr"],
         "predicted_locked_npr_tola_24h": pred_stack["final_locked_npr"],
+        "ci_95_low_npr": ci_low_npr,
+        "ci_95_high_npr": ci_high_npr,
+        "ci_95_low_usd": round(ci_low_usd, 2),
+        "ci_95_high_usd": round(ci_high_usd, 2),
         "predicted_delta_npr": round(delta_npr, 2),
         "calculation_stack_current": cur_stack,
         "calculation_stack_predicted": pred_stack,

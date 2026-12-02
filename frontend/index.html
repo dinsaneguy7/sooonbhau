@@ -141,7 +141,7 @@
           <div class="card"><div class="label">Confidence Score</div><div class="val" style="color:var(--green)">${pred.confidence_score_pct}%</div></div>
           <div class="card"><div class="label">24h Verdict (±300 NPR)</div><div class="val" style="color:${vColor}">${pred.verdict_deadband_300}</div></div>
           <div class="card"><div class="label">Current Locked (Actual)</div><div class="val">Rs ${pred.current_locked_npr_tola.toLocaleString()}</div></div>
-          <div class="card"><div class="label">24h Predicted Locked</div><div class="val" style="color:var(--gold)">Rs ${pred.predicted_locked_npr_tola_24h.toLocaleString()} (${pred.predicted_delta_npr >= 0 ? "+" : ""}${pred.predicted_delta_npr})</div></div>
+          <div class="card"><div class="label">24h Predicted Locked</div><div class="val" style="color:var(--gold)">Rs ${pred.predicted_locked_npr_tola_24h.toLocaleString()} (${pred.predicted_delta_npr >= 0 ? "+" : ""}${pred.predicted_delta_npr})</div><div style="font-size:0.78rem;color:var(--muted);margin-top:4px;">95% CI: Rs ${(pred.ci_95_low_npr ?? 0).toLocaleString()} – Rs ${(pred.ci_95_high_npr ?? 0).toLocaleString()}</div></div>
         `;
 
         const c = pred.calculation_stack_current, p = pred.calculation_stack_predicted;
