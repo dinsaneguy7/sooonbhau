@@ -42,5 +42,16 @@
     "candidate_oos_conf_pct": 92.2,
     "candidate_oos_mae_npr": 1169.79,
     "reason": "Rejected: failed strict OOS promotion gate"
+  },
+  {
+    "timestamp_npt": "2026-12-02T05:57:40.678044+05:45",
+    "promoted": false,
+    "incumbent_oos_acc_pct": 86.36,
+    "incumbent_oos_conf_pct": 92.05,
+    "incumbent_oos_mae_npr": 1192.92,
+    "candidate_oos_acc_pct": 85.86,
+    "candidate_oos_conf_pct": 92.11,
+    "candidate_oos_mae_npr": 1183.29,
+    "reason": "Rejected: failed strict OOS promotion gate"
   }
 ]

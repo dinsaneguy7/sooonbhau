@@ -1,17 +1,17 @@
 {
-  "updated_at_npt": "2026-11-30T16:33:03.351576+05:45",
+  "updated_at_npt": "2026-12-02T05:58:17.335256+05:45",
   "model_version": 1,
-  "total_history_rows": 986,
-  "audit_accuracy_pct": 74.41,
-  "audit_mae_npr": 666.58,
+  "total_history_rows": 987,
+  "audit_accuracy_pct": 74.44,
+  "audit_mae_npr": 669.73,
   "drift": {
     "drift_alert": false,
-    "baseline_mae_npr": 666.58,
-    "recent_mae_npr": 857.14,
-    "baseline_mape_pct": 0.318,
-    "recent_mape_pct": 0.343,
+    "baseline_mae_npr": 669.73,
+    "recent_mae_npr": 1050.0,
+    "baseline_mape_pct": 0.319,
+    "recent_mape_pct": 0.423,
     "recent_accuracy_pct": 100.0,
-    "recent_confidence_pct": 82.86,
+    "recent_confidence_pct": 81.25,
     "reasons": []
   },
   "falsy_data": {
@@ -68,5 +68,5 @@
   "usd_walkforward_accuracy_pct": 67.16,
   "clustering_activated": false,
   "live_cluster_progress": "0 / 30",
-  "movie_steps_count": 805
+  "movie_steps_count": 806
 }

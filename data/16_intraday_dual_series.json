@@ -1,731 +1,210 @@
 {
-  "target_fix_date": "2026-12-01",
-  "anchor_xau_usd": 3700.7,
-  "today_official_tola": 249100.0,
+  "target_fix_date": "2026-12-02",
+  "anchor_xau_usd": 3668.7,
+  "today_official_tola": 244000.0,
   "global_gold_hourly": [
     {
-      "time_label_npt": "06:00",
-      "timestamp_npt": "2026-11-30 06:00:00",
-      "xau_usd": 3706.0
+      "time_label_npt": "01:00",
+      "timestamp_npt": "2026-12-02 01:00:00",
+      "xau_usd": 3635.5
     },
     {
-      "time_label_npt": "06:15",
-      "timestamp_npt": "2026-11-30 06:15:00",
-      "xau_usd": 3700.0
+      "time_label_npt": "01:15",
+      "timestamp_npt": "2026-12-02 01:15:00",
+      "xau_usd": 3637.7
     },
     {
-      "time_label_npt": "06:30",
-      "timestamp_npt": "2026-11-30 06:30:00",
-      "xau_usd": 3717.4
+      "time_label_npt": "01:30",
+      "timestamp_npt": "2026-12-02 01:30:00",
+      "xau_usd": 3641.5
     },
     {
-      "time_label_npt": "06:45",
-      "timestamp_npt": "2026-11-30 06:45:00",
-      "xau_usd": 3707.6
+      "time_label_npt": "01:45",
+      "timestamp_npt": "2026-12-02 01:45:00",
+      "xau_usd": 3639.9
     },
     {
-      "time_label_npt": "07:00",
-      "timestamp_npt": "2026-11-30 07:00:00",
-      "xau_usd": 3714.3
+      "time_label_npt": "02:00",
+      "timestamp_npt": "2026-12-02 02:00:00",
+      "xau_usd": 3641.5
     },
     {
-      "time_label_npt": "07:15",
-      "timestamp_npt": "2026-11-30 07:15:00",
-      "xau_usd": 3702.4
+      "time_label_npt": "02:15",
+      "timestamp_npt": "2026-12-02 02:15:00",
+      "xau_usd": 3643.6
     },
     {
-      "time_label_npt": "07:30",
-      "timestamp_npt": "2026-11-30 07:30:00",
-      "xau_usd": 3699.3
+      "time_label_npt": "02:30",
+      "timestamp_npt": "2026-12-02 02:30:00",
+      "xau_usd": 3634.7
     },
     {
-      "time_label_npt": "07:45",
-      "timestamp_npt": "2026-11-30 07:45:00",
-      "xau_usd": 3694.0
+      "time_label_npt": "02:45",
+      "timestamp_npt": "2026-12-02 02:45:00",
+      "xau_usd": 3632.0
     },
     {
-      "time_label_npt": "08:00",
-      "timestamp_npt": "2026-11-30 08:00:00",
-      "xau_usd": 3694.6
+      "time_label_npt": "03:00",
+      "timestamp_npt": "2026-12-02 03:00:00",
+      "xau_usd": 3630.1
     },
     {
-      "time_label_npt": "08:15",
-      "timestamp_npt": "2026-11-30 08:15:00",
-      "xau_usd": 3690.7
+      "time_label_npt": "03:15",
+      "timestamp_npt": "2026-12-02 03:15:00",
+      "xau_usd": 3631.4
     },
     {
-      "time_label_npt": "08:30",
-      "timestamp_npt": "2026-11-30 08:30:00",
-      "xau_usd": 3693.0
+      "time_label_npt": "03:30",
+      "timestamp_npt": "2026-12-02 03:30:00",
+      "xau_usd": 3632.0
     },
     {
-      "time_label_npt": "08:45",
-      "timestamp_npt": "2026-11-30 08:45:00",
-      "xau_usd": 3700.0
+      "time_label_npt": "04:45",
+      "timestamp_npt": "2026-12-02 04:45:00",
+      "xau_usd": 3630.6
     },
     {
-      "time_label_npt": "09:00",
-      "timestamp_npt": "2026-11-30 09:00:00",
-      "xau_usd": 3695.7
+      "time_label_npt": "05:00",
+      "timestamp_npt": "2026-12-02 05:00:00",
+      "xau_usd": 3626.2
     },
     {
-      "time_label_npt": "09:15",
-      "timestamp_npt": "2026-11-30 09:15:00",
-      "xau_usd": 3690.3
+      "time_label_npt": "05:15",
+      "timestamp_npt": "2026-12-02 05:15:00",
+      "xau_usd": 3623.2
     },
     {
-      "time_label_npt": "09:30",
-      "timestamp_npt": "2026-11-30 09:30:00",
-      "xau_usd": 3690.9
+      "time_label_npt": "05:30",
+      "timestamp_npt": "2026-12-02 05:30:00",
+      "xau_usd": 3619.4
     },
     {
-      "time_label_npt": "09:45",
-      "timestamp_npt": "2026-11-30 09:45:00",
-      "xau_usd": 3697.2
-    },
-    {
-      "time_label_npt": "10:00",
-      "timestamp_npt": "2026-11-30 10:00:00",
-      "xau_usd": 3693.9
-    },
-    {
-      "time_label_npt": "10:15",
-      "timestamp_npt": "2026-11-30 10:15:00",
-      "xau_usd": 3702.2
-    },
-    {
-      "time_label_npt": "10:30",
-      "timestamp_npt": "2026-11-30 10:30:00",
-      "xau_usd": 3700.7
-    },
-    {
-      "time_label_npt": "10:45",
-      "timestamp_npt": "2026-11-30 10:45:00",
-      "xau_usd": 3695.2
-    },
-    {
-      "time_label_npt": "11:00",
-      "timestamp_npt": "2026-11-30 11:00:00",
-      "xau_usd": 3686.7
-    },
-    {
-      "time_label_npt": "11:15",
-      "timestamp_npt": "2026-11-30 11:15:00",
-      "xau_usd": 3676.9
-    },
-    {
-      "time_label_npt": "11:30",
-      "timestamp_npt": "2026-11-30 11:30:00",
-      "xau_usd": 3689.8
-    },
-    {
-      "time_label_npt": "11:45",
-      "timestamp_npt": "2026-11-30 11:45:00",
-      "xau_usd": 3695.7
-    },
-    {
-      "time_label_npt": "12:00",
-      "timestamp_npt": "2026-11-30 12:00:00",
-      "xau_usd": 3688.6
-    },
-    {
-      "time_label_npt": "12:15",
-      "timestamp_npt": "2026-11-30 12:15:00",
-      "xau_usd": 3685.0
-    },
-    {
-      "time_label_npt": "12:30",
-      "timestamp_npt": "2026-11-30 12:30:00",
-      "xau_usd": 3684.8
-    },
-    {
-      "time_label_npt": "12:45",
-      "timestamp_npt": "2026-11-30 12:45:00",
-      "xau_usd": 3688.8
-    },
-    {
-      "time_label_npt": "13:00",
-      "timestamp_npt": "2026-11-30 13:00:00",
-      "xau_usd": 3689.2
-    },
-    {
-      "time_label_npt": "13:15",
-      "timestamp_npt": "2026-11-30 13:15:00",
-      "xau_usd": 3684.5
-    },
-    {
-      "time_label_npt": "13:30",
-      "timestamp_npt": "2026-11-30 13:30:00",
-      "xau_usd": 3680.5
-    },
-    {
-      "time_label_npt": "13:45",
-      "timestamp_npt": "2026-11-30 13:45:00",
-      "xau_usd": 3683.6
-    },
-    {
-      "time_label_npt": "14:00",
-      "timestamp_npt": "2026-11-30 14:00:00",
-      "xau_usd": 3679.8
-    },
-    {
-      "time_label_npt": "14:15",
-      "timestamp_npt": "2026-11-30 14:15:00",
-      "xau_usd": 3679.4
-    },
-    {
-      "time_label_npt": "14:30",
-      "timestamp_npt": "2026-11-30 14:30:00",
-      "xau_usd": 3680.8
-    },
-    {
-      "time_label_npt": "14:45",
-      "timestamp_npt": "2026-11-30 14:45:00",
-      "xau_usd": 3680.5
-    },
-    {
-      "time_label_npt": "15:00",
-      "timestamp_npt": "2026-11-30 15:00:00",
-      "xau_usd": 3684.4
-    },
-    {
-      "time_label_npt": "15:15",
-      "timestamp_npt": "2026-11-30 15:15:00",
-      "xau_usd": 3682.2
-    },
-    {
-      "time_label_npt": "15:30",
-      "timestamp_npt": "2026-11-30 15:30:00",
-      "xau_usd": 3678.8
-    },
-    {
-      "time_label_npt": "15:45",
-      "timestamp_npt": "2026-11-30 15:45:00",
-      "xau_usd": 3681.9
-    },
-    {
-      "time_label_npt": "16:00",
-      "timestamp_npt": "2026-11-30 16:00:00",
-      "xau_usd": 3681.3
-    },
-    {
-      "time_label_npt": "16:15",
-      "timestamp_npt": "2026-11-30 16:15:00",
-      "xau_usd": 3685.0
+      "time_label_npt": "05:45",
+      "timestamp_npt": "2026-12-02 05:45:00",
+      "xau_usd": 3625.2
     }
   ],
   "global_gold_timeframes": {
     "1H": [
       {
-        "time_label_npt": "15:00",
-        "timestamp_npt": "2026-11-30 15:00:00",
-        "xau_usd": 3684.4
+        "time_label_npt": "03:30",
+        "timestamp_npt": "2026-12-02 03:30:00",
+        "xau_usd": 3632.0
       },
       {
-        "time_label_npt": "15:15",
-        "timestamp_npt": "2026-11-30 15:15:00",
-        "xau_usd": 3682.2
+        "time_label_npt": "04:45",
+        "timestamp_npt": "2026-12-02 04:45:00",
+        "xau_usd": 3630.6
       },
       {
-        "time_label_npt": "15:30",
-        "timestamp_npt": "2026-11-30 15:30:00",
-        "xau_usd": 3678.8
+        "time_label_npt": "05:00",
+        "timestamp_npt": "2026-12-02 05:00:00",
+        "xau_usd": 3626.2
       },
       {
-        "time_label_npt": "15:45",
-        "timestamp_npt": "2026-11-30 15:45:00",
-        "xau_usd": 3681.9
+        "time_label_npt": "05:15",
+        "timestamp_npt": "2026-12-02 05:15:00",
+        "xau_usd": 3623.2
       },
       {
-        "time_label_npt": "16:00",
-        "timestamp_npt": "2026-11-30 16:00:00",
-        "xau_usd": 3681.3
+        "time_label_npt": "05:30",
+        "timestamp_npt": "2026-12-02 05:30:00",
+        "xau_usd": 3619.4
       },
       {
-        "time_label_npt": "16:15",
-        "timestamp_npt": "2026-11-30 16:15:00",
-        "xau_usd": 3685.0
+        "time_label_npt": "05:45",
+        "timestamp_npt": "2026-12-02 05:45:00",
+        "xau_usd": 3625.2
       }
     ],
     "4H": [
       {
-        "time_label_npt": "12:30",
-        "timestamp_npt": "2026-11-30 12:30:00",
-        "xau_usd": 3684.8
+        "time_label_npt": "01:00",
+        "timestamp_npt": "2026-12-02 01:00:00",
+        "xau_usd": 3635.5
       },
       {
-        "time_label_npt": "12:45",
-        "timestamp_npt": "2026-11-30 12:45:00",
-        "xau_usd": 3688.8
+        "time_label_npt": "01:15",
+        "timestamp_npt": "2026-12-02 01:15:00",
+        "xau_usd": 3637.7
       },
       {
-        "time_label_npt": "13:00",
-        "timestamp_npt": "2026-11-30 13:00:00",
-        "xau_usd": 3689.2
+        "time_label_npt": "01:30",
+        "timestamp_npt": "2026-12-02 01:30:00",
+        "xau_usd": 3641.5
       },
       {
-        "time_label_npt": "13:15",
-        "timestamp_npt": "2026-11-30 13:15:00",
-        "xau_usd": 3684.5
+        "time_label_npt": "01:45",
+        "timestamp_npt": "2026-12-02 01:45:00",
+        "xau_usd": 3639.9
       },
       {
-        "time_label_npt": "13:30",
-        "timestamp_npt": "2026-11-30 13:30:00",
-        "xau_usd": 3680.5
+        "time_label_npt": "02:00",
+        "timestamp_npt": "2026-12-02 02:00:00",
+        "xau_usd": 3641.5
       },
       {
-        "time_label_npt": "13:45",
-        "timestamp_npt": "2026-11-30 13:45:00",
-        "xau_usd": 3683.6
+        "time_label_npt": "02:15",
+        "timestamp_npt": "2026-12-02 02:15:00",
+        "xau_usd": 3643.6
       },
       {
-        "time_label_npt": "14:00",
-        "timestamp_npt": "2026-11-30 14:00:00",
-        "xau_usd": 3679.8
+        "time_label_npt": "02:30",
+        "timestamp_npt": "2026-12-02 02:30:00",
+        "xau_usd": 3634.7
       },
       {
-        "time_label_npt": "14:15",
-        "timestamp_npt": "2026-11-30 14:15:00",
-        "xau_usd": 3679.4
+        "time_label_npt": "02:45",
+        "timestamp_npt": "2026-12-02 02:45:00",
+        "xau_usd": 3632.0
       },
       {
-        "time_label_npt": "14:30",
-        "timestamp_npt": "2026-11-30 14:30:00",
-        "xau_usd": 3680.8
+        "time_label_npt": "03:00",
+        "timestamp_npt": "2026-12-02 03:00:00",
+        "xau_usd": 3630.1
       },
       {
-        "time_label_npt": "14:45",
-        "timestamp_npt": "2026-11-30 14:45:00",
-        "xau_usd": 3680.5
+        "time_label_npt": "03:15",
+        "timestamp_npt": "2026-12-02 03:15:00",
+        "xau_usd": 3631.4
       },
       {
-        "time_label_npt": "15:00",
-        "timestamp_npt": "2026-11-30 15:00:00",
-        "xau_usd": 3684.4
+        "time_label_npt": "03:30",
+        "timestamp_npt": "2026-12-02 03:30:00",
+        "xau_usd": 3632.0
       },
       {
-        "time_label_npt": "15:15",
-        "timestamp_npt": "2026-11-30 15:15:00",
-        "xau_usd": 3682.2
+        "time_label_npt": "04:45",
+        "timestamp_npt": "2026-12-02 04:45:00",
+        "xau_usd": 3630.6
       },
       {
-        "time_label_npt": "15:30",
-        "timestamp_npt": "2026-11-30 15:30:00",
-        "xau_usd": 3678.8
+        "time_label_npt": "05:00",
+        "timestamp_npt": "2026-12-02 05:00:00",
+        "xau_usd": 3626.2
       },
       {
-        "time_label_npt": "15:45",
-        "timestamp_npt": "2026-11-30 15:45:00",
-        "xau_usd": 3681.9
+        "time_label_npt": "05:15",
+        "timestamp_npt": "2026-12-02 05:15:00",
+        "xau_usd": 3623.2
       },
       {
-        "time_label_npt": "16:00",
-        "timestamp_npt": "2026-11-30 16:00:00",
-        "xau_usd": 3681.3
+        "time_label_npt": "05:30",
+        "timestamp_npt": "2026-12-02 05:30:00",
+        "xau_usd": 3619.4
       },
       {
-        "time_label_npt": "16:15",
-        "timestamp_npt": "2026-11-30 16:15:00",
-        "xau_usd": 3685.0
+        "time_label_npt": "05:45",
+        "timestamp_npt": "2026-12-02 05:45:00",
+        "xau_usd": 3625.2
       }
     ],
-    "1D": [
-      {
-        "time_label_npt": "06:00",
-        "timestamp_npt": "2026-11-30 06:00:00",
-        "xau_usd": 3706.0
-      },
-      {
-        "time_label_npt": "06:15",
-        "timestamp_npt": "2026-11-30 06:15:00",
-        "xau_usd": 3700.0
-      },
-      {
-        "time_label_npt": "06:30",
-        "timestamp_npt": "2026-11-30 06:30:00",
-        "xau_usd": 3717.4
-      },
-      {
-        "time_label_npt": "06:45",
-        "timestamp_npt": "2026-11-30 06:45:00",
-        "xau_usd": 3707.6
-      },
-      {
-        "time_label_npt": "07:00",
-        "timestamp_npt": "2026-11-30 07:00:00",
-        "xau_usd": 3714.3
-      },
-      {
-        "time_label_npt": "07:15",
-        "timestamp_npt": "2026-11-30 07:15:00",
-        "xau_usd": 3702.4
-      },
-      {
-        "time_label_npt": "07:30",
-        "timestamp_npt": "2026-11-30 07:30:00",
-        "xau_usd": 3699.3
-      },
-      {
-        "time_label_npt": "07:45",
-        "timestamp_npt": "2026-11-30 07:45:00",
-        "xau_usd": 3694.0
-      },
-      {
-        "time_label_npt": "08:00",
-        "timestamp_npt": "2026-11-30 08:00:00",
-        "xau_usd": 3694.6
-      },
-      {
-        "time_label_npt": "08:15",
-        "timestamp_npt": "2026-11-30 08:15:00",
-        "xau_usd": 3690.7
-      },
-      {
-        "time_label_npt": "08:30",
-        "timestamp_npt": "2026-11-30 08:30:00",
-        "xau_usd": 3693.0
-      },
-      {
-        "time_label_npt": "08:45",
-        "timestamp_npt": "2026-11-30 08:45:00",
-        "xau_usd": 3700.0
-      },
-      {
-        "time_label_npt": "09:00",
-        "timestamp_npt": "2026-11-30 09:00:00",
-        "xau_usd": 3695.7
-      },
-      {
-        "time_label_npt": "09:15",
-        "timestamp_npt": "2026-11-30 09:15:00",
-        "xau_usd": 3690.3
-      },
-      {
-        "time_label_npt": "09:30",
-        "timestamp_npt": "2026-11-30 09:30:00",
-        "xau_usd": 3690.9
-      },
-      {
-        "time_label_npt": "09:45",
-        "timestamp_npt": "2026-11-30 09:45:00",
-        "xau_usd": 3697.2
-      },
-      {
-        "time_label_npt": "10:00",
-        "timestamp_npt": "2026-11-30 10:00:00",
-        "xau_usd": 3693.9
-      },
-      {
-        "time_label_npt": "10:15",
-        "timestamp_npt": "2026-11-30 10:15:00",
-        "xau_usd": 3702.2
-      },
-      {
-        "time_label_npt": "10:30",
-        "timestamp_npt": "2026-11-30 10:30:00",
-        "xau_usd": 3700.7
-      },
-      {
-        "time_label_npt": "10:45",
-        "timestamp_npt": "2026-11-30 10:45:00",
-        "xau_usd": 3695.2
-      },
-      {
-        "time_label_npt": "11:00",
-        "timestamp_npt": "2026-11-30 11:00:00",
-        "xau_usd": 3686.7
-      },
-      {
-        "time_label_npt": "11:15",
-        "timestamp_npt": "2026-11-30 11:15:00",
-        "xau_usd": 3676.9
-      },
-      {
-        "time_label_npt": "11:30",
-        "timestamp_npt": "2026-11-30 11:30:00",
-        "xau_usd": 3689.8
-      },
-      {
-        "time_label_npt": "11:45",
-        "timestamp_npt": "2026-11-30 11:45:00",
-        "xau_usd": 3695.7
-      },
-      {
-        "time_label_npt": "12:00",
-        "timestamp_npt": "2026-11-30 12:00:00",
-        "xau_usd": 3688.6
-      },
-      {
-        "time_label_npt": "12:15",
-        "timestamp_npt": "2026-11-30 12:15:00",
-        "xau_usd": 3685.0
-      },
-      {
-        "time_label_npt": "12:30",
-        "timestamp_npt": "2026-11-30 12:30:00",
-        "xau_usd": 3684.8
-      },
-      {
-        "time_label_npt": "12:45",
-        "timestamp_npt": "2026-11-30 12:45:00",
-        "xau_usd": 3688.8
-      },
-      {
-        "time_label_npt": "13:00",
-        "timestamp_npt": "2026-11-30 13:00:00",
-        "xau_usd": 3689.2
-      },
-      {
-        "time_label_npt": "13:15",
-        "timestamp_npt": "2026-11-30 13:15:00",
-        "xau_usd": 3684.5
-      },
-      {
-        "time_label_npt": "13:30",
-        "timestamp_npt": "2026-11-30 13:30:00",
-        "xau_usd": 3680.5
-      },
-      {
-        "time_label_npt": "13:45",
-        "timestamp_npt": "2026-11-30 13:45:00",
-        "xau_usd": 3683.6
-      },
-      {
-        "time_label_npt": "14:00",
-        "timestamp_npt": "2026-11-30 14:00:00",
-        "xau_usd": 3679.8
-      },
-      {
-        "time_label_npt": "14:15",
-        "timestamp_npt": "2026-11-30 14:15:00",
-        "xau_usd": 3679.4
-      },
-      {
-        "time_label_npt": "14:30",
-        "timestamp_npt": "2026-11-30 14:30:00",
-        "xau_usd": 3680.8
-      },
-      {
-        "time_label_npt": "14:45",
-        "timestamp_npt": "2026-11-30 14:45:00",
-        "xau_usd": 3680.5
-      },
-      {
-        "time_label_npt": "15:00",
-        "timestamp_npt": "2026-11-30 15:00:00",
-        "xau_usd": 3684.4
-      },
-      {
-        "time_label_npt": "15:15",
-        "timestamp_npt": "2026-11-30 15:15:00",
-        "xau_usd": 3682.2
-      },
-      {
-        "time_label_npt": "15:30",
-        "timestamp_npt": "2026-11-30 15:30:00",
-        "xau_usd": 3678.8
-      },
-      {
-        "time_label_npt": "15:45",
-        "timestamp_npt": "2026-11-30 15:45:00",
-        "xau_usd": 3681.9
-      },
-      {
-        "time_label_npt": "16:00",
-        "timestamp_npt": "2026-11-30 16:00:00",
-        "xau_usd": 3681.3
-      },
-      {
-        "time_label_npt": "16:15",
-        "timestamp_npt": "2026-11-30 16:15:00",
-        "xau_usd": 3685.0
-      }
-    ],
+    "1D": [],
     "5D": [
-      {
-        "time_label_npt": "11-19 22:45",
-        "timestamp_npt": "2026-11-19 22:45:00",
-        "xau_usd": 3681.4
-      },
-      {
-        "time_label_npt": "11-19 23:45",
-        "timestamp_npt": "2026-11-19 23:45:00",
-        "xau_usd": 3682.4
-      },
-      {
-        "time_label_npt": "11-20 00:45",
-        "timestamp_npt": "2026-11-20 00:45:00",
-        "xau_usd": 3669.1
-      },
-      {
-        "time_label_npt": "11-20 01:45",
-        "timestamp_npt": "2026-11-20 01:45:00",
-        "xau_usd": 3661.6
-      },
-      {
-        "time_label_npt": "11-20 02:45",
-        "timestamp_npt": "2026-11-20 02:45:00",
-        "xau_usd": 3627.9
-      },
-      {
-        "time_label_npt": "11-20 03:45",
-        "timestamp_npt": "2026-11-20 03:45:00",
-        "xau_usd": 3627.9
-      },
-      {
-        "time_label_npt": "11-20 04:45",
-        "timestamp_npt": "2026-11-20 04:45:00",
-        "xau_usd": 3608.7
-      },
-      {
-        "time_label_npt": "11-20 05:45",
-        "timestamp_npt": "2026-11-20 05:45:00",
-        "xau_usd": 3597.7
-      },
-      {
-        "time_label_npt": "11-20 06:45",
-        "timestamp_npt": "2026-11-20 06:45:00",
-        "xau_usd": 3561.9
-      },
-      {
-        "time_label_npt": "11-20 07:45",
-        "timestamp_npt": "2026-11-20 07:45:00",
-        "xau_usd": 3548.6
-      },
-      {
-        "time_label_npt": "11-20 08:45",
-        "timestamp_npt": "2026-11-20 08:45:00",
-        "xau_usd": 3551.0
-      },
-      {
-        "time_label_npt": "11-20 09:45",
-        "timestamp_npt": "2026-11-20 09:45:00",
-        "xau_usd": 3533.0
-      },
-      {
-        "time_label_npt": "11-20 10:45",
-        "timestamp_npt": "2026-11-20 10:45:00",
-        "xau_usd": 3546.1
-      },
-      {
-        "time_label_npt": "11-20 11:45",
-        "timestamp_npt": "2026-11-20 11:45:00",
-        "xau_usd": 3561.2
-      },
-      {
-        "time_label_npt": "11-20 12:45",
-        "timestamp_npt": "2026-11-20 12:45:00",
-        "xau_usd": 3569.4
-      },
-      {
-        "time_label_npt": "11-20 13:45",
-        "timestamp_npt": "2026-11-20 13:45:00",
-        "xau_usd": 3583.4
-      },
-      {
-        "time_label_npt": "11-20 14:45",
-        "timestamp_npt": "2026-11-20 14:45:00",
-        "xau_usd": 3569.2
-      },
-      {
-        "time_label_npt": "11-20 15:45",
-        "timestamp_npt": "2026-11-20 15:45:00",
-        "xau_usd": 3588.4
-      },
-      {
-        "time_label_npt": "11-20 16:45",
-        "timestamp_npt": "2026-11-20 16:45:00",
-        "xau_usd": 3575.7
-      },
-      {
-        "time_label_npt": "11-20 17:45",
-        "timestamp_npt": "2026-11-20 17:45:00",
-        "xau_usd": 3574.3
-      },
-      {
-        "time_label_npt": "11-20 18:45",
-        "timestamp_npt": "2026-11-20 18:45:00",
-        "xau_usd": 3572.9
-      },
-      {
-        "time_label_npt": "11-20 19:45",
-        "timestamp_npt": "2026-11-20 19:45:00",
-        "xau_usd": 3578.9
-      },
-      {
-        "time_label_npt": "11-20 20:45",
-        "timestamp_npt": "2026-11-20 20:45:00",
-        "xau_usd": 3551.9
-      },
-      {
-        "time_label_npt": "11-20 21:45",
-        "timestamp_npt": "2026-11-20 21:45:00",
-        "xau_usd": 3547.5
-      },
-      {
-        "time_label_npt": "11-20 22:45",
-        "timestamp_npt": "2026-11-20 22:45:00",
-        "xau_usd": 3531.7
-      },
-      {
-        "time_label_npt": "11-20 23:45",
-        "timestamp_npt": "2026-11-20 23:45:00",
-        "xau_usd": 3535.6
-      },
-      {
-        "time_label_npt": "11-21 00:45",
-        "timestamp_npt": "2026-11-21 00:45:00",
-        "xau_usd": 3524.7
-      },
-      {
-        "time_label_npt": "11-21 01:45",
-        "timestamp_npt": "2026-11-21 01:45:00",
-        "xau_usd": 3526.2
-      },
-      {
-        "time_label_npt": "11-21 02:45",
-        "timestamp_npt": "2026-11-21 02:45:00",
-        "xau_usd": 3515.4
-      },
-      {
-        "time_label_npt": "11-23 04:45",
-        "timestamp_npt": "2026-11-23 04:45:00",
-        "xau_usd": 3584.4
-      },
-      {
-        "time_label_npt": "11-23 05:45",
-        "timestamp_npt": "2026-11-23 05:45:00",
-        "xau_usd": 3572.9
-      },
-      {
-        "time_label_npt": "11-23 06:45",
-        "timestamp_npt": "2026-11-23 06:45:00",
-        "xau_usd": 3599.6
-      },
-      {
-        "time_label_npt": "11-23 07:45",
-        "timestamp_npt": "2026-11-23 07:45:00",
-        "xau_usd": 3590.8
-      },
-      {
-        "time_label_npt": "11-23 08:45",
-        "timestamp_npt": "2026-11-23 08:45:00",
-        "xau_usd": 3607.8
-      },
-      {
-        "time_label_npt": "11-23 09:45",
-        "timestamp_npt": "2026-11-23 09:45:00",
-        "xau_usd": 3607.9
-      },
-      {
-        "time_label_npt": "11-23 10:45",
-        "timestamp_npt": "2026-11-23 10:45:00",
-        "xau_usd": 3616.1
-      },
       {
         "time_label_npt": "11-23 11:45",
         "timestamp_npt": "2026-11-23 11:45:00",
-        "xau_usd": 3620.8
+        "xau_usd": 3620.6
       },
       {
         "time_label_npt": "11-23 12:45",
@@ -770,7 +249,7 @@
       {
         "time_label_npt": "11-23 20:45",
         "timestamp_npt": "2026-11-23 20:45:00",
-        "xau_usd": 3669.9
+        "xau_usd": 3669.7
       },
       {
         "time_label_npt": "11-23 21:45",
@@ -785,7 +264,7 @@
       {
         "time_label_npt": "11-23 23:45",
         "timestamp_npt": "2026-11-23 23:45:00",
-        "xau_usd": 3649.2
+        "xau_usd": 3649.1
       },
       {
         "time_label_npt": "11-24 00:45",
@@ -805,7 +284,7 @@
       {
         "time_label_npt": "11-24 04:45",
         "timestamp_npt": "2026-11-24 04:45:00",
-        "xau_usd": 3630.6
+        "xau_usd": 3631.0
       },
       {
         "time_label_npt": "11-24 05:45",
@@ -845,12 +324,12 @@
       {
         "time_label_npt": "11-24 12:45",
         "timestamp_npt": "2026-11-24 12:45:00",
-        "xau_usd": 3620.1
+        "xau_usd": 3620.4
       },
       {
         "time_label_npt": "11-24 13:45",
         "timestamp_npt": "2026-11-24 13:45:00",
-        "xau_usd": 3618.0
+        "xau_usd": 3618.2
       },
       {
         "time_label_npt": "11-24 14:45",
@@ -885,7 +364,7 @@
       {
         "time_label_npt": "11-24 20:45",
         "timestamp_npt": "2026-11-24 20:45:00",
-        "xau_usd": 3567.8
+        "xau_usd": 3568.1
       },
       {
         "time_label_npt": "11-24 21:45",
@@ -895,7 +374,7 @@
       {
         "time_label_npt": "11-24 22:45",
         "timestamp_npt": "2026-11-24 22:45:00",
-        "xau_usd": 3566.4
+        "xau_usd": 3566.3
       },
       {
         "time_label_npt": "11-24 23:45",
@@ -970,7 +449,7 @@
       {
         "time_label_npt": "11-25 14:45",
         "timestamp_npt": "2026-11-25 14:45:00",
-        "xau_usd": 3557.0
+        "xau_usd": 3556.6
       },
       {
         "time_label_npt": "11-25 15:45",
@@ -985,12 +464,12 @@
       {
         "time_label_npt": "11-25 17:45",
         "timestamp_npt": "2026-11-25 17:45:00",
-        "xau_usd": 3549.2
+        "xau_usd": 3549.1
       },
       {
         "time_label_npt": "11-25 18:45",
         "timestamp_npt": "2026-11-25 18:45:00",
-        "xau_usd": 3503.7
+        "xau_usd": 3503.1
       },
       {
         "time_label_npt": "11-25 19:45",
@@ -1005,7 +484,7 @@
       {
         "time_label_npt": "11-25 21:45",
         "timestamp_npt": "2026-11-25 21:45:00",
-        "xau_usd": 3494.3
+        "xau_usd": 3494.7
       },
       {
         "time_label_npt": "11-25 22:45",
@@ -1025,7 +504,7 @@
       {
         "time_label_npt": "11-26 01:45",
         "timestamp_npt": "2026-11-26 01:45:00",
-        "xau_usd": 3602.6
+        "xau_usd": 3602.7
       },
       {
         "time_label_npt": "11-26 02:45",
@@ -1045,7 +524,7 @@
       {
         "time_label_npt": "11-26 06:45",
         "timestamp_npt": "2026-11-26 06:45:00",
-        "xau_usd": 3597.4
+        "xau_usd": 3597.8
       },
       {
         "time_label_npt": "11-26 07:45",
@@ -1080,7 +559,7 @@
       {
         "time_label_npt": "11-27 23:15",
         "timestamp_npt": "2026-11-27 23:15:00",
-        "xau_usd": 3674.6
+        "xau_usd": 3674.7
       },
       {
         "time_label_npt": "11-30 04:45",
@@ -1140,60 +619,189 @@
       {
         "time_label_npt": "11-30 15:45",
         "timestamp_npt": "2026-11-30 15:45:00",
-        "xau_usd": 3685.0
+        "xau_usd": 3689.1
+      },
+      {
+        "time_label_npt": "11-30 16:45",
+        "timestamp_npt": "2026-11-30 16:45:00",
+        "xau_usd": 3678.5
+      },
+      {
+        "time_label_npt": "11-30 17:45",
+        "timestamp_npt": "2026-11-30 17:45:00",
+        "xau_usd": 3672.6
+      },
+      {
+        "time_label_npt": "11-30 18:45",
+        "timestamp_npt": "2026-11-30 18:45:00",
+        "xau_usd": 3653.2
+      },
+      {
+        "time_label_npt": "11-30 19:45",
+        "timestamp_npt": "2026-11-30 19:45:00",
+        "xau_usd": 3680.0
+      },
+      {
+        "time_label_npt": "11-30 20:45",
+        "timestamp_npt": "2026-11-30 20:45:00",
+        "xau_usd": 3666.7
+      },
+      {
+        "time_label_npt": "11-30 21:45",
+        "timestamp_npt": "2026-11-30 21:45:00",
+        "xau_usd": 3657.1
+      },
+      {
+        "time_label_npt": "11-30 22:45",
+        "timestamp_npt": "2026-11-30 22:45:00",
+        "xau_usd": 3669.3
+      },
+      {
+        "time_label_npt": "11-30 23:45",
+        "timestamp_npt": "2026-11-30 23:45:00",
+        "xau_usd": 3659.5
+      },
+      {
+        "time_label_npt": "12-01 00:45",
+        "timestamp_npt": "2026-12-01 00:45:00",
+        "xau_usd": 3656.2
+      },
+      {
+        "time_label_npt": "12-01 01:45",
+        "timestamp_npt": "2026-12-01 01:45:00",
+        "xau_usd": 3651.7
+      },
+      {
+        "time_label_npt": "12-01 02:45",
+        "timestamp_npt": "2026-12-01 02:45:00",
+        "xau_usd": 3653.2
+      },
+      {
+        "time_label_npt": "12-01 04:45",
+        "timestamp_npt": "2026-12-01 04:45:00",
+        "xau_usd": 3644.8
+      },
+      {
+        "time_label_npt": "12-01 05:45",
+        "timestamp_npt": "2026-12-01 05:45:00",
+        "xau_usd": 3637.4
+      },
+      {
+        "time_label_npt": "12-01 06:45",
+        "timestamp_npt": "2026-12-01 06:45:00",
+        "xau_usd": 3616.8
+      },
+      {
+        "time_label_npt": "12-01 07:45",
+        "timestamp_npt": "2026-12-01 07:45:00",
+        "xau_usd": 3641.4
+      },
+      {
+        "time_label_npt": "12-01 08:45",
+        "timestamp_npt": "2026-12-01 08:45:00",
+        "xau_usd": 3666.6
+      },
+      {
+        "time_label_npt": "12-01 09:45",
+        "timestamp_npt": "2026-12-01 09:45:00",
+        "xau_usd": 3668.7
+      },
+      {
+        "time_label_npt": "12-01 10:45",
+        "timestamp_npt": "2026-12-01 10:45:00",
+        "xau_usd": 3659.4
+      },
+      {
+        "time_label_npt": "12-01 11:45",
+        "timestamp_npt": "2026-12-01 11:45:00",
+        "xau_usd": 3672.3
+      },
+      {
+        "time_label_npt": "12-01 12:45",
+        "timestamp_npt": "2026-12-01 12:45:00",
+        "xau_usd": 3676.2
+      },
+      {
+        "time_label_npt": "12-01 13:45",
+        "timestamp_npt": "2026-12-01 13:45:00",
+        "xau_usd": 3674.7
+      },
+      {
+        "time_label_npt": "12-01 14:45",
+        "timestamp_npt": "2026-12-01 14:45:00",
+        "xau_usd": 3672.2
+      },
+      {
+        "time_label_npt": "12-01 15:45",
+        "timestamp_npt": "2026-12-01 15:45:00",
+        "xau_usd": 3679.4
+      },
+      {
+        "time_label_npt": "12-01 16:45",
+        "timestamp_npt": "2026-12-01 16:45:00",
+        "xau_usd": 3686.2
+      },
+      {
+        "time_label_npt": "12-01 17:45",
+        "timestamp_npt": "2026-12-01 17:45:00",
+        "xau_usd": 3689.9
+      },
+      {
+        "time_label_npt": "12-01 18:45",
+        "timestamp_npt": "2026-12-01 18:45:00",
+        "xau_usd": 3669.8
+      },
+      {
+        "time_label_npt": "12-01 19:45",
+        "timestamp_npt": "2026-12-01 19:45:00",
+        "xau_usd": 3677.4
+      },
+      {
+        "time_label_npt": "12-01 20:45",
+        "timestamp_npt": "2026-12-01 20:45:00",
+        "xau_usd": 3630.6
+      },
+      {
+        "time_label_npt": "12-01 21:45",
+        "timestamp_npt": "2026-12-01 21:45:00",
+        "xau_usd": 3635.6
+      },
+      {
+        "time_label_npt": "12-01 22:45",
+        "timestamp_npt": "2026-12-01 22:45:00",
+        "xau_usd": 3622.0
+      },
+      {
+        "time_label_npt": "12-01 23:45",
+        "timestamp_npt": "2026-12-01 23:45:00",
+        "xau_usd": 3633.0
+      },
+      {
+        "time_label_npt": "12-02 00:45",
+        "timestamp_npt": "2026-12-02 00:45:00",
+        "xau_usd": 3641.5
+      },
+      {
+        "time_label_npt": "12-02 01:45",
+        "timestamp_npt": "2026-12-02 01:45:00",
+        "xau_usd": 3634.7
+      },
+      {
+        "time_label_npt": "12-02 02:45",
+        "timestamp_npt": "2026-12-02 02:45:00",
+        "xau_usd": 3632.0
+      },
+      {
+        "time_label_npt": "12-02 04:45",
+        "timestamp_npt": "2026-12-02 04:45:00",
+        "xau_usd": 3619.4
+      },
+      {
+        "time_label_npt": "12-02 05:45",
+        "timestamp_npt": "2026-12-02 05:45:00",
+        "xau_usd": 3625.2
       }
     ]
   },
-  "next_day_hourly_predictions": [
-    {
-      "time_label_npt": "12:00",
-      "timestamp_npt": "2026-11-30 12:00:00 NPT",
-      "xau_usd": 3680.5,
-      "predicted_tomorrow_tola": 248800.0,
-      "delta_vs_today_npr": -300.0,
-      "prob_increase_pct": 28.76,
-      "prob_decrease_pct": 50.0,
-      "ratio_direction": "DECREASE"
-    },
-    {
-      "time_label_npt": "13:00",
-      "timestamp_npt": "2026-11-30 13:00:00 NPT",
-      "xau_usd": 3680.8,
-      "predicted_tomorrow_tola": 248800.0,
-      "delta_vs_today_npr": -300.0,
-      "prob_increase_pct": 28.76,
-      "prob_decrease_pct": 50.0,
-      "ratio_direction": "DECREASE"
-    },
-    {
-      "time_label_npt": "14:00",
-      "timestamp_npt": "2026-11-30 14:00:00 NPT",
-      "xau_usd": 3678.8,
-      "predicted_tomorrow_tola": 248700.0,
-      "delta_vs_today_npr": -400.0,
-      "prob_increase_pct": 25.67,
-      "prob_decrease_pct": 53.72,
-      "ratio_direction": "DECREASE"
-    },
-    {
-      "time_label_npt": "15:00",
-      "timestamp_npt": "2026-11-30 15:00:00 NPT",
-      "xau_usd": 3685.0,
-      "predicted_tomorrow_tola": 249100.0,
-      "delta_vs_today_npr": 0.0,
-      "prob_increase_pct": 38.97,
-      "prob_decrease_pct": 38.97,
-      "ratio_direction": "UNCHANGED"
-    },
-    {
-      "time_label_npt": "16:00",
-      "timestamp_npt": "2026-11-30 16:00:00 NPT",
-      "xau_usd": 3686.7,
-      "predicted_tomorrow_tola": 248900.0,
-      "delta_vs_today_npr": -200.0,
-      "prob_increase_pct": 32.03,
-      "prob_decrease_pct": 46.28,
-      "ratio_direction": "UNCHANGED"
-    }
-  ]
+  "next_day_hourly_predictions": []
 }
