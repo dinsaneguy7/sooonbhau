@@ -444,9 +444,11 @@ def run_pipeline():
     cur_customs = float(latest_row["customs_pct"].iloc[0])
 
     pred_xau_24h = cur_xau + pred_norm_atr * cur_atr
-    sigma_usd = wf_rmse * cur_atr
-    ci_low_usd = pred_xau_24h - 1.96 * sigma_usd
-    ci_high_usd = pred_xau_24h + 1.96 * sigma_usd
+    residuals = np.array(actuals_all) - np.array(preds_all)
+    empirical_ci95_atr = float(np.percentile(np.abs(residuals), 95))
+    ci_half_usd = empirical_ci95_atr * cur_atr
+    ci_low_usd = pred_xau_24h - ci_half_usd
+    ci_high_usd = pred_xau_24h + ci_half_usd
     ci_low_npr = calc_locked_fenegosida(ci_low_usd, cur_usd_npr, cur_customs)
     ci_high_npr = calc_locked_fenegosida(ci_high_usd, cur_usd_npr, cur_customs)
 
