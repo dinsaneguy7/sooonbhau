@@ -165,7 +165,7 @@ def build_features(panel: pd.DataFrame, nrb_usd: pd.Series) -> pd.DataFrame:
         df["usd_npr"] = nrb_usd.reindex(df.index).ffill()
     else:
         df["usd_npr"] = np.nan
-    df["usd_npr"] = df["usd_npr"].fillna(df["usd_inr"] * NPR_INR_PEG).ffill()
+    df["usd_npr"] = df["usd_npr"].fillna(df["usd_inr_close"] * NPR_INR_PEG).ffill()
 
     # Rule 2: Macro Release Lagging (shift slow macro/ETF proxies by 1-2 days)
     for col in ["tip_close", "ief_close", "us10y_close", "us2y_close", "us5y_close"]:
@@ -179,7 +179,7 @@ def build_features(panel: pd.DataFrame, nrb_usd: pd.Series) -> pd.DataFrame:
         calc_locked_fenegosida(x, u, c)
         for x, u, c in zip(df["xau_close"], df["usd_npr"], df["customs_pct"])
     ]
-    df["peg_gap_npr"] = df["usd_npr"] - (df["usd_inr"] * NPR_INR_PEG)
+    df["peg_gap_npr"] = df["usd_npr"] - (df["usd_inr_close"] * NPR_INR_PEG)
 
     # Rule 5: ATR & Volatility Normalization
     df["atr_14"] = compute_atr(df["xau_high"], df["xau_low"], df["xau_close"], 14)
