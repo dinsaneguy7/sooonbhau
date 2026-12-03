@@ -3,11 +3,31 @@
 </p>
 
 <p align="center">
-  <a href="https://gold-roger-mirai-yoken.vercel.app/">Live Terminal (Model 1)</a> &nbsp;·&nbsp;
-  <a href="https://gold-roger-mirai-yoken.vercel.app/model2.html">Live Terminal (Model 2)</a> &nbsp;·&nbsp;
-  <a href="src/nepal_gold_model.py">Model 1 Source</a> &nbsp;·&nbsp;
-  <a href="src/run_model2_notebook.py">Model 2 Runner</a>
+  <img src="https://img.shields.io/badge/Nepal_Gold-24h_Forecast-D4AF37?style=for-the-badge" alt="Nepal Gold" />
+  <img src="https://img.shields.io/badge/Models-2_Independent-111827?style=for-the-badge" alt="2 Models" />
+  <img src="https://img.shields.io/badge/Automation-GitHub_Actions_%2B_Cron-3B82F6?style=for-the-badge" alt="Automation" />
+  <img src="https://img.shields.io/badge/Frontend-Zero_Burnout_Vercel-10B981?style=for-the-badge" alt="Vercel" />
 </p>
+
+<p align="center">
+  <a href="https://gold-roger-mirai-yoken.vercel.app/">🚀 Live Terminal (Model 1)</a> &nbsp;·&nbsp;
+  <a href="https://gold-roger-mirai-yoken.vercel.app/model2.html">⚡ Live Terminal (Model 2)</a> &nbsp;·&nbsp;
+  <a href="src/nepal_gold_model.py">🧠 Model 1 Source</a> &nbsp;·&nbsp;
+  <a href="src/run_model2_notebook.py">📓 Model 2 Runner</a>
+</p>
+
+---
+
+## 📡 Live Predictions Preview (Auto-Updated)
+
+> Every time GitHub Actions finishes a run, it automatically refreshes this table right inside `README.md`—no laptop required.
+
+<!-- LIVE_PREDICTIONS_START -->
+| Model | Updated (NPT) | Target | Current Official | 24h Predicted | Verdict | Confidence |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Model 1 (Institutional)** | Waiting for next run... | — | — | — | — | — |
+| **Model 2 (Untitled3.ipynb)** | Waiting for next run... | — | — | — | — | — |
+<!-- LIVE_PREDICTIONS_END -->
 
 ---
 

@@ -40,9 +40,10 @@ jobs:
 
       - name: Commit Model 2 outputs to main (skip CI)
         run: |
+          python src/update_readme_live.py
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add outputs/model2/
-          git diff --staged --quiet || git commit -m "Update Model 2 (Untitled3.ipynb) outputs [skip ci]"
+          git add outputs/model2/ README.md
+          git diff --staged --quiet || git commit -m "Update Model 2 (Untitled3.ipynb) outputs & README [skip ci]"
           git pull --rebase
           git push
