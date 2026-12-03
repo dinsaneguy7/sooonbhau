@@ -1,0 +1,73 @@
+<svg width="100%" viewBox="0 0 1100 420" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="card" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#0B0F19"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1100" height="420" rx="14" fill="#07090F" stroke="#1F2937" stroke-width="1"/>
+  <text x="550" y="34" text-anchor="middle" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" letter-spacing="3" font-weight="600">
+    SYSTEM ARCHITECTURE · PARALLEL INDEPENDENT PIPELINES
+  </text>
+
+  <!-- Data Sources -->
+  <rect x="40" y="75" width="220" height="270" rx="10" fill="url(#card)" stroke="#1F2937"/>
+  <text x="150" y="104" text-anchor="middle" fill="#F5D061" font-family="sans-serif" font-size="13" font-weight="700">MARKET &amp; LOCAL FEEDS</text>
+  <text x="150" y="138" text-anchor="middle" fill="#D1D5DB" font-family="monospace" font-size="11">COMEX Gold (GC=F)</text>
+  <text x="150" y="166" text-anchor="middle" fill="#D1D5DB" font-family="monospace" font-size="11">NRB USD/NPR API</text>
+  <text x="150" y="194" text-anchor="middle" fill="#D1D5DB" font-family="monospace" font-size="11">FENEGOSIDA Official API</text>
+  <text x="150" y="222" text-anchor="middle" fill="#D1D5DB" font-family="monospace" font-size="11">DXY · Yields · VIX · GVZ</text>
+  <text x="150" y="250" text-anchor="middle" fill="#D1D5DB" font-family="monospace" font-size="11">India &amp; China Gold ETFs</text>
+  <text x="150" y="278" text-anchor="middle" fill="#D1D5DB" font-family="monospace" font-size="11">WTI / Brent Crude Oil</text>
+  <text x="150" y="318" text-anchor="middle" fill="#6B7280" font-family="sans-serif" font-size="11">Aligned to UTC &amp; NPT</text>
+
+  <!-- Model 1 -->
+  <rect x="330" y="75" width="270" height="122" rx="10" fill="url(#card)" stroke="#D4AF37" stroke-opacity="0.6"/>
+  <text x="465" y="100" text-anchor="middle" fill="#F5D061" font-family="sans-serif" font-size="13" font-weight="700">MODEL 1 · INSTITUTIONAL</text>
+  <text x="465" y="122" text-anchor="middle" fill="#E5E7EB" font-family="monospace" font-size="11">src/nepal_gold_model.py</text>
+  <text x="465" y="144" text-anchor="middle" fill="#9CA3AF" font-family="sans-serif" font-size="11">LightGBM + XGBoost + Ridge</text>
+  <text x="465" y="164" text-anchor="middle" fill="#9CA3AF" font-family="sans-serif" font-size="11">K-Means Regimes · Purged CV</text>
+  <text x="465" y="184" text-anchor="middle" fill="#6B7280" font-family="monospace" font-size="10">Cron: 03:00, 13:00, 16:00, 20:00 NPT</text>
+
+  <!-- Model 2 -->
+  <rect x="330" y="223" width="270" height="122" rx="10" fill="url(#card)" stroke="#3B82F6" stroke-opacity="0.6"/>
+  <text x="465" y="248" text-anchor="middle" fill="#60A5FA" font-family="sans-serif" font-size="13" font-weight="700">MODEL 2 · NOTEBOOK RUNNER</text>
+  <text x="465" y="270" text-anchor="middle" fill="#E5E7EB" font-family="monospace" font-size="11">src/run_model2_notebook.py</text>
+  <text x="465" y="292" text-anchor="middle" fill="#9CA3AF" font-family="sans-serif" font-size="11">Headless Untitled3.ipynb (Ridge)</text>
+  <text x="465" y="312" text-anchor="middle" fill="#9CA3AF" font-family="sans-serif" font-size="11">10-Min Tracker · Cost Stack</text>
+  <text x="465" y="332" text-anchor="middle" fill="#6B7280" font-family="monospace" font-size="10">Cron: Every 10-30m (cron-job.org)</text>
+
+  <!-- GitHub Repo Outputs -->
+  <rect x="670" y="125" width="175" height="170" rx="10" fill="url(#card)" stroke="#1F2937"/>
+  <text x="757" y="154" text-anchor="middle" fill="#F3F4F6" font-family="sans-serif" font-size="13" font-weight="700">GITHUB (main)</text>
+  <text x="757" y="182" text-anchor="middle" fill="#10B981" font-family="monospace" font-size="11">outputs/*.json</text>
+  <text x="757" y="206" text-anchor="middle" fill="#10B981" font-family="monospace" font-size="11">outputs/data/*.csv</text>
+  <text x="757" y="230" text-anchor="middle" fill="#60A5FA" font-family="monospace" font-size="11">outputs/model2/*</text>
+  <text x="757" y="268" text-anchor="middle" fill="#6B7280" font-family="sans-serif" font-size="10">Committed with [skip ci]</text>
+
+  <!-- Vercel Static Frontend -->
+  <rect x="905" y="125" width="155" height="170" rx="10" fill="url(#card)" stroke="#1F2937"/>
+  <text x="982" y="154" text-anchor="middle" fill="#F3F4F6" font-family="sans-serif" font-size="13" font-weight="700">VERCEL STATIC</text>
+  <text x="982" y="184" text-anchor="middle" fill="#F5D061" font-family="monospace" font-size="11">index.html</text>
+  <text x="982" y="208" text-anchor="middle" fill="#60A5FA" font-family="monospace" font-size="11">model2.html</text>
+  <text x="982" y="246" text-anchor="middle" fill="#9CA3AF" font-family="sans-serif" font-size="10">Zero-redeploy fetch</text>
+  <text x="982" y="266" text-anchor="middle" fill="#6B7280" font-family="sans-serif" font-size="10">Ignored Build Step</text>
+
+  <!-- Animated connectors -->
+  <path d="M 260 150 L 330 136" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="5,5">
+    <animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.5s" repeatCount="indefinite"/>
+  </path>
+  <path d="M 260 270 L 330 284" stroke="#3B82F6" stroke-width="1.5" stroke-dasharray="5,5">
+    <animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.5s" repeatCount="indefinite"/>
+  </path>
+  <path d="M 600 136 L 670 185" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="5,5">
+    <animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.5s" repeatCount="indefinite"/>
+  </path>
+  <path d="M 600 284 L 670 235" stroke="#3B82F6" stroke-width="1.5" stroke-dasharray="5,5">
+    <animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.5s" repeatCount="indefinite"/>
+  </path>
+  <path d="M 845 210 L 905 210" stroke="#10B981" stroke-width="1.5" stroke-dasharray="5,5">
+    <animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.5s" repeatCount="indefinite"/>
+  </path>
+</svg>
