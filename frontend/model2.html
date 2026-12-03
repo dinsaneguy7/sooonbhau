@@ -147,6 +147,10 @@
       document.getElementById("detail-modal").classList.add("open");
     }
 
+    function isRowCorrect(r) {
+      return ["true", "1", "1.0", "yes", "correct"].includes(String(r.is_correct || "").trim().toLowerCase());
+    }
+
     function renderPastTable() {
       const dFilter = document.getElementById("f-date").value;
       const sFilter = document.getElementById("f-status").value;
@@ -157,8 +161,8 @@
           if (sFilter === "ALL") return true;
           const hasActual = r.actual_nepal_tola && !isNaN(Number(r.actual_nepal_tola));
           if (sFilter === "PENDING") return !hasActual;
-          if (sFilter === "CORRECT") return r.is_correct === "True" || r.is_correct === "1";
-          if (sFilter === "WRONG") return hasActual && r.is_correct !== "True" && r.is_correct !== "1";
+          if (sFilter === "CORRECT") return isRowCorrect(r);
+          if (sFilter === "WRONG") return hasActual && !isRowCorrect(r);
           return true;
         })
         .reverse()
