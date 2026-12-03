@@ -170,7 +170,7 @@
         ${filtered.map(({ r, idx }) => {
           const del = Number(r.predicted_delta_npr || 0);
           const hasAct = r.actual_nepal_tola && !isNaN(Number(r.actual_nepal_tola));
-          const isOk = r.is_correct === "True" || r.is_correct === "1";
+          const isOk = ["true", "1", "1.0", "yes", "correct"].includes(String(r.is_correct || "").trim().toLowerCase());
           const resBadge = !hasAct ? `<span class="pill pill-fl">Pending</span>` : (isOk ? `<span class="pill pill-up">✓ Correct</span>` : `<span class="pill pill-dn">✕ Wrong</span>`);
           return `<tr class="clickable" onclick="openDetail(${idx})">
             <td>${r.logged_at_npt || "—"}</td>
@@ -248,7 +248,7 @@
           <div class="kpi-grid">
             <div><div style="font-size:0.78rem;color:var(--muted);">Predicted (${gradedRow.logged_at_npt})</div><div style="font-size:1.25rem;font-weight:700;">Rs ${Number(gradedRow.predicted_nepal_tola || 0).toLocaleString()}</div><div style="font-size:0.8rem;color:var(--muted);">${gradedRow.predicted_verdict} (${gradedRow.confidence_pct}% conf)</div></div>
             <div><div style="font-size:0.78rem;color:var(--muted);">Today's Actual Official Rate</div><div style="font-size:1.25rem;font-weight:700;color:var(--green);">Rs ${Number(gradedRow.actual_nepal_tola || 0).toLocaleString()}</div></div>
-            <div><div style="font-size:0.78rem;color:var(--muted);">Error / Outcome</div><div style="font-size:1.25rem;font-weight:700;">${Number(gradedRow.error_npr || 0) >= 0 ? "+" : ""}Rs ${Number(gradedRow.error_npr || 0).toLocaleString()}</div><div style="font-size:0.8rem;color:var(--muted);">${gradedRow.is_correct === "True" || gradedRow.is_correct === "1" ? "✓ Correct" : (gradedRow.miss_reason || "Graded")}</div></div>
+            <div><div style="font-size:0.78rem;color:var(--muted);">Error / Outcome</div><div style="font-size:1.25rem;font-weight:700;">${Number(gradedRow.error_npr || 0) >= 0 ? "+" : ""}Rs ${Number(gradedRow.error_npr || 0).toLocaleString()}</div><div style="font-size:0.8rem;color:var(--muted);">${["true", "1", "1.0", "yes", "correct"].includes(String(gradedRow.is_correct || "").trim().toLowerCase()) ? "✓ Correct" : (gradedRow.miss_reason || "Graded")}</div></div>
           </div>
         ` : `<div style="color:var(--muted);font-size:0.86rem;">Yesterday's Prediction vs. Today's Actual: Waiting for graded row...</div>`;
 
