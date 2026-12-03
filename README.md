@@ -23,10 +23,12 @@
 > Every time GitHub Actions finishes a run, it automatically refreshes this table right inside `README.md`—no laptop required.
 
 <!-- LIVE_PREDICTIONS_START -->
+
 | Model | Updated (NPT) | Target | Current Official | 24h Predicted | Verdict | Confidence |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Model 1 (Institutional)** | Waiting for next run... | — | — | — | — | — |
-| **Model 2 (Untitled3.ipynb)** | Waiting for next run... | — | — | — | — | — |
+| **Model 1 (Institutional)** | 2026-12-03 08:35 AM NPT | 2026-12-03 11:00 AM NPT | Rs 244,300 | Rs 244,248 (-52) | **FLAT / UNCHANGED** | 60.5% |
+| **Model 2 (Untitled3.ipynb)** | 2026-12-03 09:35 AM NPT | 2026-12-03 Next Official Fix (~11:00 AM NPT) | Rs 244,300 | Rs 249,700 (+5,400) | **INCREASE (UP)** | 85.6% |
+
 <!-- LIVE_PREDICTIONS_END -->
 
 ---
