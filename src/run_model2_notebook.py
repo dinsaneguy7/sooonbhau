@@ -46,6 +46,10 @@ for idx in range(min(3, len(nb["cells"]))):
     src = "".join(nb["cells"][idx]["source"])
     lines = [ln for ln in src.splitlines() if not ln.strip().startswith("!pip")]
     code = "\n".join(lines).replace("/content/drive/MyDrive/NepalGoldPredictor_v2", OUT_DIR)
+    code = code.replace(
+        'pd.read_csv(PATHS["live_10m_log"])',
+        'pd.read_csv(PATHS["live_10m_log"], dtype={"actual_verdict": object, "miss_reason": object})',
+    )
     print(f"[Model 2] Executing Untitled3.ipynb Cell {idx + 1}...")
     exec(compile(code, f"Untitled3_cell_{idx}", "exec"), ns)
 
