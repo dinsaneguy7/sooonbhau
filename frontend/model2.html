@@ -45,6 +45,7 @@
 
   <div id="t1" class="panel active">
     <div class="card" id="m2-hero">Loading...</div>
+    <div class="card" id="m2-yesterday">Loading yesterday's prediction vs today's actual...</div>
     <div class="two-col">
       <div class="card"><div style="color:var(--gold);font-weight:600;margin-bottom:8px;">1. Live Measured Parameters</div><table id="m2-params"></table></div>
       <div class="card"><div style="color:var(--gold);font-weight:600;margin-bottom:8px;">2. Cost Calculation (Without Customs → Final Nepal Price)</div><table id="m2-cost"></table></div>
@@ -117,14 +118,26 @@
         ]);
 
         const m2 = JSON.parse(predTxt.replace(/\bNaN\b|-?\bInfinity\b/g, "null"));
-        // Parse latest row from 08_live_10min_predictions_master_log.csv as primary source
-        let row = {};
+        // Parse latest row & latest graded row (yesterday's prediction for today vs today's actual)
+        let row = {}, gradedRow = null;
         if (pastCsv) {
           const lines = pastCsv.trim().split("\n");
           if (lines.length >= 2) {
             const headers = lines[0].split(",");
-            const vals = lines[lines.length - 1].split(",");
-            headers.forEach((h, i) => { row[h.trim()] = vals[i]; });
+            const parseRow = (ln) => {
+              const vals = ln.split(",");
+              const obj = {};
+              headers.forEach((h, i) => { obj[h.trim()] = vals[i]; });
+              return obj;
+            };
+            row = parseRow(lines[lines.length - 1]);
+            for (let idx = lines.length - 1; idx >= 1; idx--) {
+              const cand = parseRow(lines[idx]);
+              if (cand.actual_nepal_tola && !isNaN(Number(cand.actual_nepal_tola))) {
+                gradedRow = cand;
+                break;
+              }
+            }
           }
         }
 
@@ -176,6 +189,15 @@
             </div>
           </div>
         `;
+
+        document.getElementById("m2-yesterday").innerHTML = gradedRow ? `
+          <div style="color:var(--gold);font-weight:600;margin-bottom:8px;">Yesterday's Prediction for Today vs. Today's Actual Rate (${gradedRow.target_fix_date || "Today"})</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
+            <div><div style="font-size:0.78rem;color:var(--muted);">Predicted (at ${gradedRow.logged_at_npt || "—"})</div><div style="font-size:1.2rem;font-weight:700;">Rs ${Number(gradedRow.predicted_nepal_tola || 0).toLocaleString()}</div><div style="font-size:0.8rem;color:var(--muted);">${gradedRow.predicted_verdict || ""} (${gradedRow.confidence_pct || "—"}% conf)</div></div>
+            <div><div style="font-size:0.78rem;color:var(--muted);">Today's Actual Official Rate</div><div style="font-size:1.2rem;font-weight:700;color:var(--green);">Rs ${Number(gradedRow.actual_nepal_tola || 0).toLocaleString()}</div></div>
+            <div><div style="font-size:0.78rem;color:var(--muted);">Error / Outcome</div><div style="font-size:1.2rem;font-weight:700;">${Number(gradedRow.error_npr || 0) >= 0 ? "+" : ""}Rs ${Number(gradedRow.error_npr || 0).toLocaleString()}</div><div style="font-size:0.8rem;color:var(--muted);">${gradedRow.is_correct === "True" || gradedRow.is_correct === "1" ? "✓ Correct" : (gradedRow.miss_reason || "Graded")}</div></div>
+          </div>
+        ` : `<div style="color:var(--muted);font-size:0.86rem;">Yesterday's Prediction vs. Today's Actual: Waiting for graded row...</div>`;
 
         document.getElementById("m2-params").innerHTML = `
           <tr><td>Global Gold (COMEX GC=F)</td><td>$${row.global_xau_usd ?? "—"} / oz</td></tr>
