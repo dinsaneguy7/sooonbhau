@@ -14,6 +14,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: model2-forecast
+  cancel-in-progress: false
+
 jobs:
   run-model2:
     runs-on: ubuntu-latest
@@ -45,5 +49,5 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add outputs/model2/ README.md
           git diff --staged --quiet || git commit -m "Update Model 2 (Untitled3.ipynb) outputs & README [skip ci]"
-          git pull --rebase
+          git pull --rebase -X ours || (git rebase --abort && git pull --no-rebase -X ours)
           git push
