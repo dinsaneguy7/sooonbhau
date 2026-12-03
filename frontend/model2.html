@@ -3,82 +3,112 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Model 2 — NepalGoldPredictor_v2 (Untitled3.ipynb)</title>
+  <title>Model 2 — NepalGoldPredictor_v2</title>
   <style>
-    :root { --bg:#0b1120; --card:#111827; --border:#1f2937; --text:#f3f4f6; --muted:#9ca3af; --gold:#f59e0b; --green:#10b981; --red:#ef4444; --blue:#3b82f6; }
+    :root {
+      --bg:#07090f; --card:#0f1623; --card-alt:#090d16; --border:#1f2937;
+      --text:#f3f4f6; --muted:#9ca3af; --gold:#f59e0b; --green:#10b981;
+      --red:#ef4444; --blue:#3b82f6;
+    }
     * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,sans-serif; }
-    body { background:var(--bg); color:var(--text); padding:20px; max-width:1280px; margin:0 auto; }
-    header { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:18px; flex-wrap:wrap; gap:10px; }
-    h1 { font-size:1.3rem; color:var(--gold); }
-    .btn { background:var(--blue); color:#fff; border:none; padding:8px 14px; border-radius:6px; cursor:pointer; font-size:0.85rem; text-decoration:none; display:inline-block; }
-    .tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
-    .tab-btn { background:var(--card); color:var(--muted); border:1px solid var(--border); padding:8px 14px; border-radius:8px; cursor:pointer; font-size:0.88rem; }
+    body { background:var(--bg); color:var(--text); padding:24px 20px; max-width:1240px; margin:0 auto; line-height:1.5; }
+    header { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:16px; margin-bottom:20px; flex-wrap:wrap; gap:12px; }
+    h1 { font-size:1.3rem; color:var(--gold); letter-spacing:-0.01em; }
+    .btn { background:var(--blue); color:#fff; border:none; padding:8px 14px; border-radius:8px; cursor:pointer; font-size:0.84rem; text-decoration:none; display:inline-flex; align-items:center; gap:6px; font-weight:500; }
+    .btn-ghost { background:#1f2937; color:var(--text); }
+    .tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; }
+    .tab-btn { background:var(--card); color:var(--muted); border:1px solid var(--border); padding:9px 15px; border-radius:8px; cursor:pointer; font-size:0.86rem; transition:0.15s; }
     .tab-btn.active { background:var(--gold); color:#000; font-weight:600; border-color:var(--gold); }
     .panel { display:none; }
     .panel.active { display:block; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; margin-bottom:16px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin-bottom:16px; }
+    .card-title { color:var(--gold); font-weight:600; font-size:0.92rem; margin-bottom:12px; }
     .two-col { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px; }
-    table { width:100%; border-collapse:collapse; font-size:0.83rem; margin-top:8px; }
-    th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
-    th { color:var(--muted); font-weight:600; }
+    .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; }
+    .filter-bar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:14px; }
+    select { background:var(--card-alt); color:var(--text); border:1px solid var(--border); padding:7px 12px; border-radius:8px; font-size:0.84rem; }
+    table { width:100%; border-collapse:collapse; font-size:0.84rem; }
+    th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--border); white-space:nowrap; }
+    th { color:var(--muted); font-weight:600; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.04em; }
+    tr.clickable:hover { background:#162033; cursor:pointer; }
     .scroll { overflow-x:auto; }
+    .pill { display:inline-block; padding:3px 9px; border-radius:999px; font-size:0.76rem; font-weight:600; }
+    .pill-up { background:rgba(16,185,129,0.15); color:var(--green); }
+    .pill-dn { background:rgba(239,68,68,0.15); color:var(--red); }
+    .pill-fl { background:rgba(245,158,11,0.15); color:var(--gold); }
+    .modal-backdrop { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.72); z-index:50; align-items:center; justify-content:center; padding:20px; }
+    .modal-backdrop.open { display:flex; }
+    .modal { background:var(--card); border:1px solid var(--border); border-radius:12px; max-width:680px; width:100%; max-height:85vh; overflow-y:auto; padding:20px; }
   </style>
 </head>
 <body>
   <header>
     <div>
-      <h1>Model 2 — NepalGoldPredictor_v2 (Untitled3.ipynb)</h1>
+      <h1>Model 2 — NepalGoldPredictor_v2</h1>
       <div id="m2-status" style="font-size:0.8rem;color:var(--muted);margin-top:4px;">Loading Model 2 data...</div>
     </div>
     <div style="display:flex;gap:8px;">
-      <a class="btn" style="background:#374151" href="/">← Back to Model 1</a>
+      <a class="btn btn-ghost" href="/">← Model 1</a>
       <button class="btn" onclick="loadModel2()">Refresh Data</button>
     </div>
   </header>
 
   <div class="tabs">
-    <button class="tab-btn active" onclick="showTab('t1', this)">1. Live Predictor & Calculation</button>
-    <button class="tab-btn" onclick="showTab('t2', this)">2. Past Predictions (Table)</button>
-    <button class="tab-btn" onclick="showTab('t3', this)">3. Correct & Wrong Reports</button>
-    <button class="tab-btn" onclick="showTab('t4', this)">4. Parameter & Time Clusters</button>
+    <button class="tab-btn active" onclick="showTab('t1', this)">1. Live Predictor</button>
+    <button class="tab-btn" onclick="showTab('t2', this)">2. Past Predictions</button>
+    <button class="tab-btn" onclick="showTab('t3', this)">3. Accuracy Reports</button>
+    <button class="tab-btn" onclick="showTab('t4', this)">4. Time &amp; Driver Clusters</button>
   </div>
 
   <div id="t1" class="panel active">
     <div class="card" id="m2-hero">Loading...</div>
     <div class="card" id="m2-yesterday">Loading yesterday's prediction vs today's actual...</div>
     <div class="two-col">
-      <div class="card"><div style="color:var(--gold);font-weight:600;margin-bottom:8px;">1. Live Measured Parameters</div><table id="m2-params"></table></div>
-      <div class="card"><div style="color:var(--gold);font-weight:600;margin-bottom:8px;">2. Cost Calculation (Without Customs → Final Nepal Price)</div><table id="m2-cost"></table></div>
+      <div class="card"><div class="card-title">Live Measured Parameters</div><table id="m2-params"></table></div>
+      <div class="card"><div class="card-title">Cost Calculation (Without Customs → Final)</div><table id="m2-cost"></table></div>
     </div>
   </div>
 
   <div id="t2" class="panel">
-    <div class="card scroll">
-      <div style="color:var(--gold);font-weight:600;margin-bottom:8px;">Past 10-Min Predictions (with Confidence %)</div>
-      <table id="m2-past"></table>
+    <div class="card">
+      <div class="card-title">Past 10-Min Predictions <span style="color:var(--muted);font-weight:400;font-size:0.8rem;">(Click any row for full breakdown)</span></div>
+      <div class="filter-bar">
+        <select id="f-date" onchange="renderPastTable()"><option value="ALL">All Target Dates</option></select>
+        <select id="f-status" onchange="renderPastTable()">
+          <option value="ALL">All Statuses</option>
+          <option value="PENDING">Pending</option>
+          <option value="CORRECT">Correct Only</option>
+          <option value="WRONG">Wrong Only</option>
+        </select>
+        <span id="past-count" style="font-size:0.8rem;color:var(--muted);"></span>
+      </div>
+      <div class="scroll"><table id="m2-past"></table></div>
     </div>
   </div>
 
   <div id="t3" class="panel">
-    <div class="card scroll">
-      <div style="color:var(--gold);font-weight:600;margin-bottom:8px;">Wrong Predictions Report (2024+ Audit)</div>
-      <table id="m2-wrong"></table>
-    </div>
-    <div class="card scroll">
-      <div style="color:var(--gold);font-weight:600;margin-bottom:8px;">Correct Predictions Report (2024+ Audit)</div>
-      <table id="m2-correct"></table>
-    </div>
+    <div class="card scroll"><div class="card-title">Wrong Predictions (2024+ Audit)</div><table id="m2-wrong"></table></div>
+    <div class="card scroll"><div class="card-title">Correct Predictions (2024+ Audit)</div><table id="m2-correct"></table></div>
   </div>
 
   <div id="t4" class="panel">
-    <div class="card scroll">
-      <div style="color:var(--gold);font-weight:600;margin-bottom:8px;">Parameter & Time Cluster Report</div>
-      <table id="m2-clusters"></table>
+    <div class="card scroll"><div class="card-title">Parameter &amp; Time Cluster Report</div><table id="m2-clusters"></table></div>
+  </div>
+
+  <div class="modal-backdrop" id="detail-modal" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div class="card-title" style="margin:0;">Snapshot Breakdown</div>
+        <button class="btn btn-ghost" onclick="document.getElementById('detail-modal').classList.remove('open')">Close</button>
+      </div>
+      <table id="detail-table"></table>
     </div>
   </div>
 
   <script>
     const BASE = "https://raw.githubusercontent.com/dinsaneguy7/sooonbhau/main/outputs/model2";
+    let pastRows = [];
+
     function showTab(id, btn) {
       document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -86,116 +116,139 @@
       btn.classList.add("active");
     }
 
-    function parseCsvTable(csvText, limit = 50, addConf = false) {
-      const lines = csvText.trim().split("\n").slice(0, limit + 1);
-      if (!lines.length) return "";
-      const rows = lines.map(l => l.split(","));
-      return rows.map((r, i) => {
-        if (i === 0) {
-          return `<tr>${r.map(c => `<th>${c}</th>`).join("")}${addConf ? "<th>Confidence %</th>" : ""}</tr>`;
-        }
-        let confCell = "";
-        if (addConf) {
-          const pUpIdx = rows[0].indexOf("p_up");
-          const pDnIdx = rows[0].indexOf("p_down");
-          const pFlIdx = rows[0].indexOf("p_flat");
-          const mx = Math.max(Number(r[pUpIdx]||0), Number(r[pDnIdx]||0), Number(r[pFlIdx]||0));
-          confCell = `<td>${mx > 0 ? (mx * 100).toFixed(1) + "%" : "—"}</td>`;
-        }
-        return `<tr>${r.map(c => `<td>${c}</td>`).join("")}${confCell}</tr>`;
-      }).join("");
+    function parseCsvObjects(csvText) {
+      if (!csvText) return [];
+      const lines = csvText.trim().split("\n");
+      if (lines.length < 2) return [];
+      const headers = lines[0].split(",").map(h => h.trim());
+      return lines.slice(1).map(ln => {
+        const vals = ln.split(",");
+        const obj = {};
+        headers.forEach((h, i) => { obj[h] = vals[i]; });
+        return obj;
+      });
+    }
+
+    function renderSimpleCsv(csvText, elId, limit = 30) {
+      const rows = parseCsvObjects(csvText).slice(0, limit);
+      if (!rows.length) return;
+      const cols = Object.keys(rows[0]).slice(0, 8);
+      document.getElementById(elId).innerHTML =
+        `<tr>${cols.map(c => `<th>${c}</th>`).join("")}</tr>` +
+        rows.map(r => `<tr>${cols.map(c => `<td>${r[c] ?? "—"}</td>`).join("")}</tr>`).join("");
+    }
+
+    function openDetail(idx) {
+      const r = pastRows[idx];
+      if (!r) return;
+      document.getElementById("detail-table").innerHTML = Object.entries(r)
+        .filter(([, v]) => v !== "" && v !== undefined)
+        .map(([k, v]) => `<tr><td style="color:var(--muted)">${k}</td><td>${v}</td></tr>`).join("");
+      document.getElementById("detail-modal").classList.add("open");
+    }
+
+    function renderPastTable() {
+      const dFilter = document.getElementById("f-date").value;
+      const sFilter = document.getElementById("f-status").value;
+      const filtered = pastRows
+        .map((r, idx) => ({ r, idx }))
+        .filter(({ r }) => dFilter === "ALL" || r.target_fix_date === dFilter)
+        .filter(({ r }) => {
+          if (sFilter === "ALL") return true;
+          const hasActual = r.actual_nepal_tola && !isNaN(Number(r.actual_nepal_tola));
+          if (sFilter === "PENDING") return !hasActual;
+          if (sFilter === "CORRECT") return r.is_correct === "True" || r.is_correct === "1";
+          if (sFilter === "WRONG") return hasActual && r.is_correct !== "True" && r.is_correct !== "1";
+          return true;
+        })
+        .reverse()
+        .slice(0, 80);
+
+      document.getElementById("past-count").textContent = `Showing ${filtered.length} of ${pastRows.length} snapshots`;
+      document.getElementById("m2-past").innerHTML = `
+        <tr><th>Logged (NPT)</th><th>Target</th><th>COMEX</th><th>USD (Curr→Pred)</th><th>Predicted (NPR)</th><th>Confidence</th><th>Actual</th><th>Result</th></tr>
+        ${filtered.map(({ r, idx }) => {
+          const del = Number(r.predicted_delta_npr || 0);
+          const hasAct = r.actual_nepal_tola && !isNaN(Number(r.actual_nepal_tola));
+          const isOk = r.is_correct === "True" || r.is_correct === "1";
+          const resBadge = !hasAct ? `<span class="pill pill-fl">Pending</span>` : (isOk ? `<span class="pill pill-up">✓ Correct</span>` : `<span class="pill pill-dn">✕ Wrong</span>`);
+          return `<tr class="clickable" onclick="openDetail(${idx})">
+            <td>${r.logged_at_npt || "—"}</td>
+            <td>${r.target_fix_date || "—"}</td>
+            <td>$${Number(r.global_xau_usd || 0).toLocaleString()}</td>
+            <td>${r.nrb_usd_current || "—"} → ${r.usd_predicted_next || "—"}</td>
+            <td><b>Rs ${Number(r.predicted_nepal_tola || 0).toLocaleString()}</b> (${del >= 0 ? "+" : ""}${del})</td>
+            <td>${r.confidence_pct || "—"}%</td>
+            <td>${hasAct ? "Rs " + Number(r.actual_nepal_tola).toLocaleString() : "—"}</td>
+            <td>${resBadge}</td>
+          </tr>`;
+        }).join("")}
+      `;
     }
 
     async function loadModel2() {
       const bust = `?t=${Date.now()}`;
       try {
-        const [predTxt, pastCsv, wrongCsv, correctCsv, clusterCsv] = await Promise.all([
-          fetch(`${BASE}/prediction.json${bust}`).then(r => r.ok ? r.text() : "{}"),
+        const [pastCsv, wrongCsv, correctCsv, clusterCsv] = await Promise.all([
           fetch(`${BASE}/08_live_10min_predictions_master_log.csv${bust}`).then(r => r.ok ? r.text() : ""),
           fetch(`${BASE}/10_report_wrong_predictions.csv${bust}`).then(r => r.ok ? r.text() : ""),
           fetch(`${BASE}/09_report_correct_predictions.csv${bust}`).then(r => r.ok ? r.text() : ""),
           fetch(`${BASE}/11_parameter_time_cluster_report.csv${bust}`).then(r => r.ok ? r.text() : ""),
         ]);
 
-        const m2 = JSON.parse(predTxt.replace(/\bNaN\b|-?\bInfinity\b/g, "null"));
-        // Parse latest row & latest graded row (yesterday's prediction for today vs today's actual)
-        let row = {}, gradedRow = null;
-        if (pastCsv) {
-          const lines = pastCsv.trim().split("\n");
-          if (lines.length >= 2) {
-            const headers = lines[0].split(",");
-            const parseRow = (ln) => {
-              const vals = ln.split(",");
-              const obj = {};
-              headers.forEach((h, i) => { obj[h.trim()] = vals[i]; });
-              return obj;
-            };
-            row = parseRow(lines[lines.length - 1]);
-            for (let idx = lines.length - 1; idx >= 1; idx--) {
-              const cand = parseRow(lines[idx]);
-              if (cand.actual_nepal_tola && !isNaN(Number(cand.actual_nepal_tola))) {
-                gradedRow = cand;
-                break;
-              }
-            }
-          }
-        }
+        pastRows = parseCsvObjects(pastCsv);
+        const row = pastRows[pastRows.length - 1] || {};
+        const gradedRow = [...pastRows].reverse().find(r => r.actual_nepal_tola && !isNaN(Number(r.actual_nepal_tola)));
 
-        const genAt = row.logged_at_npt || m2.generated_npt || "—";
-        const targetFor = `${row.target_fix_date || ""} ${row.requested_horizon_time || m2.predicted_for || "Next Trading Day"}`.trim();
-        const curNpr = Number(row.nepal_prev_gold_npr || m2.current_npr || 0);
-        const predNpr = Number(row.predicted_nepal_tola || m2.predicted_npr || 0);
-        const del = Number(row.predicted_delta_npr || m2.delta_npr || 0);
-        const verdict = row.predicted_verdict || m2.verdict || (del > 300 ? "INCREASE (UP)" : (del < -300 ? "DECREASE (DOWN)" : "FLAT / UNCHANGED"));
-        const conf = row.confidence_pct || m2.confidence_pct || "—";
-        const pUp = row.prob_increase_pct || m2.p_up_pct || "—";
-        const pDn = row.prob_decrease_pct || m2.p_down_pct || "—";
-        const pFl = row.prob_flat_pct || m2.p_flat_pct || "—";
+        const dates = [...new Set(pastRows.map(r => r.target_fix_date).filter(Boolean))].sort().reverse();
+        document.getElementById("f-date").innerHTML = `<option value="ALL">All Target Dates</option>` + dates.map(d => `<option value="${d}">${d}</option>`).join("");
+        renderPastTable();
 
-        const pUpNum = Number(pUp || 0);
-        const pDnNum = Number(pDn || 0);
+        const curNpr = Number(row.nepal_prev_gold_npr || 0);
+        const predNpr = Number(row.predicted_nepal_tola || 0);
+        const del = Number(row.predicted_delta_npr || 0);
+        const pUp = Number(row.prob_increase_pct || 0);
+        const pDn = Number(row.prob_decrease_pct || 0);
         const adj = Number(row.ml_spread_adj_npr || 0) + Number(row.online_bias_adj_npr || 0);
 
-        document.getElementById("m2-status").textContent = `Generated: ${genAt} | Target: ${targetFor}`;
+        document.getElementById("m2-status").textContent = `Updated: ${row.logged_at_npt || "—"} | Target: ${row.target_fix_date || "—"}`;
         document.getElementById("m2-hero").innerHTML = `
-          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px;">
-            <div style="font-size:0.82rem;color:var(--muted);">TARGET OFFICIAL FIX: ${targetFor} · ${row.mode_phase || ""}</div>
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px;">
+            <div style="font-size:0.82rem;color:var(--muted);">TARGET OFFICIAL FIX: ${row.target_fix_date || "—"} · ${row.requested_horizon_time || ""}</div>
             <div style="display:flex;gap:8px;align-items:center;">
-              <span style="background:#1f2937;padding:4px 10px;border-radius:999px;font-size:0.8rem;">Time Slot: ${row.time_slot_10m || "—"}</span>
-              <span style="background:#dc2626;padding:4px 12px;border-radius:999px;font-size:0.82rem;font-weight:700;">Confidence: ${conf}%</span>
+              <span class="pill pill-fl">Slot: ${row.time_slot_10m || "—"}</span>
+              <span class="pill pill-up">Confidence: ${row.confidence_pct || "—"}%</span>
             </div>
           </div>
-          <div style="border-left:4px solid ${del >= 0 ? "var(--green)" : "var(--red)"};padding:10px 14px;background:#090d16;border-radius:6px;margin-bottom:10px;">
-            <div style="font-size:1.35rem;font-weight:700;color:${del >= 0 ? "var(--green)" : "var(--red)"};">
-              ${verdict} by ${row.predicted_delta_pct ?? "—"}% (${del >= 0 ? "+" : ""}Rs ${del.toLocaleString()}) and becomes Rs ${predNpr.toLocaleString()}
+          <div style="border-left:4px solid ${del >= 0 ? "var(--green)" : "var(--red)"};padding:12px 16px;background:var(--card-alt);border-radius:8px;margin-bottom:12px;">
+            <div style="font-size:1.4rem;font-weight:700;color:${del >= 0 ? "var(--green)" : "var(--red)"};">
+              ${row.predicted_verdict || "—"} by ${row.predicted_delta_pct ?? "—"}% (${del >= 0 ? "+" : ""}Rs ${del.toLocaleString()}) → Rs ${predNpr.toLocaleString()}
             </div>
+            <div style="font-size:0.84rem;color:var(--muted);margin-top:4px;">Expected Range: <b>Rs ${Number(row.range_low_npr || 0).toLocaleString()} – Rs ${Number(row.range_high_npr || 0).toLocaleString()}</b></div>
           </div>
-          <div style="font-size:0.85rem;color:var(--muted);margin-bottom:12px;">
-            Expected Range: <b>Rs ${Number(row.range_low_npr || 0).toLocaleString()} – Rs ${Number(row.range_high_npr || 0).toLocaleString()}</b> &middot; Verdict: <b>${verdict}</b> &middot; Horizon: <b>${row.requested_horizon_time || "Next Official Fix (~11:00 AM NPT)"}</b>
-          </div>
-          <div style="background:#090d16;padding:12px;border-radius:8px;border:1px solid var(--border);">
-            <div style="display:flex;justify-content:space-between;font-size:0.85rem;font-weight:600;margin-bottom:6px;">
-              <span style="color:var(--green);">▲ Increasing Probability: ${pUp}%</span>
-              <span style="color:var(--red);">▼ Decreasing Probability: ${pDn}%</span>
+          <div style="background:var(--card-alt);padding:12px;border-radius:8px;border:1px solid var(--border);">
+            <div style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:600;margin-bottom:6px;">
+              <span style="color:var(--green);">▲ Increasing: ${pUp}%</span>
+              <span style="color:var(--red);">▼ Decreasing: ${pDn}%</span>
             </div>
             <div style="height:10px;border-radius:999px;overflow:hidden;display:flex;background:#1f2937;margin-bottom:8px;">
-              <div style="width:${pUpNum}%;background:var(--green);"></div>
-              <div style="width:${pDnNum}%;background:var(--red);"></div>
+              <div style="width:${pUp}%;background:var(--green);"></div>
+              <div style="width:${pDn}%;background:var(--red);"></div>
             </div>
             <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:0.8rem;color:var(--muted);">
               <span>Favoring Odds: <b style="color:var(--green)">${row.odds_favoring || "—"}</b></span>
               <span>Unfavoring Odds: <b style="color:var(--red)">${row.odds_unfavoring || "—"}</b></span>
-              <span>Flat (±Rs 300) Chance: <b>${pFl}%</b></span>
+              <span>Flat (±Rs 300) Chance: <b>${row.prob_flat_pct || "—"}%</b></span>
             </div>
           </div>
         `;
 
         document.getElementById("m2-yesterday").innerHTML = gradedRow ? `
-          <div style="color:var(--gold);font-weight:600;margin-bottom:8px;">Yesterday's Prediction for Today vs. Today's Actual Rate (${gradedRow.target_fix_date || "Today"})</div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
-            <div><div style="font-size:0.78rem;color:var(--muted);">Predicted (at ${gradedRow.logged_at_npt || "—"})</div><div style="font-size:1.2rem;font-weight:700;">Rs ${Number(gradedRow.predicted_nepal_tola || 0).toLocaleString()}</div><div style="font-size:0.8rem;color:var(--muted);">${gradedRow.predicted_verdict || ""} (${gradedRow.confidence_pct || "—"}% conf)</div></div>
-            <div><div style="font-size:0.78rem;color:var(--muted);">Today's Actual Official Rate</div><div style="font-size:1.2rem;font-weight:700;color:var(--green);">Rs ${Number(gradedRow.actual_nepal_tola || 0).toLocaleString()}</div></div>
-            <div><div style="font-size:0.78rem;color:var(--muted);">Error / Outcome</div><div style="font-size:1.2rem;font-weight:700;">${Number(gradedRow.error_npr || 0) >= 0 ? "+" : ""}Rs ${Number(gradedRow.error_npr || 0).toLocaleString()}</div><div style="font-size:0.8rem;color:var(--muted);">${gradedRow.is_correct === "True" || gradedRow.is_correct === "1" ? "✓ Correct" : (gradedRow.miss_reason || "Graded")}</div></div>
+          <div class="card-title">Yesterday's Prediction for Today vs. Today's Actual Rate (${gradedRow.target_fix_date})</div>
+          <div class="kpi-grid">
+            <div><div style="font-size:0.78rem;color:var(--muted);">Predicted (${gradedRow.logged_at_npt})</div><div style="font-size:1.25rem;font-weight:700;">Rs ${Number(gradedRow.predicted_nepal_tola || 0).toLocaleString()}</div><div style="font-size:0.8rem;color:var(--muted);">${gradedRow.predicted_verdict} (${gradedRow.confidence_pct}% conf)</div></div>
+            <div><div style="font-size:0.78rem;color:var(--muted);">Today's Actual Official Rate</div><div style="font-size:1.25rem;font-weight:700;color:var(--green);">Rs ${Number(gradedRow.actual_nepal_tola || 0).toLocaleString()}</div></div>
+            <div><div style="font-size:0.78rem;color:var(--muted);">Error / Outcome</div><div style="font-size:1.25rem;font-weight:700;">${Number(gradedRow.error_npr || 0) >= 0 ? "+" : ""}Rs ${Number(gradedRow.error_npr || 0).toLocaleString()}</div><div style="font-size:0.8rem;color:var(--muted);">${gradedRow.is_correct === "True" || gradedRow.is_correct === "1" ? "✓ Correct" : (gradedRow.miss_reason || "Graded")}</div></div>
           </div>
         ` : `<div style="color:var(--muted);font-size:0.86rem;">Yesterday's Prediction vs. Today's Actual: Waiting for graded row...</div>`;
 
@@ -203,26 +256,24 @@
           <tr><td>Global Gold (COMEX GC=F)</td><td>$${row.global_xau_usd ?? "—"} / oz</td></tr>
           <tr><td>Nepal Last Official Gold</td><td>Rs ${curNpr.toLocaleString()}</td></tr>
           <tr><td>NRB USD/NPR (Curr → Pred)</td><td>Rs ${row.nrb_usd_current ?? "—"} → Rs ${row.usd_predicted_next ?? "—"}</td></tr>
-          <tr><td>USD/INR & Global DXY</td><td>₹${row.usd_inr_live ?? "—"} | DXY ${row.dxy_live ?? "—"}</td></tr>
-          <tr><td>India Gold ETF (GOLDBEES)</td><td>₹${row.india_gold_live ?? "—"}</td></tr>
-          <tr><td>China Gold ETF (Shanghai)</td><td>¥${row.china_gold_live ?? "—"}</td></tr>
+          <tr><td>USD/INR &amp; Global DXY</td><td>₹${row.usd_inr_live ?? "—"} | DXY ${row.dxy_live ?? "—"}</td></tr>
+          <tr><td>India / China Gold ETF</td><td>₹${row.india_gold_live ?? "—"} | ¥${row.china_gold_live ?? "—"}</td></tr>
           <tr><td>Fuel / Brent Crude</td><td>$${row.fuel_crude_live ?? "—"} / bbl</td></tr>
         `;
 
         document.getElementById("m2-cost").innerHTML = `
           <tr><td>A. Gold Cost WITHOUT Customs</td><td>Rs ${Number(row.cost_without_customs_npr || 0).toLocaleString()}</td></tr>
-          <tr><td>+ Freight & Insurance CIF (0.5%)</td><td>+Rs ${Number(row.cif_add_npr || 0).toLocaleString()}</td></tr>
+          <tr><td>+ Freight &amp; Insurance CIF (0.5%)</td><td>+Rs ${Number(row.cif_add_npr || 0).toLocaleString()}</td></tr>
           <tr><td>+ Nepal Customs Duty (${row.customs_pct ?? 20}%)</td><td>+Rs ${Number(row.customs_add_npr || 0).toLocaleString()}</td></tr>
-          <tr><td>+ Bank & Dealer Caps (0.5% + 0.5%)</td><td>+Rs ${Number(Number(row.bank_margin_npr || 0) + Number(row.dealer_margin_npr || 0)).toLocaleString()}</td></tr>
+          <tr><td>+ Bank &amp; Dealer Caps (0.5% + 0.5%)</td><td>+Rs ${Number(Number(row.bank_margin_npr || 0) + Number(row.dealer_margin_npr || 0)).toLocaleString()}</td></tr>
           <tr><td><b>B. Landed Formula Price</b></td><td><b>Rs ${Number(row.formula_landed_npr || 0).toLocaleString()}</b></td></tr>
-          <tr><td>± AI Spread & Online Bias Adjustment</td><td>${adj >= 0 ? "+" : ""}Rs ${adj.toLocaleString()}</td></tr>
-          <tr><td><b>C. Predicted Final Nepal Price (per tola)</b></td><td><b style="color:var(--gold)">Rs ${predNpr.toLocaleString()}</b></td></tr>
+          <tr><td>± AI Spread &amp; Online Bias Adjustment</td><td>${adj >= 0 ? "+" : ""}Rs ${adj.toLocaleString()}</td></tr>
+          <tr><td><b>C. Predicted Final Nepal Price</b></td><td><b style="color:var(--gold)">Rs ${predNpr.toLocaleString()}</b></td></tr>
         `;
 
-        if (pastCsv) document.getElementById("m2-past").innerHTML = parseCsvTable(pastCsv, 60, true);
-        if (wrongCsv) document.getElementById("m2-wrong").innerHTML = parseCsvTable(wrongCsv, 40, false);
-        if (correctCsv) document.getElementById("m2-correct").innerHTML = parseCsvTable(correctCsv, 40, false);
-        if (clusterCsv) document.getElementById("m2-clusters").innerHTML = parseCsvTable(clusterCsv, 50, false);
+        renderSimpleCsv(wrongCsv, "m2-wrong", 30);
+        renderSimpleCsv(correctCsv, "m2-correct", 30);
+        renderSimpleCsv(clusterCsv, "m2-clusters", 40);
       } catch (e) {
         document.getElementById("m2-status").textContent = "Error loading Model 2: " + e.message;
       }
