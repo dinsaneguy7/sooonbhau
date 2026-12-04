@@ -1,7 +1,7 @@
 {
-  "purged_walkforward_mae_atr": 0.6342,
-  "purged_walkforward_rmse_atr": 0.8287,
-  "purged_walkforward_directional_accuracy": 0.4667,
+  "purged_walkforward_mae_atr": 0.6199,
+  "purged_walkforward_rmse_atr": 0.8098,
+  "purged_walkforward_directional_accuracy": 0.4842,
   "psi_drift_20pct_recent": {
     "atr_pct": 7.9776,
     "dxy_ret_1d": 0.1824,
@@ -12,23 +12,23 @@
   "top_error_causing_parameters": [
     {
       "feature": "yield_curve_10_2",
-      "abs_err_corr": -0.2282
+      "abs_err_corr": -0.2146
     },
     {
       "feature": "gld_vol",
-      "abs_err_corr": 0.1654
+      "abs_err_corr": 0.1638
     },
     {
-      "feature": "sma200_dist",
-      "abs_err_corr": 0.1534
+      "feature": "peg_gap_npr",
+      "abs_err_corr": 0.1522
     },
     {
-      "feature": "usd_npr",
-      "abs_err_corr": -0.1505
+      "feature": "gld_vol_z",
+      "abs_err_corr": 0.1479
     },
     {
       "feature": "xau_vol",
-      "abs_err_corr": 0.1497
+      "abs_err_corr": 0.1473
     }
   ],
   "total_features_used": 61
