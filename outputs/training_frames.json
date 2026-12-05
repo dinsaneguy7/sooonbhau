@@ -56,12 +56,12 @@
     "train_end": "2026-09-08",
     "test_start": "2026-09-16",
     "test_end": "2026-12-03",
-    "mae_atr": 0.5666,
+    "mae_atr": 0.5611,
     "dir_accuracy": 0.4561,
     "weights": {
       "lgbm": 0.3304,
-      "xgb": 0.3415,
-      "ridge": 0.3281
+      "xgb": 0.3416,
+      "ridge": 0.328
     }
   }
 ]
