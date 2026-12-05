@@ -1,23 +1,23 @@
 [
   {
     "name": "xau_vol",
-    "latest_value": 190737.0,
-    "lgbm_importance": 63
+    "latest_value": 191479.0,
+    "lgbm_importance": 53
   },
   {
     "name": "gld_vol",
-    "latest_value": 12868755.0,
-    "lgbm_importance": 34
+    "latest_value": 13229900.0,
+    "lgbm_importance": 42
   },
   {
     "name": "usd_npr",
     "latest_value": 152.91,
-    "lgbm_importance": 28
+    "lgbm_importance": 25
   },
   {
     "name": "customs_pct",
     "latest_value": 20.0,
-    "lgbm_importance": 0
+    "lgbm_importance": 4
   },
   {
     "name": "is_tariff_jump",
@@ -26,252 +26,252 @@
   },
   {
     "name": "peg_gap_npr",
-    "latest_value": 4.174,
-    "lgbm_importance": 39
-  },
-  {
-    "name": "atr_14",
-    "latest_value": 119.94082,
-    "lgbm_importance": 20
-  },
-  {
-    "name": "atr_pct",
-    "latest_value": 0.03143,
-    "lgbm_importance": 37
-  },
-  {
-    "name": "xau_ret_1d",
-    "latest_value": 0.01197,
-    "lgbm_importance": 63
-  },
-  {
-    "name": "xau_ret_5d",
-    "latest_value": 0.04741,
-    "lgbm_importance": 27
-  },
-  {
-    "name": "xau_ret_21d",
-    "latest_value": -0.07499,
-    "lgbm_importance": 65
-  },
-  {
-    "name": "xau_vol_20d",
-    "latest_value": 0.02158,
-    "lgbm_importance": 55
-  },
-  {
-    "name": "dxy_ret_1d",
-    "latest_value": -0.0009,
-    "lgbm_importance": 79
-  },
-  {
-    "name": "dxy_ret_5d",
-    "latest_value": 0.00896,
-    "lgbm_importance": 50
-  },
-  {
-    "name": "jpy_ret_1d",
-    "latest_value": 0.0008,
+    "latest_value": 5.31,
     "lgbm_importance": 49
   },
   {
+    "name": "atr_14",
+    "latest_value": 123.55372,
+    "lgbm_importance": 21
+  },
+  {
+    "name": "atr_pct",
+    "latest_value": 0.03234,
+    "lgbm_importance": 46
+  },
+  {
+    "name": "xau_ret_1d",
+    "latest_value": 0.0,
+    "lgbm_importance": 65
+  },
+  {
+    "name": "xau_ret_5d",
+    "latest_value": 0.04123,
+    "lgbm_importance": 25
+  },
+  {
+    "name": "xau_ret_21d",
+    "latest_value": -0.06457,
+    "lgbm_importance": 58
+  },
+  {
+    "name": "xau_vol_20d",
+    "latest_value": 0.02142,
+    "lgbm_importance": 45
+  },
+  {
+    "name": "dxy_ret_1d",
+    "latest_value": 0.0,
+    "lgbm_importance": 90
+  },
+  {
+    "name": "dxy_ret_5d",
+    "latest_value": 0.00485,
+    "lgbm_importance": 42
+  },
+  {
+    "name": "jpy_ret_1d",
+    "latest_value": 0.0,
+    "lgbm_importance": 40
+  },
+  {
     "name": "jpy_ret_5d",
-    "latest_value": 0.00891,
-    "lgbm_importance": 52
+    "latest_value": 0.00857,
+    "lgbm_importance": 58
   },
   {
     "name": "cnh_ret_1d",
-    "latest_value": -0.00087,
-    "lgbm_importance": 74
+    "latest_value": -0.00078,
+    "lgbm_importance": 76
   },
   {
     "name": "cnh_ret_5d",
     "latest_value": -0.00138,
-    "lgbm_importance": 38
+    "lgbm_importance": 49
   },
   {
     "name": "oil_ret_1d",
-    "latest_value": -0.01589,
+    "latest_value": 0.0,
     "lgbm_importance": 66
   },
   {
     "name": "oil_ret_5d",
-    "latest_value": -0.0006,
-    "lgbm_importance": 45
+    "latest_value": 0.0081,
+    "lgbm_importance": 48
   },
   {
     "name": "silver_ret_1d",
-    "latest_value": 0.01081,
+    "latest_value": 0.0,
     "lgbm_importance": 70
   },
   {
     "name": "silver_ret_5d",
-    "latest_value": 0.07276,
-    "lgbm_importance": 37
+    "latest_value": 0.08016,
+    "lgbm_importance": 38
   },
   {
     "name": "sp500_ret_1d",
-    "latest_value": -0.01481,
-    "lgbm_importance": 27
+    "latest_value": 0.0,
+    "lgbm_importance": 37
   },
   {
     "name": "sp500_ret_5d",
-    "latest_value": -6e-05,
-    "lgbm_importance": 36
+    "latest_value": -0.00651,
+    "lgbm_importance": 39
   },
   {
     "name": "vix_ret_1d",
-    "latest_value": 0.16032,
-    "lgbm_importance": 63
+    "latest_value": 0.0,
+    "lgbm_importance": 59
   },
   {
     "name": "vix_ret_5d",
-    "latest_value": -0.09418,
-    "lgbm_importance": 33
+    "latest_value": -0.01329,
+    "lgbm_importance": 42
   },
   {
     "name": "gvz_ret_1d",
     "latest_value": 0.0,
-    "lgbm_importance": 68
+    "lgbm_importance": 62
   },
   {
     "name": "gvz_ret_5d",
-    "latest_value": -0.08535,
-    "lgbm_importance": 81
+    "latest_value": -0.00264,
+    "lgbm_importance": 64
   },
   {
     "name": "gld_ret_1d",
-    "latest_value": 0.01186,
+    "latest_value": 0.0,
     "lgbm_importance": 55
   },
   {
     "name": "gld_ret_5d",
-    "latest_value": 0.03673,
-    "lgbm_importance": 24
+    "latest_value": 0.04348,
+    "lgbm_importance": 25
   },
   {
     "name": "usd_inr_ret_1d",
-    "latest_value": -0.00028,
-    "lgbm_importance": 92
+    "latest_value": 0.0,
+    "lgbm_importance": 99
   },
   {
     "name": "usd_inr_ret_5d",
-    "latest_value": 0.0055,
-    "lgbm_importance": 36
+    "latest_value": -0.00797,
+    "lgbm_importance": 40
   },
   {
     "name": "india_gold_ret_1d",
     "latest_value": 0.0,
-    "lgbm_importance": 54
+    "lgbm_importance": 52
   },
   {
     "name": "india_gold_ret_5d",
-    "latest_value": -0.00145,
-    "lgbm_importance": 20
+    "latest_value": 0.01174,
+    "lgbm_importance": 13
   },
   {
     "name": "usd_npr_ret_1d",
     "latest_value": 0.0,
-    "lgbm_importance": 51
-  },
-  {
-    "name": "yield_curve_10_2",
-    "latest_value": 0.863,
-    "lgbm_importance": 30
-  },
-  {
-    "name": "real_yield_proxy",
-    "latest_value": 1.14946,
     "lgbm_importance": 37
   },
   {
+    "name": "yield_curve_10_2",
+    "latest_value": 0.804,
+    "lgbm_importance": 31
+  },
+  {
+    "name": "real_yield_proxy",
+    "latest_value": 1.14668,
+    "lgbm_importance": 48
+  },
+  {
     "name": "gold_silver_ratio",
-    "latest_value": 82.20356,
-    "lgbm_importance": 10
+    "latest_value": 82.15269,
+    "lgbm_importance": 5
   },
   {
     "name": "gsr_zscore_20d",
-    "latest_value": -0.20545,
-    "lgbm_importance": 75
+    "latest_value": -0.29254,
+    "lgbm_importance": 84
   },
   {
     "name": "gold_oil_ratio",
-    "latest_value": 45.96291,
-    "lgbm_importance": 17
-  },
-  {
-    "name": "gld_vol_z",
-    "latest_value": 0.32132,
-    "lgbm_importance": 61
-  },
-  {
-    "name": "corr_xau_dxy_20d",
-    "latest_value": 0.10999,
-    "lgbm_importance": 33
-  },
-  {
-    "name": "corr_xau_oil_20d",
-    "latest_value": -0.45027,
-    "lgbm_importance": 7
-  },
-  {
-    "name": "corr_xau_sp500_20d",
-    "latest_value": 0.65893,
-    "lgbm_importance": 36
-  },
-  {
-    "name": "corr_xau_dxy_60d",
-    "latest_value": -0.08022,
-    "lgbm_importance": 29
-  },
-  {
-    "name": "corr_xau_oil_60d",
-    "latest_value": -0.38947,
-    "lgbm_importance": 26
-  },
-  {
-    "name": "corr_xau_sp500_60d",
-    "latest_value": 0.50566,
-    "lgbm_importance": 24
-  },
-  {
-    "name": "ema20_dist",
-    "latest_value": 0.01543,
+    "latest_value": 45.98652,
     "lgbm_importance": 12
   },
   {
-    "name": "ema50_dist",
-    "latest_value": -0.02937,
+    "name": "gld_vol_z",
+    "latest_value": 0.3417,
+    "lgbm_importance": 56
+  },
+  {
+    "name": "corr_xau_dxy_20d",
+    "latest_value": 0.20873,
     "lgbm_importance": 36
   },
   {
-    "name": "sma200_dist",
-    "latest_value": -0.12392,
+    "name": "corr_xau_oil_20d",
+    "latest_value": -0.43213,
+    "lgbm_importance": 9
+  },
+  {
+    "name": "corr_xau_sp500_20d",
+    "latest_value": 0.65142,
     "lgbm_importance": 24
   },
   {
+    "name": "corr_xau_dxy_60d",
+    "latest_value": -0.07518,
+    "lgbm_importance": 24
+  },
+  {
+    "name": "corr_xau_oil_60d",
+    "latest_value": -0.38492,
+    "lgbm_importance": 22
+  },
+  {
+    "name": "corr_xau_sp500_60d",
+    "latest_value": 0.50282,
+    "lgbm_importance": 26
+  },
+  {
+    "name": "ema20_dist",
+    "latest_value": 0.01477,
+    "lgbm_importance": 17
+  },
+  {
+    "name": "ema50_dist",
+    "latest_value": -0.02736,
+    "lgbm_importance": 26
+  },
+  {
+    "name": "sma200_dist",
+    "latest_value": -0.12155,
+    "lgbm_importance": 12
+  },
+  {
     "name": "rsi_14",
-    "latest_value": 50.72342,
-    "lgbm_importance": 20
+    "latest_value": 50.94735,
+    "lgbm_importance": 33
   },
   {
     "name": "macd_hist_norm",
-    "latest_value": 0.22853,
-    "lgbm_importance": 44
+    "latest_value": 0.2759,
+    "lgbm_importance": 40
   },
   {
     "name": "bb_width",
-    "latest_value": 0.18535,
-    "lgbm_importance": 18
+    "latest_value": 0.1637,
+    "lgbm_importance": 33
   },
   {
     "name": "bb_pct_b",
-    "latest_value": 0.59089,
-    "lgbm_importance": 28
+    "latest_value": 0.63326,
+    "lgbm_importance": 19
   },
   {
     "name": "day_of_week",
-    "latest_value": 4.0,
+    "latest_value": 5.0,
     "lgbm_importance": 8
   },
   {
@@ -281,18 +281,18 @@
   },
   {
     "name": "dow_sin",
-    "latest_value": -0.43388,
-    "lgbm_importance": 8
+    "latest_value": -0.97493,
+    "lgbm_importance": 2
   },
   {
     "name": "dow_cos",
-    "latest_value": -0.90097,
+    "latest_value": -0.22252,
     "lgbm_importance": 0
   },
   {
     "name": "month_sin",
     "latest_value": -0.0,
-    "lgbm_importance": 1
+    "lgbm_importance": 0
   },
   {
     "name": "month_cos",
@@ -301,7 +301,7 @@
   },
   {
     "name": "regime",
-    "latest_value": 0.0,
+    "latest_value": 1.0,
     "lgbm_importance": 0
   }
 ]
