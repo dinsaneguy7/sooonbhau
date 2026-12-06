@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🚨 Exam Emergency — Full Syllabus Study Space</title>
+<style>
+:root{
+  --bg:#0b1020; --bg2:#101731; --panel:#151d3b; --panel2:#1a2348; --line:#26305c;
+  --txt:#e8ecff; --dim:#9aa5d1; --acc:#f59e0b; --acc2:#fbbf24;
+  --good:#22c55e; --bad:#ef4444; --warn:#f59e0b; --info:#38bdf8; --purple:#a78bfa;
+  --rad:14px;
+}
+html[data-theme="light"]{
+  --bg:#f4f6fb; --bg2:#eef1f8; --panel:#ffffff; --panel2:#f8fafc; --line:#d8dfef;
+  --txt:#141b33; --dim:#526082; --acc:#d97706; --acc2:#b45309;
+  --good:#16a34a; --bad:#dc2626; --warn:#d97706; --info:#0284c7; --purple:#7c3aed;
+}
+html[data-theme="light"] body{
+  background:radial-gradient(1200px 700px at 80% -10%, #e0e7ff 0%, var(--bg) 55%) fixed;
+}
+html[data-theme="light"] #topbar{background:rgba(255,255,255,.92)}
+html[data-theme="light"] #sidebar{background:rgba(248,250,252,.94)}
+html[data-theme="light"] #countdown{background:#fef3c7; color:#92400e; border-color:#f59e0b}
+html[data-theme="light"] .bar,
+html[data-theme="light"] .unit-bar,
+html[data-theme="light"] .readbar{background:#e2e8f0}
+html[data-theme="light"] .unit-head .uc{background:rgba(15,23,42,.08)}
+html[data-theme="light"] .sec{border-bottom-color:var(--line)}
+html[data-theme="light"] .sec:hover{background:rgba(15,23,42,.04)}
+html[data-theme="light"] .sec .sm{color:#64748b}
+html[data-theme="light"] .sec.done .st,
+html[data-theme="light"] label.task input:checked+span{color:#15803d}
+html[data-theme="light"] .chip.orig,
+html[data-theme="light"] .chip.donechip{color:#166534; border-color:#86efac; background:#dcfce7}
+html[data-theme="light"] .chip.part{color:#92400e; border-color:#fcd34d; background:#fef3c7}
+html[data-theme="light"] .orig-content em{color:#6d28d9}
+html[data-theme="light"] .orig-content code{background:#f1f5f9; border-color:#cbd5e1; color:#0369a1}
+html[data-theme="light"] .orig-content a:hover{color:#0369a1}
+html[data-theme="light"] .orig-content th{background:color-mix(in srgb, var(--acc) 16%, #ffffff); color:var(--txt)}
+html[data-theme="light"] .orig-content td{color:#1e293b; border-bottom-color:#e2e8f0}
+html[data-theme="light"] .orig-content tr:nth-child(even) td{background:rgba(15,23,42,.025)}
+html[data-theme="light"] .li-cont{color:#334155}
+html[data-theme="light"] .quote-card{background:linear-gradient(90deg, rgba(217,119,6,.10), rgba(217,119,6,.03)); border-color:#fcd34d; border-left-color:#d97706}
+html[data-theme="light"] .quote-card::before{color:rgba(217,119,6,.35)}
+html[data-theme="light"] .aids{border-color:#c4b5fd; background:rgba(124,58,237,.05)}
+html[data-theme="light"] .aids-head b{color:#6d28d9}
+html[data-theme="light"] .aid-badge{color:#6d28d9; border-color:#c4b5fd; background:#ede9fe}
+html[data-theme="light"] .aid-card .ac-b{color:#334155}
+html[data-theme="light"] .aid-card.mnemonic{border-color:#c4b5fd; background:linear-gradient(160deg,#f5f3ff,#ffffff)}
+html[data-theme="light"] .aid-card.mnemonic .ac-t{color:#6d28d9}
+html[data-theme="light"] .aid-card.confusion{border-color:#fca5a5; background:linear-gradient(160deg,#fef2f2,#ffffff)}
+html[data-theme="light"] .aid-card.confusion .ac-t{color:#b91c1c}
+html[data-theme="light"] .aid-card.exam{border-color:#fcd34d; background:linear-gradient(160deg,#fffbeb,#ffffff)}
+html[data-theme="light"] .aid-card.exam .ac-t{color:#b45309}
+html[data-theme="light"] .aid-card.tip{border-color:#6ee7b7; background:linear-gradient(160deg,#ecfdf5,#ffffff)}
+html[data-theme="light"] .aid-card.tip .ac-t{color:#047857}
+html[data-theme="light"] #storageWarn{background:#fef2f2; border-color:#fca5a5; color:#991b1b}
+.ml-lab{margin-top:24px; border:1px solid var(--line); border-radius:16px; padding:18px; background:var(--panel2)}
+.ml-lab-head{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:12px}
+.ml-lab-head b{font-size:15px; color:var(--info)}
+.ml-tabs{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px}
+.ml-tab{background:var(--panel); border:1px solid var(--line); color:var(--dim); padding:6px 12px; border-radius:999px; font-size:12.5px; font-weight:700; cursor:pointer}
+.ml-tab.on{background:var(--info); color:#0b1020; border-color:var(--info)}
+.ml-grid{display:grid; grid-template-columns:minmax(260px,360px) 1fr; gap:16px; align-items:start}
+@media(max-width:820px){.ml-grid{grid-template-columns:1fr}}
+.ml-canvas-wrap{position:relative; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--bg)}
+.ml-canvas-wrap canvas{display:block; width:100%; height:auto; cursor:crosshair}
+.ml-controls{display:flex; align-items:center; gap:10px; margin-top:8px; font-size:12.5px; color:var(--dim); flex-wrap:wrap}
+.ml-info{display:flex; flex-direction:column; gap:10px}
+.ml-box{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 14px; font-size:13.5px; line-height:1.5}
+.ml-box h4{font-size:13px; text-transform:uppercase; letter-spacing:.5px; color:var(--acc2); margin-bottom:4px}
+.ml-pred{font-weight:800; font-size:14px; padding:8px 12px; border-radius:10px; background:var(--panel); border:1px solid var(--line)}
+*{box-sizing:border-box; margin:0; padding:0}
+html,body{height:100%}
+body{
+  background:radial-gradient(1200px 700px at 80% -10%, #1a2350 0%, var(--bg) 55%) fixed;
+  color:var(--txt);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",Helvetica,Arial,sans-serif;
+  overflow:hidden;
+}
+#app{display:flex; flex-direction:column; height:100vh}
+/* ---------- top bar ---------- */
+#topbar{
+  display:flex; align-items:center; gap:16px; padding:10px 18px;
+  background:rgba(13,18,40,.92); border-bottom:1px solid var(--line); z-index:30; flex-wrap:wrap;
+}
+.brand{font-weight:800; font-size:15px; letter-spacing:.4px; white-space:nowrap}
+.brand small{display:block; font-weight:600; color:var(--dim); font-size:11px; letter-spacing:.6px}
+#countdown{
+  font-variant-numeric:tabular-nums; font-weight:800; font-size:15px; color:#ffd166;
+  background:#2a2313; border:1px solid #5c4a1e; padding:5px 12px; border-radius:999px; cursor:pointer; white-space:nowrap;
+}
+#countdown:hover{border-color:#ffd166}
+.overall{flex:1; min-width:220px}
+.bar{height:14px; background:#0d1430; border:1px solid var(--line); border-radius:999px; overflow:hidden; position:relative}
+.bar>i{
+  display:block; height:100%; width:0%;
+  background:linear-gradient(90deg,#f59e0b,#ec4899,#8b5cf6,#38bdf8,#22c55e);
+  background-size:300% 100%; animation:flow 6s linear infinite;
+  border-radius:999px; transition:width .6s cubic-bezier(.2,.8,.2,1);
+}
+@keyframes flow{0%{background-position:0% 0}100%{background-position:300% 0}}
+#overallText{font-size:12px; color:var(--dim); margin-top:3px; font-weight:600}
+#overallText b{color:var(--txt)}
+.topbtn{
+  background:var(--panel2); color:var(--txt); border:1px solid var(--line); border-radius:999px;
+  padding:6px 14px; font-size:13px; font-weight:700; cursor:pointer; white-space:nowrap;
+}
+.topbtn:hover{border-color:var(--acc); color:var(--acc2)}
+#menuBtn{display:none}
+/* ---------- layout ---------- */
+#layout{flex:1; display:flex; min-height:0}
+#sidebar{
+  width:315px; min-width:315px; background:rgba(11,16,36,.9); border-right:1px solid var(--line);
+  overflow-y:auto; padding:14px 12px 90px; scrollbar-width:thin;
+}
+#main{flex:1; overflow-y:auto; scroll-behavior:smooth; padding:0 0 120px; scrollbar-width:thin}
+/* ---------- sidebar ---------- */
+.stats{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:12px}
+.stat{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:8px 6px; text-align:center}
+.stat b{display:block; font-size:19px; color:var(--acc2)}
+.stat span{font-size:10.5px; color:var(--dim); font-weight:700; letter-spacing:.4px; text-transform:uppercase}
+#storageWarn{display:none; background:#3a1d1d; border:1px solid #7f3535; color:#ffb4b4; font-size:12px; border-radius:10px; padding:8px 10px; margin-bottom:10px; line-height:1.45}
+#search{
+  width:100%; background:var(--panel); border:1px solid var(--line); color:var(--txt);
+  border-radius:10px; padding:9px 12px; font-size:13.5px; margin-bottom:12px; outline:none;
+}
+#search:focus{border-color:var(--acc)}
+.unit{margin-bottom:14px; border:1px solid var(--line); border-radius:var(--rad); overflow:hidden; background:var(--panel)}
+.unit-head{padding:10px 12px; display:flex; align-items:center; gap:8px; border-bottom:1px solid var(--line); background:linear-gradient(90deg, color-mix(in srgb, var(--uacc) 16%, transparent), transparent)}
+.unit-head .ue{font-size:18px}
+.unit-head .ut{font-weight:800; font-size:13px; flex:1; line-height:1.3}
+.unit-head .uc{font-size:11px; font-weight:800; color:var(--uacc2); background:rgba(0,0,0,.3); padding:2px 8px; border-radius:999px; white-space:nowrap}
+.unit-bar{height:5px; background:#0d1430}
+.unit-bar>i{display:block; height:100%; background:var(--uacc); width:0%; transition:width .5s}
+.sec{
+  display:flex; gap:9px; align-items:flex-start; padding:8px 12px; cursor:pointer;
+  border-bottom:1px solid rgba(38,48,92,.5); font-size:13px; line-height:1.4; transition:background .15s;
+}
+.sec:last-child{border-bottom:none}
+.sec:hover{background:rgba(255,255,255,.04)}
+.sec .ic{width:20px; text-align:center; flex-shrink:0; font-size:13px}
+.sec .st{flex:1; color:var(--dim); font-weight:600}
+.sec .sm{font-size:10.5px; color:#6b76a8; white-space:nowrap; font-weight:700; padding-top:2px}
+.sec.done .st{color:#8fd6a8}
+.sec.current{background:color-mix(in srgb, var(--uacc) 14%, transparent); border-left:3px solid var(--uacc)}
+.sec.current .st{color:var(--txt); font-weight:800}
+.sec.locked{opacity:.65; cursor:pointer}
+.sec.open .st{text-decoration:underline dotted}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.sec.shake{animation:shake .25s 2}
+.side-actions{display:flex; gap:6px; flex-wrap:wrap; margin-top:4px}
+.side-actions button{flex:1; background:var(--panel); border:1px solid var(--line); color:var(--dim); font-size:11.5px; font-weight:700; border-radius:9px; padding:7px 4px; cursor:pointer}
+.side-actions button:hover{color:var(--txt); border-color:var(--acc)}
+#searchResults{margin-bottom:12px}
+.sr{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:8px 10px; margin-bottom:6px; cursor:pointer; font-size:12.5px}
+.sr:hover{border-color:var(--acc)}
+.sr b{color:var(--acc2)}
+.sr .snip{color:var(--dim); font-size:11.5px; display:block; margin-top:2px}
+/* ---------- section ---------- */
+#sectionView{max-width:980px; margin:0 auto; padding:26px 30px 40px}
+.sec-head{margin-bottom:18px}
+.crumbs{font-size:12px; color:var(--dim); font-weight:700; letter-spacing:.3px; margin-bottom:8px; display:flex; gap:6px; flex-wrap:wrap; align-items:center}
+.crumbs .u-chip{color:#0b1020; background:var(--acc); padding:2px 10px; border-radius:999px; font-weight:800}
+.sec-title{font-size:27px; font-weight:900; line-height:1.25; letter-spacing:-.3px}
+.sec-meta{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center}
+.chip{font-size:11.5px; font-weight:800; padding:3px 11px; border-radius:999px; border:1px solid var(--line); color:var(--dim); background:var(--panel); letter-spacing:.3px}
+.chip.orig{color:#8fd6a8; border-color:#2c5c3c; background:#12291b}
+.chip.part{color:var(--acc2); border-color:#5c4a1e; background:#2a2313}
+.chip.donechip{color:#8fd6a8; border-color:#2c5c3c; background:#12291b}
+.viewtoggle{display:inline-flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; margin-left:auto}
+.viewtoggle button{background:var(--panel); color:var(--dim); border:none; padding:5px 14px; font-size:12px; font-weight:800; cursor:pointer}
+.viewtoggle button.on{background:var(--acc); color:#0b1020}
+.readbar{height:4px; background:#0d1430; border-radius:99px; margin-top:14px; overflow:hidden}
+.readbar>i{display:block; height:100%; width:0%; background:var(--acc); transition:width .2s}
+/* original content styling */
+.orig-content{font-size:16.5px}
+.orig-content h1{font-size:26px; font-weight:900; margin:26px 0 14px; padding:14px 18px; border-radius:var(--rad);
+  background:linear-gradient(90deg, color-mix(in srgb, var(--acc) 22%, transparent), transparent);
+  border-left:5px solid var(--acc); letter-spacing:-.2px}
+.orig-content h2{font-size:21px; font-weight:800; margin:30px 0 12px; padding-bottom:7px; border-bottom:2px solid color-mix(in srgb, var(--acc) 45%, transparent); color:var(--acc2)}
+.orig-content h3{font-size:17.5px; font-weight:800; margin:22px 0 9px; color:var(--txt)}
+.orig-content h3::before{content:"◆ "; color:var(--acc); font-size:13px}
+.orig-content h4{font-size:15.5px; font-weight:800; margin:18px 0 8px; color:var(--acc2)}
+.defchip{font-size:10px; font-weight:900; letter-spacing:.6px; color:#0b1020; background:linear-gradient(90deg,#ffd166,#f59e0b); padding:2px 9px; border-radius:999px; vertical-align:middle; margin-left:9px; white-space:nowrap}
+.orig-content p.para{margin:10px 0}
+.pline{margin:2px 0}
+strong.kw{color:var(--acc2); font-weight:800; background:color-mix(in srgb, var(--acc) 12%, transparent); padding:0 4px; border-radius:5px}
+.orig-content em{color:#c4b5fd; font-style:italic}
+.orig-content code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.86em; background:#0d1526; border:1px solid var(--line); color:#7dd3fc; padding:1px 6px; border-radius:6px; white-space:nowrap}
+.orig-content a{color:var(--info); text-decoration:underline dotted; cursor:pointer}
+.orig-content a:hover{color:#bae6fd}
+.hr{height:2px; margin:26px 0; background:linear-gradient(90deg,transparent,var(--line),transparent); border-radius:2px}
+.quote-card{
+  margin:14px 0; padding:13px 16px 13px 20px; border-radius:12px; position:relative;
+  background:linear-gradient(90deg, rgba(255,209,102,.09), rgba(255,209,102,.02));
+  border:1px solid #4d3f1a; border-left:5px solid #ffd166;
+}
+.quote-card::before{content:"❝"; position:absolute; top:-2px; right:10px; font-size:26px; color:rgba(255,209,102,.35)}
+.qline{margin:3px 0}
+.qgap{height:7px}
+pre.diagram{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Noto Sans Mono",monospace;
+  font-size:13px; line-height:1.4; background:#0a0f1f; color:#a5f3fc;
+  border:1px solid #1e3a5f; border-radius:12px; padding:16px 18px; overflow-x:auto;
+  margin:14px 0; position:relative; white-space:pre; tab-size:4;
+}
+pre.diagram[data-lang]::before{
+  content:attr(data-lang); position:absolute; top:8px; right:12px; font-size:10px; font-weight:800;
+  color:#0b1020; background:#7dd3fc; padding:1px 9px; border-radius:99px; letter-spacing:.5px;
+}
+.tbl-wrap{overflow-x:auto; margin:14px 0; border-radius:12px; border:1px solid var(--line)}
+.orig-content table{border-collapse:collapse; width:100%; font-size:14.5px; min-width:480px}
+.orig-content th{
+  background:color-mix(in srgb, var(--acc) 24%, #101731); color:var(--txt); text-align:left;
+  padding:9px 12px; font-size:13px; letter-spacing:.3px; border-bottom:2px solid var(--acc); white-space:nowrap;
+}
+.orig-content td{padding:8px 12px; border-bottom:1px solid rgba(38,48,92,.55); vertical-align:top; color:#cdd5f4}
+.orig-content tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+.orig-content tr:hover td{background:color-mix(in srgb, var(--acc) 8%, transparent)}
+.orig-content td:first-child{color:var(--txt)}
+.orig-content ul.ulist{list-style:none; margin:9px 0 9px 4px}
+.orig-content ul.ulist>li{position:relative; padding-left:22px; margin:5px 0}
+.orig-content ul.ulist>li::before{content:"▸"; position:absolute; left:4px; color:var(--acc); font-weight:900}
+.orig-content ul.ulist ul.ulist{margin:4px 0 4px 6px}
+.orig-content ul.ulist ul.ulist>li::before{content:"·"; font-size:20px; line-height:1; top:2px}
+.orig-content ol.olist{list-style:none; margin:9px 0 9px 4px}
+.orig-content ol.olist>li{margin:6px 0; padding-left:2px}
+.orig-content .num{color:var(--acc2); font-weight:900; margin-right:4px; font-variant-numeric:tabular-nums}
+.li-line{display:inline}
+.li-cont{display:block; margin:3px 0 3px 24px; color:#cdd5f4}
+label.task{display:flex; gap:9px; align-items:flex-start; cursor:pointer}
+label.task input{width:17px; height:17px; margin-top:4px; accent-color:var(--acc); cursor:pointer; flex-shrink:0}
+label.task input:checked+span{color:#8fd6a8; text-decoration:line-through}
+pre.rawsrc{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13px; line-height:1.5;
+  background:#0a0f1f; color:#d7e0ff; border:1px solid var(--line); border-radius:12px;
+  padding:18px; overflow-x:auto; white-space:pre-wrap; word-break:break-word; margin-top:14px;
+}
+.srcnote{font-size:12.5px; color:var(--dim); margin-top:12px; background:var(--panel); border:1px dashed var(--line); padding:9px 13px; border-radius:10px}
+/* ---------- aids ---------- */
+.aids{margin-top:34px; border:2px dashed #4c3a86; border-radius:16px; padding:18px; background:rgba(76,58,134,.08)}
+.aids-head{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px}
+.aids-head b{font-size:15px; letter-spacing:.5px; color:#c4b5fd}
+.aid-badge{font-size:10px; font-weight:900; letter-spacing:.7px; color:#c4b5fd; border:1px solid #4c3a86; background:#241a45; padding:3px 10px; border-radius:999px}
+.aid-cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px; margin-top:14px}
+.aid-card{border-radius:12px; padding:13px 15px; border:1px solid var(--line); background:var(--panel); font-size:13.8px; line-height:1.55}
+.aid-card .ac-t{font-weight:800; font-size:13.5px; margin-bottom:6px; display:flex; gap:7px; align-items:center}
+.aid-card .ac-b{color:#c3cbef}
+.aid-card .ac-b b{color:var(--txt)}
+.aid-card.mnemonic{border-color:#4c3a86; background:linear-gradient(160deg,#221a43,#171d3b)}
+.aid-card.mnemonic .ac-t{color:#c4b5fd}
+.aid-card.confusion{border-color:#7f3535; background:linear-gradient(160deg,#331a22,#171d3b)}
+.aid-card.confusion .ac-t{color:#fca5a5}
+.aid-card.exam{border-color:#5c4a1e; background:linear-gradient(160deg,#2e2612,#171d3b)}
+.aid-card.exam .ac-t{color:#ffd166}
+.aid-card.tip{border-color:#1e5c50; background:linear-gradient(160deg,#12291f,#171d3b)}
+.aid-card.tip .ac-t{color:#6ee7b7}
+/* diagrams */
+.dg{border:1px solid #33407a; border-radius:12px; background:#101736; padding:15px; margin-top:14px}
+.dg-title{font-size:12px; font-weight:900; letter-spacing:.8px; color:#8ea2ff; margin-bottom:11px; text-transform:uppercase}
+.chain{display:flex; flex-wrap:wrap; gap:6px; align-items:stretch}
+.chain.v{flex-direction:column}
+.chain.grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.cnode{
+  background:var(--panel2); border:1.5px solid var(--line); color:var(--txt); border-radius:10px;
+  padding:8px 12px; font-size:12.5px; font-weight:800; cursor:pointer; text-align:center; flex:1; min-width:110px;
+  transition:all .15s; line-height:1.35;
+}
+.cnode small{display:block; font-weight:600; color:var(--dim); font-size:10.5px; margin-top:2px}
+.cnode:hover{border-color:#8ea2ff}
+.cnode.on{background:#2b3a7e; border-color:#8ea2ff; box-shadow:0 0 14px rgba(142,162,255,.25)}
+.cnode.hot{border-color:#ffd166}
+.carrow{align-self:center; color:#5b6aa8; font-weight:900; font-size:15px}
+.dg-detail{margin-top:11px; background:#0d1430; border:1px solid var(--line); border-radius:10px; padding:11px 14px; font-size:13.5px; color:#c3cbef; line-height:1.55; min-height:44px}
+.dg-detail b{color:#ffd166}
+.dg-note{font-size:11.5px; color:var(--dim); margin-top:9px; font-style:italic}
+.seg{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:11px}
+.seg button{
+  background:var(--panel2); border:1.5px solid var(--line); color:var(--dim); border-radius:999px;
+  padding:6px 15px; font-size:12.5px; font-weight:800; cursor:pointer; transition:all .15s;
+}
+.seg button.on{background:#2b3a7e; border-color:#8ea2ff; color:#fff}
+.seg button:hover{border-color:#8ea2ff}
+.dg-panel{animation:fadein .25s}
+@keyframes fadein{from{opacity:0; transform:translateY(4px)}to{opacity:1}}
+.mini-stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:8px}
+.ms{background:#0d1430; border:1px solid var(--line); border-radius:9px; padding:8px 11px; font-size:12.5px}
+.ms b{display:block; color:#8ea2ff; font-size:10.5px; letter-spacing:.6px; text-transform:uppercase; margin-bottom:2px}
+.dg svg{max-width:100%; height:auto; display:block; margin:6px auto}
+.dg-btn{background:#2b3a7e; border:1px solid #8ea2ff; color:#fff; border-radius:9px; padding:7px 16px; font-weight:800; font-size:13px; cursor:pointer; margin:4px 6px 0 0}
+.dg-btn:disabled{opacity:.4; cursor:default}
+.dg-btn.ghost{background:var(--panel2); border-color:var(--line); color:var(--dim)}
+.kpi-num{font-size:22px; font-weight:900; color:#ffd166; font-variant-numeric:tabular-nums}
+.cm-grid{display:grid; grid-template-columns:110px 1fr 1fr; gap:6px; max-width:520px}
+.cm-cell{border-radius:10px; padding:12px 8px; text-align:center; cursor:pointer; border:2px solid transparent; font-weight:900; font-size:15px; transition:all .15s}
+.cm-cell small{display:block; font-weight:700; font-size:10.5px; opacity:.85}
+.cm-cell:hover{transform:scale(1.03)}
+.cm-cell.on{border-color:#fff}
+.cm-head{font-size:11px; font-weight:800; color:var(--dim); text-align:center; align-self:center; letter-spacing:.3px}
+.tx-row{display:flex; gap:8px; align-items:center; background:#0d1430; border:1px solid var(--line); border-radius:9px; padding:7px 11px; margin-bottom:6px; font-size:13px; cursor:pointer}
+.tx-row input{accent-color:#f59e0b; width:16px; height:16px}
+.tx-row.off{opacity:.4}
+.formula-line{font-family:ui-monospace,Menlo,Consolas,monospace; font-size:13px; background:#0d1430; border:1px solid var(--line); border-radius:8px; padding:7px 11px; margin:5px 0; color:#a5f3fc}
+.verdict{display:inline-block; font-weight:900; font-size:12px; padding:3px 12px; border-radius:99px; margin-top:6px}
+.layout-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:6px}
+.lz{border-radius:9px; border:1.5px solid var(--line); background:var(--panel2); padding:10px 8px; font-size:11.5px; font-weight:800; text-align:center; cursor:pointer; color:var(--dim); transition:all .15s}
+.lz:hover,.lz.on{border-color:#ffd166; color:#ffd166; background:#2b2410}
+.lz.wide{grid-column:span 4}
+.lz.half{grid-column:span 2}
+.tui{display:grid; grid-template-columns:1fr 2fr 1fr; gap:6px}
+.tui .lz.wide{grid-column:span 3}
+/* ---------- completion ---------- */
+.gate{margin-top:30px; border-radius:16px; border:1px solid var(--line); background:var(--panel); padding:20px; text-align:center}
+.gate .hint{color:var(--dim); font-size:13px; margin-bottom:12px; font-weight:600}
+#completeBtn{
+  background:linear-gradient(90deg,#22c55e,#16a34a); color:#04120a; border:none; border-radius:12px;
+  padding:14px 34px; font-size:16px; font-weight:900; cursor:pointer; letter-spacing:.3px;
+  box-shadow:0 6px 22px rgba(34,197,94,.3); transition:all .2s;
+}
+#completeBtn:disabled{background:#232c52; color:#6b76a8; cursor:not-allowed; box-shadow:none}
+#completeBtn:not(:disabled):hover{transform:translateY(-2px)}
+.nextrow{display:flex; gap:10px; justify-content:center; align-items:center; flex-wrap:wrap; margin-top:12px}
+#nextBtn{
+  background:linear-gradient(90deg,var(--acc),#ec4899); color:#160b02; border:none; border-radius:12px;
+  padding:13px 30px; font-size:15.5px; font-weight:900; cursor:pointer; animation:pulse 1.6s infinite;
+}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(236,72,153,.45)}50%{box-shadow:0 0 0 12px rgba(236,72,153,0)}}
+.navbtn{background:var(--panel2); border:1px solid var(--line); color:var(--dim); border-radius:10px; padding:10px 18px; font-weight:800; font-size:13px; cursor:pointer}
+.navbtn:hover{color:var(--txt); border-color:var(--acc)}
+/* ---------- footer nag ---------- */
+#nag{
+  position:fixed; bottom:0; left:0; right:0; z-index:40;
+  background:rgba(13,18,40,.96); border-top:1px solid var(--line);
+  padding:9px 18px; font-size:13px; font-weight:700; color:var(--dim);
+  display:flex; gap:14px; align-items:center; justify-content:center; flex-wrap:wrap; text-align:center;
+}
+#nag b{color:#ffd166}
+#nag .pace{padding:2px 11px; border-radius:99px; font-size:11.5px; font-weight:900}
+.pace.ok{background:#12291b; color:#8fd6a8; border:1px solid #2c5c3c}
+.pace.mid{background:#2a2313; color:#ffd166; border:1px solid #5c4a1e}
+.pace.hot{background:#3a1d1d; color:#fca5a5; border:1px solid #7f3535}
+/* ---------- toast / confetti / overlay ---------- */
+#toasts{position:fixed; bottom:64px; left:50%; transform:translateX(-50%); z-index:100; display:flex; flex-direction:column; gap:8px; align-items:center; pointer-events:none}
+.toast{
+  background:#1c2547; border:1px solid #3b4a8f; color:var(--txt); padding:10px 20px; border-radius:12px;
+  font-size:13.5px; font-weight:700; box-shadow:0 8px 30px rgba(0,0,0,.5); animation:toastin .3s; max-width:90vw; text-align:center;
+}
+.toast.big{font-size:15px; border-color:#ffd166; background:#2e2612}
+@keyframes toastin{from{opacity:0; transform:translateY(12px)}to{opacity:1}}
+.confetti{position:fixed; top:-12px; z-index:99; width:9px; height:14px; border-radius:2px; pointer-events:none; animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg); opacity:.7}}
+#doneOverlay{
+  position:fixed; inset:0; z-index:120; background:rgba(7,10,24,.94); display:none;
+  align-items:center; justify-content:center; padding:20px;
+}
+#doneOverlay .card{
+  max-width:620px; background:var(--panel); border:2px solid #ffd166; border-radius:22px; padding:36px; text-align:center;
+  box-shadow:0 0 80px rgba(255,209,102,.25);
+}
+#doneOverlay h1{font-size:30px; margin-bottom:10px}
+#doneOverlay p{color:var(--dim); margin-bottom:16px; font-size:14.5px}
+#doneOverlay .rev{display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-bottom:18px}
+/* ---------- recall drawer ---------- */
+#drawer{
+  position:fixed; top:0; right:-460px; width:440px; max-width:94vw; height:100vh; z-index:90;
+  background:#0e1430; border-left:1px solid var(--line); box-shadow:-14px 0 50px rgba(0,0,0,.5);
+  transition:right .3s cubic-bezier(.2,.8,.2,1); display:flex; flex-direction:column;
+}
+#drawer.open{right:0}
+#drawer .dh{padding:16px 18px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:10px}
+#drawer .dh b{flex:1; font-size:15px}
+#drawer .dh button{background:none; border:none; color:var(--dim); font-size:20px; cursor:pointer}
+#drawer .dtabs{display:flex; gap:6px; padding:12px 18px 0}
+#drawer .dtabs button{flex:1; background:var(--panel2); border:1px solid var(--line); color:var(--dim); border-radius:9px; padding:7px 4px; font-weight:800; font-size:12px; cursor:pointer}
+#drawer .dtabs button.on{color:#0b1020; background:var(--dacc,#f59e0b); border-color:transparent}
+#drawer .dbody{flex:1; overflow-y:auto; padding:14px 18px 30px}
+#drawer .aid-badge{display:inline-block; margin-bottom:12px}
+.recall-item{background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--dacc,#f59e0b); border-radius:10px; padding:10px 13px; margin-bottom:9px; font-size:13.3px; line-height:1.55; color:#c3cbef}
+.recall-item b{color:var(--txt)}
+/* exam time popover */
+#examPop{position:fixed; z-index:110; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px; display:none; box-shadow:0 12px 40px rgba(0,0,0,.6)}
+#examPop input{background:#0d1430; border:1px solid var(--line); color:var(--txt); border-radius:8px; padding:7px 10px; font-size:13px; color-scheme:dark}
+#examPop button{margin-left:8px; background:var(--acc); border:none; color:#0b1020; font-weight:800; border-radius:8px; padding:8px 14px; cursor:pointer}
+@media (max-width:900px){
+  #sidebar{position:fixed; left:-330px; top:0; bottom:0; z-index:80; transition:left .25s; box-shadow:14px 0 50px rgba(0,0,0,.5); padding-top:60px}
+  #sidebar.open{left:0}
+  #menuBtn{display:inline-block}
+  #sectionView{padding:20px 16px 40px}
+  .sec-title{font-size:22px}
+  .orig-content{font-size:15.5px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <button class="topbtn" id="menuBtn">☰</button>
+    <div class="brand">🚨 EXAM EMERGENCY<small>FULL-SYLLABUS COMPLETION MISSION</small></div>
+    <div id="countdown" title="Click to set your exam time">⏳ --:--:--</div>
+    <div class="overall">
+      <div class="bar"><i id="overallFill"></i></div>
+      <div id="overallText"></div>
+    </div>
+    <button class="topbtn" id="themeBtn" title="Switch between Day and Night mode">☀️ Day</button>
+    <button class="topbtn" id="recallBtn">⚡ Rapid Recall</button>
+  </header>
+  <div id="layout">
+    <nav id="sidebar">
+      <div class="stats">
+        <div class="stat"><b id="stDone">0</b><span>Done</span></div>
+        <div class="stat"><b id="stLeft">0</b><span>Left</span></div>
+        <div class="stat"><b id="stStreak">0</b><span>Streak 🔥</span></div>
+      </div>
+      <div id="storageWarn">⚠️ This preview can't auto-save progress. Use <b>⬇ Save progress</b> before closing, or open <b>index.html</b> in a real browser for automatic saving.</div>
+      <input id="search" type="search" placeholder="🔎 Find any topic across all units…" autocomplete="off">
+      <div id="searchResults"></div>
+      <div id="unitList"></div>
+      <div class="side-actions">
+        <button id="exportBtn" title="Download your progress as a file">⬇ Save progress</button>
+        <button id="importBtn" title="Restore progress from a file">⬆ Restore</button>
+        <button id="resetBtn" title="Start over">↺ Reset</button>
+      </div>
+      <input type="file" id="importFile" accept=".json" style="display:none">
+    </nav>
+    <main id="main"><div id="sectionView"></div></main>
+  </div>
+  <footer id="nag"><span id="nagText"></span><span class="pace ok" id="paceChip"></span></footer>
+</div>
+
+<div id="toasts"></div>
+<div id="examPop"><input type="datetime-local" id="examInput"><button id="examSave">Set</button></div>
+
+<div id="drawer">
+  <div class="dh"><b>⚡ Rapid Recall</b><span class="aid-badge">ADDED AID</span><button id="drawerClose">✕</button></div>
+  <div class="dtabs" id="drawerTabs"></div>
+  <div class="dbody" id="drawerBody"></div>
+</div>
+
+<div id="doneOverlay"><div class="card">
+  <h1>🏆 SYLLABUS 100% COMPLETE</h1>
+  <p id="doneStats"></p>
+  <p>Every section of all four units — read, preserved word-for-word, and marked complete. Now lock it in with the original Quick Revision Sheets:</p>
+  <div class="rev" id="revLinks"></div>
+  <button class="dg-btn" id="doneClose">Keep reviewing →</button>
+</div></div>
+
+<script id="payload" type="application/json">/*__DATA__*/null
+</script>
+<script>
+"use strict";
+const DATA = JSON.parse(document.getElementById("payload").textContent);
+const UNITS = DATA.units, AIDS = DATA.aids;
+const ALL = []; UNITS.forEach(u=>u.sections.forEach(s=>ALL.push({...s, unit:u})));
+const BYID = Object.fromEntries(ALL.map(s=>[s.id,s]));
+const TOTAL = ALL.length, TOTAL_WORDS = ALL.reduce((a,s)=>a+s.words,0);
+const KEY = "examStudySpace.v1";
+
+/* ---------------- storage (sandbox-safe) ---------------- */
+const store = {
+  ok:true,
+  load(){ try{ const v=localStorage.getItem(KEY); return v?JSON.parse(v):null; }catch(e){ this.ok=false; return null; } },
+  save(v){ try{ localStorage.setItem(KEY,JSON.stringify(v)); }catch(e){ this.ok=false; document.getElementById("storageWarn").style.display="block"; } }
+};
+function defaultExam(){ const d=new Date(); d.setDate(d.getDate()+1); d.setHours(9,0,0,0); return d.getTime(); }
+let state = store.load() || { done:[], exam:defaultExam(), streak:0, boxes:{}, started:Date.now(), milestones:[], theme:"dark" };
+function applyTheme(t){
+  const theme = t==="light" ? "light" : "dark";
+  document.documentElement.dataset.theme = theme;
+  const btn = document.getElementById("themeBtn");
+  if(btn) btn.textContent = theme==="light" ? "🌙 Night" : "☀️ Day";
+}
+applyTheme(state.theme);
+document.getElementById("themeBtn").onclick=()=>{
+  state.theme = state.theme==="light" ? "dark" : "light";
+  applyTheme(state.theme);
+  persist();
+};
+if(!state.done) state.done=[];
+if(!state.milestones) state.milestones=[];
+if(!store.ok) document.getElementById("storageWarn").style.display="block";
+const doneSet = new Set(state.done);
+function persist(){ store.save(state); }
+function currentSection(){ return ALL.find(s=>!doneSet.has(s.id)) || null; }
+function isUnlocked(id){ const cur=currentSection(); return doneSet.has(id) || (cur && cur.id===id); }
+function idx(id){ return ALL.findIndex(s=>s.id===id); }
+
+/* ---------------- helpers ---------------- */
+const $ = q=>document.querySelector(q);
+function el(html){ const t=document.createElement("template"); t.innerHTML=html.trim(); return t.content.firstChild; }
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function miniMd(s){ return esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>"); }
+function toast(msg,big){ const t=el(`<div class="toast${big?" big":""}">${msg}</div>`); $("#toasts").appendChild(t); setTimeout(()=>{t.style.opacity="0"; t.style.transition="opacity .4s"; setTimeout(()=>t.remove(),400);}, big?4200:2800); }
+function confetti(n=46){
+  const colors=["#f59e0b","#ec4899","#22c55e","#38bdf8","#a78bfa","#ffd166","#f472b6"];
+  for(let i=0;i<n;i++){
+    const c=el(`<span class="confetti"></span>`);
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=colors[i%colors.length];
+    c.style.animationDuration=(0.9+Math.random()*1.1)+"s";
+    c.style.animationDelay=(Math.random()*0.35)+"s";
+    c.style.transform=`rotate(${Math.random()*360}deg)`;
+    document.body.appendChild(c); setTimeout(()=>c.remove(),2600);
+  }
+}
+function fmtDur(ms){
+  if(ms<0) ms=0;
+  const s=Math.floor(ms/1000), d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60), ss=s%60;
+  return (d>0? d+"d ":"")+String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(ss).padStart(2,"0");
+}
+
+/* ---------------- progress UI ---------------- */
+function remaining(){ return ALL.filter(s=>!doneSet.has(s.id)); }
+function remainingMin(){ return remaining().reduce((a,s)=>a+s.min,0); }
+function updateProgress(){
+  const done=doneSet.size, pct=Math.round(done/TOTAL*100);
+  $("#overallFill").style.width=pct+"%";
+  $("#overallText").innerHTML=`<b>${done}/${TOTAL}</b> sections · <b>${pct}%</b> of syllabus · ${TOTAL-done} remaining`;
+  $("#stDone").textContent=done; $("#stLeft").textContent=TOTAL-done; $("#stStreak").textContent=state.streak;
+  const rem=remainingMin();
+  $("#nagText").innerHTML = done===TOTAL
+    ? `🏆 <b>All ${TOTAL} sections complete.</b> Revision mode unlocked — revisit anything, anytime.`
+    : `🔥 <b>${TOTAL-done} sections left</b> (≈${rem} min of reading) · next up: <b>${esc(currentSection().title.slice(0,60))}</b>`;
+  const hrs=(state.exam-Date.now())/3600000;
+  const chip=$("#paceChip");
+  if(done===TOTAL){ chip.textContent="✅ MISSION COMPLETE"; chip.className="pace ok"; }
+  else if(hrs<=0){ chip.textContent="⏰ EXAM TIME — good luck!"; chip.className="pace hot"; }
+  else if(rem/60 < hrs*0.3){ chip.textContent="🙂 Comfortable pace"; chip.className="pace ok"; }
+  else if(rem/60 < hrs*0.55){ chip.textContent="⚡ Steady — keep moving"; chip.className="pace mid"; }
+  else { chip.textContent="🔥 Crunch mode — no breaks"; chip.className="pace hot"; }
+  renderSidebar();
+}
+function tick(){
+  $("#countdown").textContent="⏳ "+fmtDur(state.exam-Date.now());
+  const hrs=(state.exam-Date.now())/3600000, rem=remainingMin(), chip=$("#paceChip");
+  if(doneSet.size<TOTAL && hrs>0){
+    if(rem/60 < hrs*0.3){ chip.textContent="🙂 Comfortable pace"; chip.className="pace ok"; }
+    else if(rem/60 < hrs*0.55){ chip.textContent="⚡ Steady — keep moving"; chip.className="pace mid"; }
+    else { chip.textContent="🔥 Crunch mode — no breaks"; chip.className="pace hot"; }
+  }
+}
+setInterval(tick,1000);
+
+/* ---------------- sidebar ---------------- */
+let openId=null;
+function renderSidebar(){
+  const cur=currentSection();
+  const list=$("#unitList"); list.innerHTML="";
+  UNITS.forEach(u=>{
+    const done=u.sections.filter(s=>doneSet.has(s.id)).length;
+    const ud=el(`<div class="unit" style="--uacc:${u.acc};--uacc2:${u.acc2}">
+      <div class="unit-head"><span class="ue">${u.emoji}</span><span class="ut">${esc(u.title)}</span><span class="uc">${done}/${u.sections.length}</span></div>
+      <div class="unit-bar"><i style="width:${done/u.sections.length*100}%"></i></div></div>`);
+    u.sections.forEach(s=>{
+      const isDone=doneSet.has(s.id), isCur=cur&&cur.id===s.id, locked=!isDone&&!isCur;
+      const ic=isDone?"✅":isCur?"▶️":"🔒";
+      const part=s.part?` ·${s.part[0]}/${s.part[1]}`:"";
+      const row=el(`<div class="sec ${isDone?"done":""} ${isCur?"current":""} ${locked?"locked":""} ${openId===s.id?"open":""}" data-id="${s.id}">
+        <span class="ic">${ic}</span><span class="st">${esc(s.title)}${part}</span><span class="sm">${s.min}m</span></div>`);
+      row.addEventListener("click",()=>{
+        openSection(s.id); $("#sidebar").classList.remove("open");
+      });
+      ud.appendChild(row);
+    });
+    list.appendChild(ud);
+  });
+  const c=list.querySelector(".sec.current"); if(c) c.scrollIntoView({block:"nearest"});
+}
+
+/* ---------------- search ---------------- */
+$("#search").addEventListener("input",e=>{
+  const q=e.target.value.trim().toLowerCase(), box=$("#searchResults");
+  box.innerHTML="";
+  if(q.length<2) return;
+  const hits=ALL.filter(s=>s.title.toLowerCase().includes(q)||s.text.toLowerCase().includes(q)).slice(0,14);
+  if(!hits.length){ box.innerHTML=`<div class="sr">No matches for “${esc(q)}”.</div>`; return; }
+  hits.forEach(s=>{
+    let snip="";
+    const p=s.text.toLowerCase().indexOf(q);
+    if(p>=0) snip="…"+esc(s.text.slice(Math.max(0,p-45),p+75)).replace(/\n/g," ")+"…";
+    const locked=!isUnlocked(s.id);
+    const r=el(`<div class="sr">${locked?"🔒 ":""}<b>${s.unit.emoji} ${esc(s.title)}</b><span class="snip">${snip||s.unit.title}</span></div>`);
+    r.addEventListener("click",()=>{
+      openSection(s.id); e.target.value=""; box.innerHTML=""; $("#sidebar").classList.remove("open");
+    });
+    box.appendChild(r);
+  });
+});
+
+/* ---------------- section rendering ---------------- */
+let viewMode="study", gateObserver=null, readPct=0;
+function openSection(id){
+  const s=BYID[id]; if(!s) return;
+  openId=id; viewMode="study"; readPct=0;
+  const u=s.unit, isDone=doneSet.has(id);
+  document.documentElement.style.setProperty("--acc",u.acc);
+  document.documentElement.style.setProperty("--acc2",u.acc2);
+  const partChip=s.part?`<span class="chip part">PART ${s.part[0]} OF ${s.part[1]} — consecutive, nothing skipped</span>`:"";
+  const crumbs=[`<span class="u-chip">${u.emoji} ${esc(u.title)}</span>`].concat(s.crumbs.map(c=>`<span>› ${esc(c)}</span>`)).join("");
+  const view=$("#sectionView");
+  view.innerHTML=`
+    <div class="sec-head">
+      <div class="crumbs">${crumbs}</div>
+      <div class="sec-title">${esc(s.title)}</div>
+      <div class="sec-meta">
+        <span class="chip orig">✔ 100% ORIGINAL CONTENT</span>
+        ${partChip}
+        <span class="chip">${s.words.toLocaleString()} words · ~${s.min} min</span>
+        ${isDone?'<span class="chip donechip">✅ COMPLETED — review mode</span>':""}
+        <span class="viewtoggle">
+          <button id="vtStudy" class="on">🎨 Study view</button>
+          <button id="vtSource">📜 Exact source</button>
+        </span>
+      </div>
+      <div class="readbar"><i id="readFill"></i></div>
+    </div>
+    <div id="contentMount"></div>
+    <div id="gateMount"></div>`;
+  renderContent(s);
+  renderGate(s);
+  $("#vtStudy").addEventListener("click",()=>{ viewMode="study"; $("#vtStudy").classList.add("on"); $("#vtSource").classList.remove("on"); renderContent(s); renderGate(s); });
+  $("#vtSource").addEventListener("click",()=>{ viewMode="source"; $("#vtSource").classList.add("on"); $("#vtStudy").classList.remove("on"); renderContent(s); renderGate(s); });
+  $("#main").scrollTo({top:0});
+  renderSidebar();
+  // anchor links inside original content (TOC)
+  view.querySelectorAll("a[data-anchor]").forEach(a=>{
+    a.addEventListener("click",ev=>{
+      ev.preventDefault();
+      const slug=a.getAttribute("data-anchor").replace(/^#/,"");
+      let target=(u.slugs&&u.slugs[slug]);
+      if(!target){ for(const uu of UNITS){ if(uu.slugs[slug]){ target=uu.slugs[slug]; break; } } }
+      if(target){ openSection(target); }
+      else toast("Anchor not found in this unit.");
+    });
+  });
+}
+function renderContent(s){
+  const mount=$("#contentMount");
+  if(viewMode==="source"){
+    mount.innerHTML=`<div class="srcnote">📜 <b>Verbatim source</b> — every character of this section exactly as in <code>${esc(s.unit.file)}</code> (file MD5 <code>${s.unit.md5}</code>). The formatted Study View contains the identical content; this view proves it.</div>
+      <pre class="rawsrc">${esc(s.raw)}</pre>`;
+    return;
+  }
+  mount.innerHTML=`<div class="orig-content">${s.html}</div>`;
+  // exam-definition chips (UI decoration only — original heading text untouched)
+  mount.querySelectorAll("h2,h3,h4").forEach(h=>{
+    if(/\b(definition|meaning)\b/i.test(h.textContent) && h.textContent.length<90){
+      h.appendChild(el(`<span class="defchip">📌 EXAM DEF</span>`));
+    }
+  });
+  // interactive skill checkboxes (state kept separately; original label text untouched)
+  mount.querySelectorAll(".taskbox").forEach((cb,i)=>{
+    const k=s.id+":"+i;
+    cb.checked=!!state.boxes[k];
+    cb.addEventListener("change",()=>{ state.boxes[k]=cb.checked; persist(); });
+  });
+  renderAids(s,mount);
+  if(s.id==="u3-08") renderMLLab(mount);
+  if(typeof window.renderUnitLabs==="function") window.renderUnitLabs(s, mount);
+  mount.appendChild(el(`<div id="sentinel" style="height:2px"></div>`));
+}
+function renderMLLab(mount){
+  const lab=el(`<div class="ml-lab">
+    <div class="ml-lab-head"><b>🔬 INTERACTIVE PLAYGROUND: HOW CLASSIFICATION ALGORITHMS THINK</b><span class="aid-badge">CLICK ANYWHERE ON THE PLOT TO MOVE ★</span></div>
+    <div class="ml-tabs">
+      <button class="ml-tab on" data-algo="knn">1. KNN (Neighbors)</button>
+      <button class="ml-tab" data-algo="logreg">2. Logistic Regression</button>
+      <button class="ml-tab" data-algo="nb">3. Naive Bayes</button>
+      <button class="ml-tab" data-algo="tree">4. Decision Tree</button>
+    </div>
+    <div class="ml-grid">
+      <div>
+        <div class="ml-canvas-wrap"><canvas id="mlCanvas" width="340" height="280"></canvas></div>
+        <div class="ml-controls" id="mlControls"></div>
+      </div>
+      <div class="ml-info">
+        <div class="ml-pred" id="mlPred"></div>
+        <div class="ml-box" id="mlAnalogy"></div>
+        <div class="ml-box" id="mlHow"></div>
+      </div>
+    </div>
+  </div>`);
+  mount.appendChild(lab);
+  const pts=[
+    {x:0.18,y:0.22,c:0},{x:0.25,y:0.35,c:0},{x:0.15,y:0.48,c:0},{x:0.32,y:0.20,c:0},{x:0.38,y:0.38,c:0},{x:0.28,y:0.55,c:0},{x:0.44,y:0.26,c:0},{x:0.22,y:0.68,c:0},
+    {x:0.65,y:0.78,c:1},{x:0.78,y:0.68,c:1},{x:0.82,y:0.84,c:1},{x:0.58,y:0.64,c:1},{x:0.72,y:0.52,c:1},{x:0.88,y:0.58,c:1},{x:0.62,y:0.86,c:1},{x:0.50,y:0.76,c:1}
+  ];
+  let algo="knn", kVal=3, test={x:0.48,y:0.50};
+  const cv=lab.querySelector("#mlCanvas"), ctx=cv.getContext("2d");
+  const W=cv.width, H=cv.height;
+  const INFO={
+    knn:{
+      analogy:`<h4>🏠 Everyday Analogy: Moving to a New Neighborhood</h4>Suppose you move into a new house (★) and people want to guess if you own a dog (Blue) or a cat (Orange). <b>KNN doesn't learn any formula</b> — it just looks at your <b>K closest neighbors</b> and takes a majority vote!`,
+      how:`<h4>⚙️ How It Works</h4>1. Measure distance from ★ to every training point.<br>2. Pick the <b>K</b> nearest points.<br>3. Majority class wins. (Try changing <b>K</b> below to see the vote flip near the border!)`
+    },
+    logreg:{
+      analogy:`<h4>📈 Everyday Analogy: Exam Pass Probability</h4>Imagine predicting <b>Pass (Blue) vs Fail (Orange)</b> from Study Hours & Practice Tests. Logistic Regression draws a <b>straight dividing line</b> and uses an <b>S-curve (sigmoid)</b> to output a probability from 0% to 100%.`,
+      how:`<h4>⚙️ How It Works</h4>1. Computes a weighted score <code>z = w1·x + w2·y + b</code>.<br>2. Squashes <code>z</code> into <code>0%–100%</code> via <code>1 / (1 + e^-z)</code>.<br>3. If probability ≥ 50% → Blue, else Orange.`
+    },
+    nb:{
+      analogy:`<h4>🕵️ Everyday Analogy: Detective Counting Independent Clues</h4>Like a <b>spam filter</b> checking words ("FREE", "WIN"), Naive Bayes assumes each feature is an <b>independent clue</b>. It checks how likely ★'s X-position and Y-position are for Blue vs Orange separately, then multiplies them!`,
+      how:`<h4>⚙️ How It Works</h4>1. Learns the mean & spread (bell curve) of X and Y for each class.<br>2. Multiplies <code>P(x|Class) × P(y|Class) × P(Class)</code>.<br>3. Picks the class with higher posterior probability.`
+    },
+    tree:{
+      analogy:`<h4>❓ Everyday Analogy: Playing "20 Questions"</h4>A Decision Tree asks a sequence of <b>Yes/No questions</b> (like a flowchart): <i>"Is Study Hours &gt; 52%?"</i> → if No, <i>"Is Practice &gt; 62%?"</i>. This chops the space into neat rectangular boxes!`,
+      how:`<h4>⚙️ How It Works</h4>1. Splits data along one axis at a time (e.g. <code>x &gt; 0.52</code>) to maximize purity.<br>2. Repeats recursively.<br>3. ★ is classified by whichever <b>if/else box</b> it lands in.`
+    }
+  };
+  function statsFor(c){
+    const sub=pts.filter(p=>p.c===c);
+    const mx=sub.reduce((a,p)=>a+p.x,0)/sub.length, my=sub.reduce((a,p)=>a+p.y,0)/sub.length;
+    const vx=sub.reduce((a,p)=>a+(p.x-mx)**2,0)/sub.length, vy=sub.reduce((a,p)=>a+(p.y-my)**2,0)/sub.length;
+    return {mx,my,sx:Math.sqrt(vx),sy:Math.sqrt(vy)};
+  }
+  const st0=statsFor(0), st1=statsFor(1);
+  function gauss(v,m,s){ return Math.exp(-0.5*((v-m)/s)**2)/(s*Math.sqrt(2*Math.PI)); }
+  function predict(x,y){
+    if(algo==="knn"){
+      const dists=pts.map((p,i)=>({i,c:p.c,x:p.x,y:p.y,d:Math.hypot(p.x-x,p.y-y)})).sort((a,b)=>a.d-b.d);
+      const top=dists.slice(0,kVal);
+      const b=top.filter(p=>p.c===1).length, o=kVal-b;
+      return {cls:b>=o?1:0, top, txt:`KNN (K=${kVal}): ${b} Blue vs ${o} Orange → <b>${b>=o?"BLUE (Pass)":"ORANGE (Fail)"}</b>`};
+    }
+    if(algo==="logreg"){
+      const z=6.5*(x-0.50)+5.5*(y-0.50);
+      const p=1/(1+Math.exp(-z));
+      return {cls:p>=0.5?1:0, p, txt:`Logistic Regression: P(Blue) = <b>${Math.round(p*100)}%</b> → <b>${p>=0.5?"BLUE (Pass)":"ORANGE (Fail)"}</b>`};
+    }
+    if(algo==="nb"){
+      const l0=gauss(x,st0.mx,st0.sx)*gauss(y,st0.my,st0.sy);
+      const l1=gauss(x,st1.mx,st1.sx)*gauss(y,st1.my,st1.sy);
+      const p=l1/(l0+l1+1e-12);
+      return {cls:p>=0.5?1:0, p, txt:`Naive Bayes: P(Blue|x,y) = <b>${Math.round(p*100)}%</b> → <b>${p>=0.5?"BLUE (Pass)":"ORANGE (Fail)"}</b>`};
+    }
+    const cls=(x>0.52 || (x<=0.52 && y>0.62))?1:0;
+    const rule=x>0.52?"x > 0.52 → Blue":(y>0.62?"x ≤ 0.52 AND y > 0.62 → Blue":"x ≤ 0.52 AND y ≤ 0.62 → Orange");
+    return {cls, txt:`Decision Tree Rule: <code>${rule}</code> → <b>${cls===1?"BLUE (Pass)":"ORANGE (Fail)"}</b>`};
+  }
+  function draw(){
+    const isLight=document.documentElement.getAttribute("data-theme")==="light";
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle=isLight?"#f8fafc":"#0b1020"; ctx.fillRect(0,0,W,H);
+    if(algo==="logreg"){
+      const g=ctx.createLinearGradient(0,H,W,0);
+      g.addColorStop(0,"rgba(249,115,22,0.22)"); g.addColorStop(0.5,"rgba(148,163,184,0.06)"); g.addColorStop(1,"rgba(56,189,248,0.24)");
+      ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+      ctx.strokeStyle=isLight?"#0284c7":"#38bdf8"; ctx.lineWidth=2; ctx.setLineDash([6,4]);
+      ctx.beginPath(); ctx.moveTo(0.92*W,0); ctx.lineTo(0.08*W,H); ctx.stroke(); ctx.setLineDash([]);
+    } else if(algo==="tree"){
+      ctx.fillStyle="rgba(249,115,22,0.14)"; ctx.fillRect(0,(1-0.62)*H,0.52*W,0.62*H);
+      ctx.fillStyle="rgba(56,189,248,0.14)"; ctx.fillRect(0.52*W,0,0.48*W,H); ctx.fillRect(0,0,0.52*W,(1-0.62)*H);
+      ctx.strokeStyle=isLight?"#7c3aed":"#a78bfa"; ctx.lineWidth=2; ctx.setLineDash([5,4]);
+      ctx.beginPath(); ctx.moveTo(0.52*W,0); ctx.lineTo(0.52*W,H); ctx.moveTo(0,(1-0.62)*H); ctx.lineTo(0.52*W,(1-0.62)*H); ctx.stroke(); ctx.setLineDash([]);
+    } else if(algo==="nb"){
+      [[st0,"249,115,22"],[st1,"56,189,248"]].forEach(([st,rgb])=>{
+        ctx.strokeStyle=`rgba(${rgb},0.65)`; ctx.fillStyle=`rgba(${rgb},0.10)`; ctx.lineWidth=1.5;
+        ctx.beginPath(); ctx.ellipse(st.mx*W,(1-st.my)*H,st.sx*W*1.6,st.sy*H*1.6,0,0,Math.PI*2); ctx.fill(); ctx.stroke();
+      });
+    }
+    const res=predict(test.x,test.y);
+    if(algo==="knn"){
+      res.top.forEach(p=>{
+        ctx.strokeStyle=isLight?"#475569":"#cbd5e1"; ctx.lineWidth=1.5; ctx.setLineDash([3,3]);
+        ctx.beginPath(); ctx.moveTo(test.x*W,(1-test.y)*H); ctx.lineTo(p.x*W,(1-p.y)*H); ctx.stroke();
+      });
+      ctx.setLineDash([]);
+    }
+    pts.forEach(p=>{
+      const px=p.x*W, py=(1-p.y)*H;
+      const isNbr=algo==="knn" && res.top.some(t=>t.x===p.x&&t.y===p.y);
+      ctx.beginPath(); ctx.arc(px,py,isNbr?7.5:5.5,0,Math.PI*2);
+      ctx.fillStyle=p.c===1?"#0ea5e9":"#f97316"; ctx.fill();
+      ctx.lineWidth=isNbr?2.5:1.5; ctx.strokeStyle=isNbr?(isLight?"#0f172a":"#ffffff"):"rgba(255,255,255,0.6)"; ctx.stroke();
+    });
+    const tx=test.x*W, ty=(1-test.y)*H;
+    ctx.fillStyle=res.cls===1?"#0ea5e9":"#f97316";
+    ctx.strokeStyle=isLight?"#0f172a":"#ffffff"; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.arc(tx,ty,9,0,Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle="#ffffff"; ctx.font="bold 11px sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText("★",tx,ty+0.5);
+    lab.querySelector("#mlPred").innerHTML=res.txt;
+    lab.querySelector("#mlAnalogy").innerHTML=INFO[algo].analogy;
+    lab.querySelector("#mlHow").innerHTML=INFO[algo].how;
+    const ctrl=lab.querySelector("#mlControls");
+    ctrl.innerHTML=algo==="knn"?`<span>K = <b id="kOut">${kVal}</b></span><input type="range" min="1" max="7" step="2" value="${kVal}" id="kSlider"><span>(Odd K avoids ties)</span>`:`<span>Click anywhere on the chart to test a new ★ point.</span>`;
+    const sl=ctrl.querySelector("#kSlider");
+    if(sl) sl.oninput=()=>{ kVal=+sl.value; draw(); };
+  }
+  lab.querySelectorAll(".ml-tab").forEach(b=>b.onclick=()=>{
+    lab.querySelectorAll(".ml-tab").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on"); algo=b.dataset.algo; draw();
+  });
+  cv.onclick=e=>{
+    const r=cv.getBoundingClientRect();
+    test.x=Math.max(0.05,Math.min(0.95,(e.clientX-r.left)/r.width));
+    test.y=Math.max(0.05,Math.min(0.95,1-(e.clientY-r.top)/r.height));
+    draw();
+  };
+  draw();
+}
+function renderAids(s,mount){
+  const aid=AIDS.sections[s.id];
+  if(!aid) return;
+  const zone=el(`<div class="aids">
+    <div class="aids-head"><b>🧠 MEMORY BOOSTERS</b><span class="aid-badge">ADDED STUDY AID — NOT PART OF THE ORIGINAL NOTES</span></div>
+  </div>`);
+  (aid.diagrams||[]).forEach(d=>{ const g=buildDiagram(d); if(g) zone.appendChild(g); });
+  if(aid.cards&&aid.cards.length){
+    const grid=el(`<div class="aid-cards"></div>`);
+    const icons={mnemonic:"🧠",confusion:"⚠️",exam:"🎯",tip:"💡"};
+    aid.cards.forEach(c=>{
+      grid.appendChild(el(`<div class="aid-card ${c.type}"><div class="ac-t">${icons[c.type]||"💡"} ${esc(c.title)}</div><div class="ac-b">${miniMd(c.body)}</div></div>`));
+    });
+    zone.appendChild(grid);
+  }
+  mount.appendChild(zone);
+}
+function renderGate(s){
+  const mount=$("#gateMount"); mount.innerHTML="";
+  const isDone=doneSet.has(s.id);
+  const i=idx(s.id), next=ALL[i+1];
+  if(isDone){
+    const g=el(`<div class="gate"><div class="hint">✅ You completed this section. Review as often as you like — it stays unlocked forever.</div>
+      <div class="nextrow">${next?`<button id="nextBtn">Next: ${esc(next.title.slice(0,55))} →</button>`:`<button id="nextBtn">🏆 Finish line</button>`}
+      ${i>0?`<button class="navbtn" id="prevBtn">← Previous</button>`:""}</div></div>`);
+    mount.appendChild(g);
+    $("#nextBtn").addEventListener("click",()=>{ if(next) openSection(next.id); else showDone(); });
+    if($("#prevBtn")) $("#prevBtn").addEventListener("click",()=>openSection(ALL[i-1].id));
+    return;
+  }
+  const g=el(`<div class="gate">
+    <div class="hint" id="gateHint">📖 Scroll through the whole section (both views count). The button unlocks at the bottom — opening alone never marks it read.</div>
+    <button id="completeBtn" disabled>🔒 Reach the bottom to unlock</button>
+    <div class="nextrow" id="afterRow" style="display:none"></div>
+  </div>`);
+  mount.appendChild(g);
+  const btn=$("#completeBtn");
+  if(gateObserver) gateObserver.disconnect();
+  const sentinel=$("#sentinel");
+  if(sentinel){
+    gateObserver=new IntersectionObserver(entries=>{
+      entries.forEach(en=>{
+        if(en.isIntersecting && viewMode==="study" || en.isIntersecting && viewMode==="source"){
+          btn.disabled=false; btn.textContent="✅ Mark as Read — complete this section";
+          $("#gateHint").textContent="🎉 Bottom reached! Lock it in and keep the chain alive:";
+        }
+      });
+    },{root:$("#main"),threshold:0});
+    gateObserver.observe(sentinel);
+  } else { btn.disabled=false; btn.textContent="✅ Mark as Read — complete this section"; }
+  btn.addEventListener("click",()=>completeSection(s));
+}
+$("#main").addEventListener("scroll",()=>{
+  const m=$("#main");
+  const pct=Math.min(100,Math.round(m.scrollTop/(m.scrollHeight-m.clientHeight||1)*100));
+  const f=$("#readFill"); if(f) f.style.width=pct+"%";
+});
+function completeSection(s){
+  if(doneSet.has(s.id)) return;
+  doneSet.add(s.id); state.done=ALL.filter(x=>doneSet.has(x.id)).map(x=>x.id);
+  state.streak=(state.streak||0)+1; persist();
+  confetti();
+  const left=TOTAL-doneSet.size;
+  toast(`✅ <b>${esc(s.title.slice(0,48))}</b> complete! ${left>0?`<b>${left}</b> to go — momentum is everything.`:"That was the LAST one!"}`,true);
+  const pct=Math.round(doneSet.size/TOTAL*100);
+  [25,50,75].forEach(m=>{
+    if(pct>=m && !state.milestones.includes(m)){
+      state.milestones.push(m); persist();
+      setTimeout(()=>{ toast(m===50?"🌗 HALFWAY THERE — 50% of the syllabus is banked!":m===25?"🌱 25% done — the hardest part (starting) is over.":"🚀 75% — the finish line is in sight!",true); confetti(30); },700);
+    }
+  });
+  updateProgress();
+  const i=idx(s.id), next=ALL[i+1];
+  const row=$("#afterRow");
+  if(row){
+    row.style.display="flex";
+    $("#completeBtn").style.display="none";
+    $("#gateHint").innerHTML="✅ Section banked. Don't break the chain:";
+    row.innerHTML=`${next?`<button id="nextBtn">Next: ${esc(next.title.slice(0,55))} →</button>`:`<button id="nextBtn">🏆 Claim your trophy</button>`}
+      <button class="navbtn" id="stayBtn">Stay & review</button>`;
+    $("#nextBtn").addEventListener("click",()=>{ if(next) openSection(next.id); else showDone(); });
+    $("#stayBtn").addEventListener("click",()=>openSection(s.id));
+  }
+  if(doneSet.size===TOTAL){ setTimeout(showDone,900); }
+}
+function showDone(){
+  const mins=Math.round((Date.now()-(state.started||Date.now()))/60000);
+  $("#doneStats").innerHTML=`<b>${TOTAL}</b> sections · <b>${TOTAL_WORDS.toLocaleString()}</b> words · 4 units · finished in <b>${mins}</b> minutes of session time.`;
+  const rev=$("#revLinks"); rev.innerHTML="";
+  UNITS.forEach(u=>{
+    const qs=u.sections.find(s=>s.title==="Quick Revision Sheet");
+    if(qs){ const b=el(`<button class="dg-btn">${u.emoji} ${esc(u.title)} revision</button>`); b.addEventListener("click",()=>{ $("#doneOverlay").style.display="none"; openSection(qs.id); }); rev.appendChild(b); }
+  });
+  $("#doneOverlay").style.display="flex"; confetti(90);
+}
+$("#doneClose").addEventListener("click",()=>$("#doneOverlay").style.display="none");
+
+/* ---------------- diagram builders ---------------- */
+function chainDg(cfg){
+  const g=el(`<div class="dg"><div class="dg-title">🔧 ${esc(cfg.title)}</div></div>`);
+  const wrap=el(`<div class="chain ${cfg.layout||""}"></div>`);
+  const detail=el(`<div class="dg-detail">👆 Click any stage to see what happens there.</div>`);
+  cfg.nodes.forEach((nd,i)=>{
+    if(i>0 && cfg.layout!=="grid" && cfg.layout!=="v") wrap.appendChild(el(`<span class="carrow">→</span>`));
+    if(i>0 && cfg.layout==="v") wrap.appendChild(el(`<span class="carrow" style="text-align:center">↓</span>`));
+    const b=el(`<button class="cnode${nd.hot?" hot":""}">${nd.label}${nd.sub?`<small>${nd.sub}</small>`:""}</button>`);
+    b.addEventListener("click",()=>{
+      wrap.querySelectorAll(".cnode").forEach(x=>x.classList.remove("on")); b.classList.add("on");
+      detail.innerHTML=nd.detail;
+    });
+    wrap.appendChild(b);
+  });
+  g.appendChild(wrap); g.appendChild(detail);
+  if(cfg.note) g.appendChild(el(`<div class="dg-note">${cfg.note}</div>`));
+  return g;
+}
+function selectorDg(cfg){
+  const g=el(`<div class="dg"><div class="dg-title">🔧 ${esc(cfg.title)}</div></div>`);
+  const seg=el(`<div class="seg"></div>`), panel=el(`<div class="dg-panel"></div>`);
+  cfg.options.forEach((op,i)=>{
+    const b=el(`<button${i===0?' class="on"':""}>${op.label}</button>`);
+    b.addEventListener("click",()=>{
+      seg.querySelectorAll("button").forEach(x=>x.classList.remove("on")); b.classList.add("on");
+      panel.innerHTML=`<div class="dg-panel">${op.panel}</div>`;
+      if(op.after) op.after(panel);
+    });
+    seg.appendChild(b);
+  });
+  panel.innerHTML=`<div class="dg-panel">${cfg.options[0].panel}</div>`;
+  g.appendChild(seg); g.appendChild(panel);
+  if(cfg.note) g.appendChild(el(`<div class="dg-note">${cfg.note}</div>`));
+  if(cfg.options[0].after) cfg.options[0].after(panel);
+  return g;
+}
+function ms(pairs){ return `<div class="mini-stats">${pairs.map(p=>`<div class="ms"><b>${p[0]}</b>${p[1]}</div>`).join("")}</div>`; }
+
+const SVG_STAR=`<svg viewBox="0 0 460 240" width="460"><g font-family="inherit" font-size="11" font-weight="700">
+<rect x="175" y="90" width="110" height="60" rx="9" fill="#3b2f10" stroke="#f59e0b" stroke-width="2"/><text x="230" y="115" fill="#ffd166" text-anchor="middle">FACT_SALES</text><text x="230" y="132" fill="#c9a24a" text-anchor="middle" font-size="9">FKs + measures</text>
+${[[60,20,"Dim_Time"],[330,20,"Dim_Customer"],[60,180,"Dim_Product"],[330,180,"Dim_Store"]].map(d=>`<rect x="${d[0]}" y="${d[1]}" width="105" height="40" rx="8" fill="#1a2348" stroke="#5b6aa8"/><text x="${d[0]+52}" y="${d[1]+25}" fill="#cdd5f4" text-anchor="middle">${d[2]}</text>`).join("")}
+<g stroke="#5b6aa8" stroke-width="1.6"><line x1="165" y1="40" x2="195" y2="90"/><line x1="330" y1="40" x2="270" y2="90"/><line x1="165" y1="200" x2="195" y2="150"/><line x1="330" y1="200" x2="270" y2="150"/></g>
+<text x="230" y="228" fill="#8fd6a8" text-anchor="middle" font-size="10">Single-level denormalized dims → fewer joins → FAST</text></g></svg>`;
+const SVG_SNOW=`<svg viewBox="0 0 560 240" width="560"><g font-size="10.5" font-weight="700">
+<rect x="225" y="90" width="110" height="60" rx="9" fill="#3b2f10" stroke="#f59e0b" stroke-width="2"/><text x="280" y="115" fill="#ffd166" text-anchor="middle">FACT_SALES</text><text x="280" y="132" fill="#c9a24a" text-anchor="middle" font-size="9">FKs + measures</text>
+<rect x="90" y="95" width="100" height="40" rx="8" fill="#1a2348" stroke="#5b6aa8"/><text x="140" y="120" fill="#cdd5f4" text-anchor="middle">Dim_Product</text>
+<rect x="5" y="30" width="95" height="34" rx="8" fill="#141b38" stroke="#44508c"/><text x="52" y="51" fill="#9aa5d1" text-anchor="middle">Dim_Category</text>
+<rect x="5" y="165" width="95" height="34" rx="8" fill="#141b38" stroke="#44508c"/><text x="52" y="186" fill="#9aa5d1" text-anchor="middle">Dim_Brand</text>
+<rect x="370" y="95" width="100" height="40" rx="8" fill="#1a2348" stroke="#5b6aa8"/><text x="420" y="120" fill="#cdd5f4" text-anchor="middle">Dim_Customer</text>
+<rect x="490" y="30" width="65" height="34" rx="8" fill="#141b38" stroke="#44508c"/><text x="522" y="51" fill="#9aa5d1" text-anchor="middle">Dim_City</text>
+<rect x="490" y="165" width="65" height="34" rx="8" fill="#141b38" stroke="#44508c"/><text x="522" y="186" fill="#9aa5d1" text-anchor="middle">Country</text>
+<g stroke="#5b6aa8" stroke-width="1.5"><line x1="190" y1="115" x2="225" y2="115"/><line x1="100" y1="60" x2="130" y2="95"/><line x1="100" y1="175" x2="130" y2="135"/><line x1="335" y1="115" x2="370" y2="115"/><line x1="470" y1="100" x2="500" y2="64"/><line x1="470" y1="130" x2="500" y2="165"/></g>
+<text x="280" y="228" fill="#fca5a5" text-anchor="middle" font-size="10">Normalized sub-tables → less redundancy → MORE joins → slower</text></g></svg>`;
+const SVG_GAL=`<svg viewBox="0 0 460 220" width="460"><g font-size="10.5" font-weight="700">
+<rect x="30" y="30" width="110" height="46" rx="9" fill="#3b2f10" stroke="#f59e0b" stroke-width="2"/><text x="85" y="57" fill="#ffd166" text-anchor="middle">FACT_SALES</text>
+<rect x="320" y="30" width="115" height="46" rx="9" fill="#3b2f10" stroke="#f59e0b" stroke-width="2"/><text x="377" y="57" fill="#ffd166" text-anchor="middle">FACT_SHIPPING</text>
+${[[175,20,"Dim_Time"],[175,90,"Dim_Product"],[175,160,"Dim_Customer"]].map(d=>`<rect x="${d[0]}" y="${d[1]}" width="110" height="38" rx="8" fill="#1a2348" stroke="#5b6aa8"/><text x="${d[0]+55}" y="${d[1]+24}" fill="#cdd5f4" text-anchor="middle">${d[2]}</text>`).join("")}
+<g stroke="#5b6aa8" stroke-width="1.5"><line x1="140" y1="45" x2="175" y2="39"/><line x1="140" y1="60" x2="175" y2="105"/><line x1="140" y1="70" x2="175" y2="175"/><line x1="320" y1="45" x2="285" y2="39"/><line x1="320" y1="60" x2="285" y2="105"/><line x1="320" y1="70" x2="285" y2="175"/></g>
+<text x="230" y="212" fill="#c4b5fd" text-anchor="middle" font-size="10">Shared (conformed) dimensions between MULTIPLE facts</text></g></svg>`;
+
+function buildDiagram(key){
+  switch(key){
+  case "dw-flow": return chainDg({title:"Interactive · The warehouse pipeline",nodes:[
+    {label:"🗂️ Sources",sub:"Sales · HR · Finance · CRM · Web",detail:"<b>Heterogeneous sources</b> — different formats, names, units. This scatter is exactly WHY a warehouse exists."},
+    {label:"🔧 ETL",sub:"Extract → Transform → Load",detail:"Data is <b>extracted</b>, <b>cleaned/integrated</b> in staging, then <b>loaded</b>. 60–80% of project effort lives here."},
+    {label:"🏭 DATA WAREHOUSE",sub:"single source of truth",hot:true,detail:"<b>Subject-oriented, Integrated, Time-variant, Non-volatile</b> (SITN). Historical, read-optimized, denormalized."},
+    {label:"📊 BI Tools",sub:"Reports · Dashboards · OLAP · Mining",detail:"Power BI, Tableau, OLAP cubes and mining algorithms all <b>read from the DW</b> — never from scattered OLTP systems."},
+    {label:"🧠 Decisions",sub:"evidence, not guesses",detail:"Faster, evidence-based decisions: forecasting, KPIs, segmentation, competitive advantage."}]});
+  case "storage-family": return selectorDg({title:"Interactive · DW vs Mart vs ODS vs Lake vs Lakehouse",options:[
+    {label:"🏭 Warehouse",panel:ms([["Scope","Whole organization"],["Data","Integrated, historical, curated"],["Schema","Schema-on-WRITE (ETL)"],["Updates","Non-volatile — read + append"],["Users","Analysts, managers"],["Examples","Teradata, Redshift, Snowflake"]])},
+    {label:"🏪 Data Mart",panel:ms([["Scope","ONE department/subject"],["Data","Subset of the DW (or sources)"],["Build","Faster, cheaper"],["Types","Dependent / Independent / Hybrid"],["Risk","Independent marts → data silos"],["Users","One team (Sales, Finance…)"]])},
+    {label:"⚡ ODS",panel:ms([["Scope","Current, near real-time"],["Data","Hours/days — NOT long history"],["Updates","CAN be updated (unlike DW!)"],["Role","Operational reporting + staging"],["Example","Call center sees latest transactions"],["Trap","ODS ≠ DW: volatility + time span"]])},
+    {label:"🌊 Data Lake",panel:ms([["Data","RAW, native format — any type"],["Schema","Schema-on-READ (ELT)"],["Storage","Cheap: HDFS, S3, ADLS"],["Users","Data scientists, ML"],["Risk","Becomes a “data swamp” ungoverned"],["Flexibility","Maximum"]])},
+    {label:"🏠 Lakehouse",panel:ms([["Idea","Lake storage + warehouse features"],["Adds","ACID transactions, structure, performance"],["One platform","BI + analytics + AI/ML"],["Examples","Databricks Delta Lake, Iceberg, Hudi"],["Benefit","No duplicate lake+DW systems"],["Era","2020s modern architecture"]])}]});
+  case "tiers": return selectorDg({title:"Interactive · Architecture tiers (click through)",options:[
+    {label:"1️⃣ Single-tier",panel:ms([["Design","Virtual layer over operational data"],["Goal","Minimize storage / redundancy"],["Separation","NONE — OLTP & OLAP mixed"],["Reality","Rarely used in practice"],["Verdict","Poor performance, no history"]])},
+    {label:"2️⃣ Two-tier",panel:ms([["Tier 1","Sources + staging + warehouse"],["Tier 2","Users/tools connect directly"],["Gain","Separates analytical data"],["Problem","Scalability & connectivity with many users"],["Fit","Small organizations"]])},
+    {label:"3️⃣ Three-tier ⭐",panel:`<div class="chain v">
+      <button class="cnode">TOP TIER<small>Front-end: query, reports, analysis, mining, dashboards</small></button><span class="carrow">↑</span>
+      <button class="cnode hot">MIDDLE TIER<small>OLAP server — ROLAP (relational) / MOLAP (cubes) / HOLAP (hybrid)</small></button><span class="carrow">↑</span>
+      <button class="cnode">BOTTOM TIER<small>DW database server + data marts + metadata; loaded via ETL</small></button></div>
+      <div class="dg-note">⭐ The enterprise standard — draw THIS in the exam. Bottom = storage, Middle = OLAP, Top = tools.</div>`}]});
+  case "etl": return chainDg({title:"Interactive · ETL pipeline — click each phase",nodes:[
+    {label:"📤 EXTRACT",sub:"read from sources",detail:"<b>Full</b> (everything) · <b>Incremental</b> (new/changed via timestamps/flags) · <b>CDC</b> (inserts/updates/deletes as they happen, via logs/triggers). Logical: full/incremental · Physical: online/offline."},
+    {label:"🧺 STAGING",sub:"temporary workspace",detail:"Temporary area between sources and DW. <b>Not accessible to end users.</b> Cleaning + transformation happen here, off the source systems."},
+    {label:"🔄 TRANSFORM",sub:"the complex step",hot:true,detail:"Clean · Filter · Validate · Standardize · Normalize · Aggregate · Dedupe · Format · Integrate · Enrich (+derive, split/merge, sort, joins, surrogate keys, pivot)."},
+    {label:"📥 LOAD",sub:"into fact & dim tables",detail:"<b>Initial / Full / Incremental / Batch / Real-time.</b> Strategies: append, update, upsert, refresh. ⚠️ <b>Dimensions load BEFORE facts</b> (foreign keys must exist)."}],
+    note:"ETL = 60–80% of DW project effort. ELT flips it: load raw FIRST, transform inside the cloud target."});
+  case "schemas": return selectorDg({title:"Interactive · Star vs Snowflake vs Constellation",options:[
+    {label:"⭐ Star",panel:SVG_STAR+ms([["Dimensions","Denormalized, single level"],["Joins","Fewer → faster queries"],["Redundancy","Higher"],["Best for","BI/reporting speed & simplicity"]])},
+    {label:"❄️ Snowflake",panel:SVG_SNOW+ms([["Dimensions","Normalized (up to 3NF) sub-tables"],["Joins","More → slower queries"],["Storage","Less redundancy, saves space"],["Best for","Large dimensions, storage concern"]])},
+    {label:"🌌 Constellation",panel:SVG_GAL+ms([["Facts","MULTIPLE fact tables"],["Sharing","Common conformed dimensions"],["Use","Complex multi-process warehouses"],["Complexity","Highest, most flexible"]])}]});
+  case "facts-dims": return selectorDg({title:"Interactive · Fact vs Dimension anatomy + SCD types",options:[
+    {label:"🔢 Fact table",panel:ms([["Shape","NARROW columns, BILLIONS of rows"],["Contains","Numeric measures + foreign keys"],["Defined by","Its GRAIN (level of detail)"],["Key","Composite of foreign keys"],["Types","Transaction · Periodic snapshot · Accumulating snapshot · Factless"],["Measures","Additive · Semi-additive (not time) · Non-additive"]])},
+    {label:"🏷️ Dimension table",panel:ms([["Shape","WIDE (many columns), fewer rows"],["Contains","Descriptive attributes + hierarchies"],["Key","Surrogate key (artificial)"],["Design","Denormalized in star schema"],["Special","Conformed · Junk · Degenerate · Role-playing · Mini"],["Changes","Slowly → SCD handling"]])},
+    {label:"🕰️ SCD 0 · freeze",panel:ms([["Rule","Attribute NEVER changes"],["History","Original value preserved forever"],["Example","Original signup date"]])},
+    {label:"✏️ SCD 1 · overwrite",panel:ms([["Rule","Overwrite the old value"],["History","NONE — old value lost"],["Use","Fixing errors, unimportant changes"]])},
+    {label:"➕ SCD 2 · new row",panel:ms([["Rule","Add a NEW ROW per change"],["History","FULL — versioning / effective dates"],["Use","Customer address history (the classic answer)"]])},
+    {label:"📑 SCD 3 · new column",panel:ms([["Rule","Add a NEW COLUMN for previous value"],["History","LIMITED — current + previous only"],["Use","“Current region / previous region”"]])}]});
+  case "oltp-olap": return selectorDg({title:"Interactive · Flip the workload",options:[
+    {label:"🏧 OLTP — run the business",panel:ms([["Job","Day-to-day transactions"],["Data","Current, detailed, volatile"],["Schema","Normalized (3NF)"],["Ops","INSERT / UPDATE / DELETE"],["Users","Clerks, cashiers — MANY concurrent"],["Speed","Milliseconds · MB–GB"],["Examples","ATM, POS billing, MySQL/Oracle"]])},
+    {label:"📈 OLAP — analyze the business",panel:ms([["Job","Analysis & decision support"],["Data","Historical, summarized, integrated"],["Schema","Denormalized star/snowflake"],["Ops","Mostly complex READS"],["Users","Managers, analysts — fewer"],["Speed","Seconds–minutes · GB–PB"],["Examples","Trend analysis, Snowflake, SSAS"]])}],
+    note:"Every row of the original 2.10 comparison table follows from this one flip: transactions vs analysis."});
+  case "kdd": return chainDg({title:"Interactive · KDD pipeline — mining is ONE step",nodes:[
+    {label:"1 🧹 Cleaning",detail:"Remove noise and inconsistencies."},
+    {label:"2 🔗 Integration",detail:"Combine multiple sources."},
+    {label:"3 🎯 Selection",detail:"Choose the relevant data."},
+    {label:"4 🔄 Transformation",detail:"Convert into suitable forms."},
+    {label:"5 ⛏️ DATA MINING",hot:true,detail:"<b>Apply algorithms to extract patterns — THIS step alone is “data mining”.</b> KDD ⊃ Data Mining."},
+    {label:"6 ✅ Evaluation",detail:"Identify truly interesting patterns."},
+    {label:"7 📊 Presentation",detail:"Visualize and report the knowledge."}],
+    note:"Raw Data → Target Data → Clean Data → Transformed Data → Patterns → KNOWLEDGE."});
+  case "preprocess": return chainDg({layout:"v",title:"Interactive · Preprocessing workflow (60–80% of effort)",nodes:[
+    {label:"1 🧹 CLEANING",sub:"missing · noise · outliers · duplicates",detail:"Missing: delete / constant / mean-mode-median / predict. Noise: binning, regression, clustering. Outliers: <b>Z-score, IQR (1.5×IQR rule)</b>."},
+    {label:"2 🔗 INTEGRATION",sub:"merge sources, kill redundancy",detail:"Schema integration + entity identification (“Bill Clinton” = “William Clinton”). Redundancy: <b>correlation (numeric), chi-square (categorical)</b>."},
+    {label:"3 🔄 TRANSFORMATION",sub:"normalize · aggregate · encode",detail:"<b>Min-Max (v−min)/(max−min)</b> → [0,1] · <b>Z-score (v−μ)/σ</b> · decimal scaling v/10^j. Generalization, attribute construction, one-hot encoding."},
+    {label:"4 📉 REDUCTION",sub:"smaller but equivalent",detail:"PCA / wavelets (dimensionality), feature selection, numerosity reduction (sampling, histograms), compression. Fights the <b>curse of dimensionality</b>."},
+    {label:"5 🪣 DISCRETIZATION",sub:"continuous → categories",detail:"Binning: equal-WIDTH vs equal-FREQUENCY. Histograms. Concept hierarchies: age 25 → “young”."}],
+    note:"GIGO: Garbage In, Garbage Out — quality of results = quality of data."});
+  case "clf-process": return chainDg({title:"Interactive · Classification = two steps",nodes:[
+    {label:"🎓 STEP 1 · Model construction",sub:"learning",detail:"<b>Labeled training data (70–80%)</b> → classification algorithm → model (rules / tree / formula). The algorithm learns the input→label mapping."},
+    {label:"🚀 STEP 2 · Model usage",sub:"classification",detail:"<b>Test data (20–30%, UNSEEN)</b> → estimate accuracy. New data → predicted class. Separate test set proves <b>generalization</b>, not memorization."}],
+    note:"Supervised = trained on input–output pairs. Output is a DISCRETE class label (regression outputs numbers)."});
+  case "kmeans": return buildKmeans();
+  case "basket": return buildBasket();
+  case "cmatrix": return buildCmatrix();
+  case "axis-trick": return buildAxisTrick();
+  case "chart-picker": return buildChartPicker();
+  case "dash-layout": return buildDashLayout();
+  case "journey": return chainDg({layout:"grid",title:"Interactive · The 10-stage BI journey (closed loop)",nodes:[
+    {label:"1 🏧 OLTP",sub:"data is born",detail:"POS/ERP/CRM record transactions. <b>MySQL, PostgreSQL, Oracle, SQL Server, MongoDB, SAP, Salesforce.</b> ShopEasy: the Rs. 80,000 laptop sale becomes a row."},
+    {label:"2 🚚 INGEST",sub:"ETL / ELT",detail:"Move data centrally. <b>Informatica, Talend, SSIS, Power Query, NiFi, ADF, Fivetran, Kafka.</b> ShopEasy: nightly 2 AM copy to staging."},
+    {label:"3 🧹 CLEAN",sub:"prep & quality",detail:"Fix duplicates/formats. <b>OpenRefine, Power Query, Tableau Prep, Alteryx, pandas.</b> ShopEasy: “Biratngr” → “Biratnagar”."},
+    {label:"4 🏭 STORE",sub:"DW / lake / lakehouse",detail:"<b>Snowflake, BigQuery, Redshift, Synapse, Teradata, S3, Databricks.</b> ShopEasy: Sales fact + Date/Product/Branch dimensions."},
+    {label:"5 🧊 MODEL",sub:"OLAP / semantic",detail:"Facts, dimensions, hierarchies, cubes. <b>SSAS, Essbase, Kylin, Power BI model (VertiPaq), LookML, dbt.</b> ShopEasy: Time×Product×Branch cube."},
+    {label:"6 🧮 ANALYZE",sub:"calc & ML",detail:"<b>SQL, Excel, DAX, Tableau calcs, Python, R, SAS, WEKA, RapidMiner.</b> 4 analytics: descriptive / diagnostic / predictive / prescriptive."},
+    {label:"6b 📊 VISUALIZE",sub:"make · view · describe",hot:true,detail:"THREE jobs: <b>MAKE</b> (Power BI, Tableau, Matplotlib) · <b>VIEW</b> (Service, Mobile, Teams, PDF) · <b>DESCRIBE</b> (Smart Narrative, Copilot, Explain Data, Q&A, NLG)."},
+    {label:"7 📬 DELIVER",sub:"share & distribute",detail:"<b>Power BI Service, Tableau Cloud, subscriptions, Teams/Slack, embedding, RLS.</b> Right people, right time."},
+    {label:"8 🧠 DECIDE",sub:"humans choose",detail:"What-if & planning: <b>Excel Solver/Scenarios, Power BI What-If, Anaplan, scorecards.</b> ShopEasy: manager picks 10% discount + bundle."},
+    {label:"9 ⚡ ACT",sub:"execute",detail:"<b>Power Automate, Power Apps, Zapier, UiPath, ERP/POS updates, alerts.</b> ShopEasy: discount pushed to POS, manager emailed."},
+    {label:"10 🔁 MONITOR",sub:"feedback loop",detail:"<b>Grafana, Power BI alerts, A/B tests, before-vs-after dashboards.</b> ShopEasy: +12% recovery; new sales flow back to OLTP → loop restarts."}],
+    note:"Closed-loop BI: monitoring feeds new data back to stage 1. “Which tool at which step?” = this map."});
+  case "tableau-ui": return buildTableauUI();
+  case "pills": return selectorDg({title:"Interactive · Blue vs Green pills",options:[
+    {label:"🔵 Discrete (BLUE)",panel:ms([["Meaning","Distinct, individual values"],["Creates","HEADERS / labels"],["Example","Region: East | West | North"],["Date as discrete","Separate month labels: Jan | Feb | Mar"],["Memory aid","B = Box/header"]])},
+    {label:"🟢 Continuous (GREEN)",panel:ms([["Meaning","Unbroken range"],["Creates","AXES"],["Example","Sales 0 → 100,000"],["Date as continuous","One smooth timeline"],["Memory aid","G = Graph axis"]])}],
+    note:"Dimensions ≠ blue automatically! DATE can be either — the pill color tells you headers vs axes."});
+  case "pbi-flow": return chainDg({title:"Interactive · Power BI architecture flow",nodes:[
+    {label:"🗂️ Sources",sub:"Excel · SQL · Web · Cloud",detail:"Hundreds of connectors. Modes: <b>Import</b> (copy into model), <b>DirectQuery</b> (live SQL), <b>Live Connection</b> (published model/SSAS), Composite."},
+    {label:"🧹 Power Query",sub:"ETL · M language",detail:"Clean/transform with GUI; every action recorded in <b>Applied Steps</b> (M code) and re-run on refresh. Merge = join (columns), Append = union (rows)."},
+    {label:"🧊 Data Model",sub:"VertiPaq engine",detail:"Tables + relationships in the <b>VertiPaq in-memory columnar engine</b>. Star schema recommended; 1:* dimension→fact, single cross-filter direction."},
+    {label:"🧮 DAX",sub:"measures & columns",hot:true,detail:"<b>Measures</b> = filter context, query-time, dynamic. <b>Calculated columns</b> = row context, refresh-time, stored. <b>CALCULATE</b> = modified filter context + context transition."},
+    {label:"📊 Visuals",sub:"report canvas",detail:"Report view builds multi-page interactive reports (.pbix). Drill-down within hierarchies; drill-through to detail pages."},
+    {label:"☁️ Service",sub:"publish · share · refresh",detail:"Cloud SaaS: workspaces, apps, <b>dashboards (tiles, Service-only)</b>, scheduled refresh (Pro 8/day, Premium 48/day), alerts, RLS, gateway for on-prem."}]});
+  case "merge-append": return selectorDg({title:"Interactive · Merge vs Append (Power Query)",options:[
+    {label:"🔗 MERGE = join",panel:`<div class="mini-stats">
+      <div class="ms"><b>Direction</b>HORIZONTAL — adds COLUMNS</div>
+      <div class="ms"><b>How</b>Match rows on key columns (Sales[ProductID] ↔ Product[ProductID])</div>
+      <div class="ms"><b>Join types</b>Left Outer · Inner · Right Outer · Full Outer · Left Anti · Right Anti</div>
+      <div class="ms"><b>ShopEasy</b>Product names/categories added onto each sale row</div></div>`},
+    {label:"📚 APPEND = union",panel:`<div class="mini-stats">
+      <div class="ms"><b>Direction</b>VERTICAL — adds ROWS</div>
+      <div class="ms"><b>How</b>Stack tables with matching columns</div>
+      <div class="ms"><b>Classic use</b>Jan.csv + Feb.csv + Mar.csv → one Sales table</div>
+      <div class="ms"><b>Memory</b>Merge = Marriage (side by side) · Append = add to the pile</div></div>`}]});
+  case "col-measure": return buildColMeasure();
+  case "report-dashboard": return selectorDg({title:"Interactive · Report vs Dashboard (Power BI)",options:[
+    {label:"📄 Report",panel:ms([["Pages","MULTIPLE pages"],["Created in","Desktop OR Service"],["Data","ONE dataset (semantic model)"],["Interactivity","HIGH — slicers, filters, drill"],["Purpose","Detailed exploration & analysis"],["Alerts","No"],["File",".pbix"]])},
+    {label:"📌 Dashboard",panel:ms([["Pages","SINGLE canvas"],["Created in","SERVICE ONLY ⚠️"],["Data","Tiles pinned from MANY reports/datasets"],["Interactivity","Limited — click tile → open report"],["Purpose","Monitoring at a glance"],["Alerts","YES — on card/gauge/KPI tiles"],["Extras","Q&A box, Pin live page"]])}],
+    note:"Exam trap: “Where do you create a dashboard?” → Power BI Service only, never Desktop."});
+  case "olap-ops": return buildOlapOps();
+  case "olap-types": return selectorDg({title:"Interactive · MOLAP / ROLAP / HOLAP / DOLAP",options:[
+    {label:"🧊 MOLAP",panel:ms([["Storage","Proprietary multidimensional CUBE"],["Speed","FASTEST (pre-aggregated)"],["Volume","Limited (cube explosion)"],["Latency","Cube must be processed/refreshed"],["Examples","SSAS Multidimensional, Essbase, TM1"],["Trade","Extra storage copy for speed"]])},
+    {label:"🗄️ ROLAP",panel:ms([["Storage","RELATIONAL tables (star/snowflake)"],["Speed","Slowest — SQL generated at run time"],["Volume","VERY LARGE — scalable"],["Latency","Near real-time, no duplication"],["Examples","MicroStrategy, Mondrian, DirectQuery-like"],["Trade","Scale over speed"]])},
+    {label:"🔀 HOLAP",panel:ms([["Storage","Aggregates in CUBE + detail in RDBMS"],["Speed","Fast summaries, slower detail"],["Volume","Large"],["Complexity","HIGH — two systems"],["Examples","SSAS HOLAP, Oracle OLAP, SAP BW"],["Trade","Balance of both"]])},
+    {label:"💻 DOLAP",panel:ms([["Storage","LOCAL file on the desktop (.cub)"],["Speed","Fast for small data"],["Volume","Very small"],["Mode","Offline, personal, portable"],["Examples","Excel offline cubes, Power Pivot local"],["Trade","Stale data, limited sharing"]])}]});
+  }
+  return null;
+}
+
+/* ---- custom interactive diagrams ---- */
+function buildKmeans(){
+  const g=el(`<div class="dg"><div class="dg-title">🔧 Interactive · K-Means on the notes' own example {2, 4, 10, 12, 3, 11}</div></div>`);
+  const pts=[2,4,10,12,3,11];
+  const steps=[
+    {c:[2,12],assign:null,text:"<b>Step 0 — Initialize:</b> k=2, random centroids at <b>2</b> and <b>12</b> (stars). Points are unassigned."},
+    {c:[2,12],assign:[0,0,1,1,0,1],text:"<b>Step 1 — Assign:</b> each point joins its nearest centroid → A={2,4,3} (blue), B={10,12,11} (orange)."},
+    {c:[3,11],assign:[0,0,1,1,0,1],text:"<b>Step 2 — Recompute:</b> centroid A = mean(2,4,3) = <b>3</b>; centroid B = mean(10,12,11) = <b>11</b>. Stars move."},
+    {c:[3,11],assign:[0,0,1,1,0,1],text:"<b>Step 3 — Reassign:</b> nothing changes → <b>CONVERGED ✅</b>. (Real k-means repeats assign→recompute until stable.)"}];
+  let si=0;
+  const svgWrap=el(`<div></div>`), txt=el(`<div class="dg-detail"></div>`), ctr=el(`<div></div>`);
+  const prev=el(`<button class="dg-btn ghost">← Back</button>`), next=el(`<button class="dg-btn">Next step →</button>`), reset=el(`<button class="dg-btn ghost">↺ Restart</button>`);
+  function draw(){
+    const st=steps[si], X=v=>40+v*36;
+    let s=`<svg viewBox="0 0 560 130" width="560"><line x1="30" y1="80" x2="530" y2="80" stroke="#3b4a8f" stroke-width="2"/>`;
+    for(let v=0;v<=14;v+=2) s+=`<line x1="${X(v)}" y1="76" x2="${X(v)}" y2="84" stroke="#3b4a8f"/><text x="${X(v)}" y="102" fill="#6b76a8" font-size="10" text-anchor="middle">${v}</text>`;
+    pts.forEach((p,i)=>{
+      const col=st.assign? (st.assign[i]===0?"#38bdf8":"#fb923c") : "#6b76a8";
+      s+=`<circle cx="${X(p)}" cy="80" r="9" fill="${col}" stroke="#0b1020" stroke-width="2"/><text x="${X(p)}" y="62" fill="${col}" font-size="11" font-weight="800" text-anchor="middle">${p}</text>`;
+    });
+    st.c.forEach((c,i)=>{
+      const col=i===0?"#38bdf8":"#fb923c";
+      s+=`<path d="M ${X(c)} 22 l 5 10 11 1 -8 8 2 11 -10 -5 -10 5 2 -11 -8 -8 11 -1 z" fill="${col}" stroke="#0b1020"/><text x="${X(c)}" y="16" fill="${col}" font-size="10" font-weight="800" text-anchor="middle">c${i+1}=${c}</text>`;
+    });
+    if(si===3) s+=`<text x="470" y="35" fill="#8fd6a8" font-size="13" font-weight="900">CONVERGED ✅</text>`;
+    s+=`</svg>`;
+    svgWrap.innerHTML=s; txt.innerHTML=st.text;
+    prev.disabled=si===0; next.disabled=si===steps.length-1;
+  }
+  prev.addEventListener("click",()=>{si--;draw();}); next.addEventListener("click",()=>{si++;draw();}); reset.addEventListener("click",()=>{si=0;draw();});
+  ctr.appendChild(prev); ctr.appendChild(next); ctr.appendChild(reset);
+  g.appendChild(svgWrap); g.appendChild(txt); g.appendChild(ctr);
+  g.appendChild(el(`<div class="dg-note">Weaknesses to remember: must pick k · outlier-sensitive · random init matters · spherical clusters.</div>`));
+  draw(); return g;
+}
+function buildBasket(){
+  const g=el(`<div class="dg"><div class="dg-title">🔧 Interactive · Market basket — the notes' 5 transactions, live formulas</div></div>`);
+  const TX=[["Bread","Milk"],["Bread","Butter","Milk"],["Bread","Butter"],["Milk","Butter"],["Bread","Milk","Butter"]];
+  const on=[true,true,true,true,true];
+  const rows=el(`<div></div>`), out=el(`<div></div>`);
+  TX.forEach((t,i)=>{
+    const r=el(`<label class="tx-row"><input type="checkbox" checked><b>T${i+1}:</b> ${t.join(", ")}</label>`);
+    r.querySelector("input").addEventListener("change",e=>{on[i]=e.target.checked; r.classList.toggle("off",!on[i]); calc();});
+    rows.appendChild(r);
+  });
+  function calc(){
+    const act=TX.filter((_,i)=>on[i]), N=act.length||1;
+    const has=(t,...items)=>items.every(x=>t.includes(x));
+    const nAB=act.filter(t=>has(t,"Bread","Butter")).length;
+    const nA=act.filter(t=>has(t,"Bread")).length;
+    const nB=act.filter(t=>has(t,"Butter")).length;
+    const sup=nAB/N, conf=nA?sup/(nA/N):0, lift=nB?conf/(nB/N):0;
+    const verdict=lift>1?["#8fd6a8","#12291b","Lift > 1 → positive association ✅"]:lift===1?["#ffd166","#2a2313","Lift = 1 → independent"]:["#fca5a5","#3a1d1d","Lift < 1 → no real association (substitutes)"];
+    out.innerHTML=`
+      <div class="formula-line">Support(Bread⇒Butter) = ${nAB}/${N} = <b>${sup.toFixed(2)}</b></div>
+      <div class="formula-line">Confidence = Support(B∪Bu)/Support(B) = ${sup.toFixed(2)} / ${(nA/N).toFixed(2)} = <b>${nA?conf.toFixed(2):"—"}</b></div>
+      <div class="formula-line">Lift = Confidence / Support(Butter) = ${nA?conf.toFixed(2):"—"} / ${(nB/N).toFixed(2)} = <b>${nB&&nA?lift.toFixed(2):"—"}</b></div>
+      <span class="verdict" style="color:${verdict[0]};background:${verdict[1]};border:1px solid ${verdict[0]}">${verdict[2]}</span>
+      <div class="dg-note">All 5 checked = the notes' worked example: <b>0.60 / 0.75 / 0.94</b> — high confidence, yet lift &lt; 1!</div>`;
+  }
+  g.appendChild(rows); g.appendChild(out); calc(); return g;
+}
+function buildCmatrix(){
+  const g=el(`<div class="dg"><div class="dg-title">🔧 Interactive · Confusion matrix — TP=40, FN=10, FP=5, TN=45 (the notes' example)</div></div>`);
+  const cells=[
+    {k:"TP",v:40,bg:"#12291b",fg:"#8fd6a8",t:"TRUE POSITIVE",d:"<b>TP = 40.</b> Correctly predicted positive (predicted spam, IS spam). Used by Accuracy, Precision, Recall, F1."},
+    {k:"FN",v:10,bg:"#3a1d1d",fg:"#fca5a5",t:"FALSE NEGATIVE",d:"<b>FN = 10 — Type II error.</b> Missed positive (spam slipped through). Hurts <b>RECALL = TP/(TP+FN)</b>. Costly when missing disease/fraud."},
+    {k:"FP",v:5,bg:"#3a2a12",fg:"#ffd166",t:"FALSE POSITIVE",d:"<b>FP = 5 — Type I error.</b> Wrongly predicted positive (normal email marked spam). Hurts <b>PRECISION = TP/(TP+FP)</b>."},
+    {k:"TN",v:45,bg:"#12291b",fg:"#8fd6a8",t:"TRUE NEGATIVE",d:"<b>TN = 45.</b> Correctly predicted negative. Used by Accuracy and Specificity = TN/(TN+FP) = 0.90."}];
+  const grid=el(`<div class="cm-grid">
+    <div class="cm-head"></div><div class="cm-head">PREDICTED +</div><div class="cm-head">PREDICTED −</div>
+    <div class="cm-head">ACTUAL +</div></div>`);
+  const detail=el(`<div class="dg-detail">👆 Click a cell — see its meaning, error type, and which metric it feeds.</div>`);
+  const order=[0,1,2,3];
+  // layout: row1 TP FN ; row2 FP TN  → insert heads appropriately
+  const cEls=cells.map((c,i)=>{
+    const b=el(`<div class="cm-cell" style="background:${c.bg};color:${c.fg}">${c.k} = ${c.v}<small>${c.t}</small></div>`);
+    b.addEventListener("click",()=>{ grid.querySelectorAll(".cm-cell").forEach(x=>x.classList.remove("on")); b.classList.add("on"); detail.innerHTML=c.d; });
+    return b;
+  });
+  grid.appendChild(cEls[0]); grid.appendChild(cEls[1]);
+  grid.appendChild(el(`<div class="cm-head">ACTUAL −</div>`));
+  grid.appendChild(cEls[2]); grid.appendChild(cEls[3]);
+  const metrics=el(`<div class="mini-stats" style="margin-top:11px">
+    <div class="ms"><b>Accuracy</b>(40+45)/100 = <span class="kpi-num" style="font-size:16px">0.85</span></div>
+    <div class="ms"><b>Precision</b>40/(40+5) = <span class="kpi-num" style="font-size:16px">0.89</span></div>
+    <div class="ms"><b>Recall</b>40/(40+10) = <span class="kpi-num" style="font-size:16px">0.80</span></div>
+    <div class="ms"><b>F1</b>2PR/(P+R) ≈ <span class="kpi-num" style="font-size:16px">0.84</span></div></div>`);
+  g.appendChild(grid); g.appendChild(detail); g.appendChild(metrics);
+  g.appendChild(el(`<div class="dg-note">Precision = exactness (of predicted +) · Recall = completeness (of actual +) · F1 = harmonic balance · Accuracy lies on imbalanced data.</div>`));
+  return g;
+}
+function buildAxisTrick(){
+  const g=el(`<div class="dg"><div class="dg-title">🔧 Interactive · Why bars must start at zero (lie factor)</div></div>`);
+  const data=[95,100,103,98], labels=["Q1","Q2","Q3","Q4"];
+  let trunc=false;
+  const wrap=el(`<div></div>`), ctr=el(`<div></div>`);
+  const btn=el(`<button class="dg-btn">😈 Truncate axis at 90</button>`);
+  const cap=el(`<div class="dg-detail"></div>`);
+  function draw(){
+    const base=trunc?90:0, max=110;
+    let s=`<svg viewBox="0 0 460 210" width="460"><line x1="50" y1="170" x2="430" y2="170" stroke="#3b4a8f" stroke-width="2"/>`;
+    [base,Math.round((base+max)/2),max].forEach(v=>{
+      const y=170-(v-base)/(max-base)*140;
+      s+=`<text x="42" y="${y+4}" fill="#6b76a8" font-size="10" text-anchor="end">${v}</text><line x1="46" y1="${y}" x2="430" y2="${y}" stroke="#26305c" stroke-dasharray="3 4"/>`;
+    });
+    data.forEach((v,i)=>{
+      const h=(v-base)/(max-base)*140, x=80+i*90;
+      s+=`<rect x="${x}" y="${170-h}" width="52" height="${h}" rx="4" fill="${trunc?"#ef4444":"#22c55e"}" opacity=".85"/>
+           <text x="${x+26}" y="${165-h}" fill="#e8ecff" font-size="11" font-weight="800" text-anchor="middle">${v}</text>
+           <text x="${x+26}" y="188" fill="#9aa5d1" font-size="11" text-anchor="middle">${labels[i]}</text>`;
+    });
+    s+=`</svg>`;
+    wrap.innerHTML=s;
+    cap.innerHTML=trunc
+      ?"😈 <b>Same data, axis starts at 90:</b> Q3 looks ~3× taller than Q1 — a visual LIE. Lie factor = shown effect ÷ real effect ≫ 1. This is the #1 misleading-visual trick in the exam."
+      :"🙂 <b>Honest axis (starts at 0):</b> 95 vs 103 looks like what it is — a tiny difference. Lie factor ≈ 1. Tufte approves.";
+    btn.textContent=trunc?"🙂 Back to honest axis (0)":"😈 Truncate axis at 90";
+  }
+  btn.addEventListener("click",()=>{trunc=!trunc;draw();});
+  ctr.appendChild(btn); g.appendChild(wrap); g.appendChild(cap); g.appendChild(ctr); draw(); return g;
+}
+function buildChartPicker(){
+  const g=el(`<div class="dg"><div class="dg-title">🔧 Interactive · “Which chart?” — pick the question, get the chart</div></div>`);
+  const minis={
+    bar:`<svg viewBox="0 0 120 70" width="120"><rect x="10" y="10" width="80" height="12" rx="3" fill="#38bdf8"/><rect x="10" y="28" width="55" height="12" rx="3" fill="#38bdf8"/><rect x="10" y="46" width="35" height="12" rx="3" fill="#38bdf8"/></svg>`,
+    line:`<svg viewBox="0 0 120 70" width="120"><polyline points="10,55 35,40 60,45 85,20 110,25" fill="none" stroke="#22c55e" stroke-width="3"/><g fill="#22c55e">${[["10","55"],["35","40"],["60","45"],["85","20"],["110","25"]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5"/>`).join("")}</g></svg>`,
+    hist:`<svg viewBox="0 0 120 70" width="120"><g fill="#a78bfa"><rect x="15" y="45" width="18" height="20"/><rect x="33" y="25" width="18" height="40"/><rect x="51" y="10" width="18" height="55"/><rect x="69" y="30" width="18" height="35"/><rect x="87" y="50" width="18" height="15"/></g></svg>`,
+    scatter:`<svg viewBox="0 0 120 70" width="120"><g fill="#f472b6">${[[20,50],[35,42],[45,45],[60,30],[75,25],[90,18],[55,38],[80,32]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4"/>`).join("")}</g><line x1="15" y1="55" x2="100" y2="15" stroke="#f472b6" stroke-dasharray="4 3" opacity=".6"/></svg>`,
+    pie:`<svg viewBox="0 0 120 70" width="120"><circle cx="60" cy="35" r="26" fill="#f59e0b"/><path d="M60 35 L60 9 A26 26 0 0 1 83 47 Z" fill="#ec4899"/><path d="M60 35 L83 47 A26 26 0 0 1 47 58 Z" fill="#38bdf8"/></svg>`,
+    map:`<svg viewBox="0 0 120 70" width="120"><g stroke="#0b1020" stroke-width="1.5"><rect x="15" y="10" width="30" height="24" fill="#1d4ed8"/><rect x="45" y="10" width="30" height="24" fill="#60a5fa"/><rect x="75" y="10" width="30" height="24" fill="#bfdbfe"/><rect x="15" y="34" width="30" height="24" fill="#93c5fd"/><rect x="45" y="34" width="30" height="24" fill="#3b82f6"/><rect x="75" y="34" width="30" height="24" fill="#dbeafe"/></g></svg>`,
+    tree:`<svg viewBox="0 0 120 70" width="120"><rect x="10" y="8" width="100" height="54" fill="#14532d" stroke="#0b1020"/><rect x="12" y="10" width="55" height="50" fill="#16a34a" stroke="#0b1020"/><rect x="69" y="10" width="39" height="28" fill="#4ade80" stroke="#0b1020"/><rect x="69" y="40" width="39" height="20" fill="#86efac" stroke="#0b1020"/><rect x="14" y="12" width="30" height="46" fill="#22c55e" stroke="#0b1020"/></svg>`};
+  const goals=[
+    {q:"Which is bigger?",a:"Bar / Column / Bullet",svg:"bar",d:"<b>Comparison.</b> Bar = horizontal (long labels, rankings). Column = vertical (few categories, discrete time). Bullet = value vs target (Stephen Few)."},
+    {q:"How has it changed?",a:"Line / Area / Sparkline",svg:"line",d:"<b>Trend over time.</b> Line = precise trends, many series. Area = magnitude/volume (stacked = parts of total). Sparkline = tiny word-sized trend (Tufte)."},
+    {q:"How is it spread out?",a:"Histogram / Box / Violin / Density",svg:"hist",d:"<b>Distribution.</b> Histogram = continuous bins, TOUCHING bars. Box = 5-number summary + outliers. Violin = box + mirrored density (shows multiple peaks)."},
+    {q:"Are they related?",a:"Scatter / Bubble / Heatmap",svg:"scatter",d:"<b>Relationship.</b> Scatter = 2 numeric vars + correlation. Bubble = 3rd var by AREA (4th by color). Heatmap = value as color intensity in a matrix."},
+    {q:"Parts of a whole?",a:"Pie / Donut / Stacked / Treemap",svg:"pie",d:"<b>Composition.</b> Pie = 2–5 slices summing to 100%. Donut = pie + center number. Stacked bar = composition across categories. Treemap = many categories, area-proportional."},
+    {q:"Where?",a:"Choropleth / Symbol / Geo heatmap",svg:"map",d:"<b>Geography.</b> Choropleth = regions shaded by NORMALIZED rates. Symbol map = sized pins at locations. Geo heatmap = smooth concentration overlay."},
+    {q:"What's the structure?",a:"Tree / Treemap / Sunburst",svg:"tree",d:"<b>Hierarchy.</b> Tree diagram = nodes & branches. Treemap = nested rectangles. Sunburst = concentric rings, root at center, arc size = value."}];
+  const seg=el(`<div class="seg"></div>`), panel=el(`<div class="dg-panel"></div>`);
+  goals.forEach((gl,i)=>{
+    const b=el(`<button${i===0?' class="on"':""}>${gl.q}</button>`);
+    b.addEventListener("click",()=>{
+      seg.querySelectorAll("button").forEach(x=>x.classList.remove("on")); b.classList.add("on");
+      panel.innerHTML=`<div class="dg-panel" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${minis[gl.svg]}<div style="flex:1;min-width:220px"><div class="kpi-num" style="font-size:16px">${gl.a}</div><div class="dg-detail" style="margin-top:6px">${gl.d}</div></div></div>`;
+    });
+    seg.appendChild(b);
+  });
+  panel.innerHTML=`<div class="dg-panel" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${minis.bar}<div style="flex:1;min-width:220px"><div class="kpi-num" style="font-size:16px">${goals[0].a}</div><div class="dg-detail" style="margin-top:6px">${goals[0].d}</div></div></div>`;
+  g.appendChild(seg); g.appendChild(panel); return g;
+}
+function buildDashLayout(){
+  const g=el(`<div class="dg"><div class="dg-title">🔧 Interactive · Dashboard layout — the eye lands top-left (Z/F pattern)</div></div>`);
+  const zones=[
+    {c:"wide",t:"TITLE + FILTERS (date, region)",d:"<b>Top strip:</b> context first — what is this, what period, what scope. Filters/slicers live here or in a side rail."},
+    {c:"",t:"KPI CARD 1",d:"<b>Top-left = most important number.</b> The eye starts here (Z/F reading pattern). Cards show ONE key figure + trend/variance."},
+    {c:"",t:"KPI CARD 2",d:"Summary KPIs across the top row — 3–5 cards max. Each: value, target comparison, sparkline."},
+    {c:"",t:"KPI CARD 3",d:"Consistent card design: same size, same layout, semantic color (green good / red bad / amber warning + icons for color-blind users)."},
+    {c:"",t:"KPI CARD 4",d:"Keep the whole dashboard on ONE screen — no scrolling for the headline story."},
+    {c:"half",t:"MAIN TREND (line)",d:"<b>Middle = the key visual.</b> The main trend chart gets the biggest canvas — it answers “how are we doing over time?”"},
+    {c:"half",t:"COMPOSITION (donut)",d:"Middle-right: supporting composition visual. 5–9 visuals TOTAL on the dashboard — more is clutter."},
+    {c:"half",t:"COMPARISON (bar)",d:"<b>Bottom = details.</b> Comparisons and breakdowns for those who look deeper."},
+    {c:"half",t:"MAP / TABLE",d:"Bottom-right: precise lookup values. Tables are for precision, charts are for pattern — both have a place."}];
+  const grid=el(`<div class="layout-grid"></div>`), detail=el(`<div class="dg-detail">👆 Click a zone — why it sits exactly there.</div>`);
+  zones.forEach(z=>{
+    const b=el(`<div class="lz ${z.c}">${z.t}</div>`);
+    b.addEventListener("click",()=>{ grid.querySelectorAll(".lz").forEach(x=>x.classList.remove("on")); b.classList.add("on"); detail.innerHTML=z.d; });
+    grid.appendChild(b);
+  });
+  g.appendChild(grid); g.appendChild(detail);
+  g.appendChild(el(`<div class="dg-note">Grid alignment · consistent spacing · group related items · whitespace is a design element.</div>`));
+  return g;
+}
+function buildTableauUI(){
+  const g=el(`<div class="dg"><div class="dg-title">🔧 Interactive · Tableau interface map — click a region</div></div>`);
+  const zones=[
+    {c:"wide",t:"MENU + TOOLBAR (Show Me!)",d:"<b>Show Me</b> suggests chart types from your fields. Toolbar: undo/redo, save, add data source, sort, fit, presentation mode."},
+    {c:"",t:"DATA PANE<br>Dimensions · Measures",d:"Fields to drag: <b>dimensions</b> (qualitative, usually blue) and <b>measures</b> (numeric, usually green), plus sets & parameters. <b>Analytics pane</b> lives here too: drag in trend lines, forecasts, clusters, box plots."},
+    {c:"",t:"COLUMNS SHELF → X<br>ROWS SHELF → Y<br>FILTERS · PAGES",d:"<b>Columns = X-axis, Rows = Y-axis.</b> Filters shelf restricts data. <b>Pages shelf</b> animates the view field-by-field (play sales month by month)."},
+    {c:"",t:"MARKS CARD<br>Color · Size · Label<br>Detail · Tooltip · Shape",d:"Controls <b>how marks look</b>: mark type (bar/line/circle/square/pie) + Color, Size, Label, Detail, Tooltip, Shape, Path/Angle. Pie = dimension on Color + measure on Angle."},
+    {c:"wide",t:"VIEW / CANVAS — the chart appears here",d:"The visualization builds live as you drop fields. Bottom tabs: Data Source | Sheet | Dashboard | Story."}];
+  const grid=el(`<div class="tui"></div>`), detail=el(`<div class="dg-detail">👆 Click a region of the interface.</div>`);
+  zones.forEach(z=>{
+    const b=el(`<div class="lz ${z.c}">${z.t}</div>`);
+    b.addEventListener("click",()=>{ grid.querySelectorAll(".lz").forEach(x=>x.classList.remove("on")); b.classList.add("on"); detail.innerHTML=z.d; });
+    grid.appendChild(b);
+  });
+  g.appendChild(grid); g.appendChild(detail); return g;
+}
+function buildColMeasure(){
+  const g=el(`<div class="dg"><div class="dg-title">🔧 Interactive · Calculated Column vs Measure — apply a slicer and watch</div></div>`);
+  let sliced=false;
+  const wrap=el(`<div class="mini-stats"></div>`), ctr=el(`<div></div>`), note=el(`<div class="dg-detail"></div>`);
+  const btn=el(`<button class="dg-btn">🔪 Apply slicer: Region = East</button>`);
+  function draw(){
+    wrap.innerHTML=`
+      <div class="ms"><b>Calculated column · Profit = Amount − Cost</b>Row 1: 500 · Row 2: 300 · Row 3: 900<br><span style="color:#8fd6a8;font-weight:800">UNCHANGED ${sliced?"🧊":"🧊"}</span> — stored per row at refresh; slicers can't touch it.</div>
+      <div class="ms"><b>Measure · Total Sales = SUM(Sales[Amount])</b><span class="kpi-num">${sliced?"Rs. 4,20,000":"Rs. 12,50,000"}</span><br><span style="color:#ffd166;font-weight:800">${sliced?"RECOMPUTED for East only ⚡":"all regions"}</span> — filter context at query time.</div>`;
+    note.innerHTML=sliced
+      ?"⚡ The <b>measure</b> re-aggregated instantly for Region=East (filter context). The <b>column</b> values are frozen in the model — computed row-by-row at refresh, stored, static."
+      :"Both show full-data values. Now apply the slicer and watch which one reacts…";
+    btn.textContent=sliced?"↺ Remove slicer (All regions)":"🔪 Apply slicer: Region = East";
+  }
+  btn.addEventListener("click",()=>{sliced=!sliced;draw();});
+  ctr.appendChild(btn); g.appendChild(wrap); g.appendChild(note); g.appendChild(ctr);
+  g.appendChild(el(`<div class="dg-note">Columns → slicers/axes/row attributes. Measures → totals, ratios, KPIs, YTD, %. CALCULATE performs context transition (row → filter).</div>`));
+  draw(); return g;
+}
+function buildOlapOps(){
+  const g=el(`<div class="dg"><div class="dg-title">🔧 Interactive · OLAP cube operations — slice, dice, drill, roll, pivot</div></div>`);
+  let mode="full", timeLevel="Month", swap=false;
+  const wrap=el(`<div></div>`), detail=el(`<div class="dg-detail">👆 Pick an operation — watch the cube change.</div>`);
+  const seg=el(`<div class="seg"></div>`);
+  const ops=[
+    {k:"full",l:"🧊 Full cube",d:"The full cube: <b>Time × Product × Branch</b>, every cell holds a measure (e.g., Laptop × Biratnagar × Q2 = Rs. 4.2M). Apex cuboid = grand total; base cuboid = finest detail."},
+    {k:"slice",l:"🍞 Slice (1 dim)",d:"<b>SLICE = ONE value on ONE dimension:</b> Time = Q1 → a 2D sub-cube (Product × Branch for Q1 only). One fewer dimension. Like cutting one piece of bread."},
+    {k:"dice",l:"🎲 Dice (2+ dims)",d:"<b>DICE = values on TWO OR MORE dimensions:</b> Time∈{Q1,Q2} AND Branch∈{KTM,PKR} AND Product∈{Laptop,Mobile} → a smaller sub-cube. Like cutting a small cube out of the loaf."},
+    {k:"rollup",l:"⬆️ Roll-up",d:"<b>ROLL-UP = climb the hierarchy → LESS detail:</b> Month → Quarter → Year (or remove a dimension entirely). Aggregation upward."},
+    {k:"drill",l:"⬇️ Drill-down",d:"<b>DRILL-DOWN = descend → MORE detail:</b> Year → Quarter → Month → Day. The reverse of roll-up."},
+    {k:"pivot",l:"🔄 Pivot (rotate)",d:"<b>PIVOT = rotate the axes</b> — swap Product and Branch to view the same numbers from a different perspective (rows ↔ columns)."}];
+  function draw(){
+    const tAxis=swap?"Branch":"Product", bAxis=swap?"Product":"Branch";
+    const gridN=mode==="rollup"?1:mode==="drill"?4:3;
+    let s=`<svg viewBox="0 0 480 260" width="480">
+      <g stroke="#5b6aa8" stroke-width="1.6" fill="none">
+      <path d="M120 70 L320 70 L380 120 L180 120 Z" fill="#1a2348"/>
+      <path d="M120 70 L180 120 L180 210 L120 160 Z" fill="#141b38"/>
+      <path d="M180 120 L380 120 L380 210 L180 210 Z" fill="#101736"/>`;
+    for(let i=1;i<gridN;i++){
+      const f=i/gridN;
+      s+=`<line x1="${120+200*f}" y1="70" x2="${180+200*f}" y2="120"/><line x1="${120+60*f}" y1="${70+50*f}" x2="${320+60*f}" y2="${70+50*f}"/>`;
+      s+=`<line x1="${180+200*f}" y1="120" x2="${180+200*f}" y2="210"/><line x1="180" y1="${120+90*f}" x2="380" y2="${120+90*f}"/>`;
+    }
+    s+=`</g>`;
+    if(mode==="slice") s+=`<path d="M120 70 L320 70 L380 120 L180 120 Z" fill="#f59e0b" opacity=".45" stroke="#ffd166" stroke-width="2"/><text x="250" y="55" fill="#ffd166" font-size="12" font-weight="900" text-anchor="middle">Time = Q1 (one plane)</text>`;
+    if(mode==="dice") s+=`<path d="M180 120 L280 120 L280 165 L180 165 Z" fill="#ec4899" opacity=".5" stroke="#f472b6" stroke-width="2"/><path d="M120 70 L220 70 L250 95 L150 95 Z" fill="#ec4899" opacity=".3"/><text x="250" y="55" fill="#f472b6" font-size="12" font-weight="900" text-anchor="middle">Q1–Q2 × KTM/PKR × Laptop/Mobile</text>`;
+    s+=`<text x="90" y="115" fill="#7dd3fc" font-size="12" font-weight="800" text-anchor="end">Time</text>
+      <text x="90" y="132" fill="#9aa5d1" font-size="10" text-anchor="end">(${timeLevel})</text>
+      <text x="250" y="240" fill="#7dd3fc" font-size="12" font-weight="800" text-anchor="middle">${tAxis}</text>
+      <text x="400" y="170" fill="#7dd3fc" font-size="12" font-weight="800">${bAxis}</text>
+      <text x="285" y="170" fill="#ffd166" font-size="11" font-weight="800" text-anchor="middle">cell = measure</text></svg>`;
+    wrap.innerHTML=s;
+  }
+  ops.forEach((op,i)=>{
+    const b=el(`<button${i===0?' class="on"':""}>${op.l}</button>`);
+    b.addEventListener("click",()=>{
+      seg.querySelectorAll("button").forEach(x=>x.classList.remove("on")); b.classList.add("on");
+      mode=op.k;
+      if(op.k==="rollup") timeLevel="Year"; else if(op.k==="drill") timeLevel="Day"; else timeLevel="Month";
+      swap=op.k==="pivot";
+      detail.innerHTML=op.d; draw();
+    });
+    seg.appendChild(b);
+  });
+  g.appendChild(seg); g.appendChild(wrap); g.appendChild(detail);
+  g.appendChild(el(`<div class="dg-note">Memory: Roll-UP = less detail · Drill-DOWN = more · Slice = 1 dimension · Dice = 2+ · Pivot = rotate.</div>`));
+  draw(); return g;
+}
+
+/* ---------------- recall drawer ---------------- */
+let drawerUnit="u2";
+function renderDrawer(){
+  const tabs=$("#drawerTabs"); tabs.innerHTML="";
+  UNITS.forEach(u=>{
+    const b=el(`<button${u.id===drawerUnit?' class="on"':""} style="--dacc:${u.acc}">${u.emoji} ${u.id.toUpperCase()}</button>`);
+    b.addEventListener("click",()=>{drawerUnit=u.id;renderDrawer();});
+    tabs.appendChild(b);
+  });
+  const u=UNITS.find(x=>x.id===drawerUnit);
+  const body=$("#drawerBody");
+  body.innerHTML=`<span class="aid-badge">ADDED AID — condensed triggers, not the original notes. The full original Quick Revision Sheets are sections in the mission list.</span>`;
+  body.style.setProperty("--dacc",u.acc);
+  (AIDS.recall[u.id]||[]).forEach(r=>body.appendChild(el(`<div class="recall-item" style="--dacc:${u.acc}">${miniMd(r)}</div>`)));
+  const qs=u.sections.find(s=>s.title==="Quick Revision Sheet");
+  if(qs){
+    const b=el(`<button class="dg-btn" style="width:100%">📜 Open the ORIGINAL ${esc(u.title)} Quick Revision Sheet</button>`);
+    b.addEventListener("click",()=>{ $("#drawer").classList.remove("open"); openSection(qs.id); });
+    body.appendChild(b);
+  }
+}
+$("#recallBtn").addEventListener("click",()=>{renderDrawer();$("#drawer").classList.add("open");});
+$("#drawerClose").addEventListener("click",()=>$("#drawer").classList.remove("open"));
+
+/* ---------------- exam time ---------------- */
+$("#countdown").addEventListener("click",e=>{
+  const pop=$("#examPop");
+  const d=new Date(state.exam);
+  const pad=n=>String(n).padStart(2,"0");
+  $("#examInput").value=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  pop.style.display="block";
+  pop.style.left=Math.min(e.clientX,window.innerWidth-320)+"px";
+  pop.style.top=(e.clientY+14)+"px";
+});
+$("#examSave").addEventListener("click",()=>{
+  const v=$("#examInput").value;
+  if(v){ state.exam=new Date(v).getTime(); persist(); tick(); updateProgress(); toast("⏰ Exam time updated — countdown recalibrated."); }
+  $("#examPop").style.display="none";
+});
+document.addEventListener("click",e=>{
+  if(!$("#examPop").contains(e.target) && e.target.id!=="countdown") $("#examPop").style.display="none";
+});
+
+/* ---------------- save / restore / reset ---------------- */
+$("#exportBtn").addEventListener("click",()=>{
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download="study-progress.json"; a.click();
+  toast("⬇ Progress saved to study-progress.json — keep it safe!");
+});
+$("#importBtn").addEventListener("click",()=>$("#importFile").click());
+$("#importFile").addEventListener("change",e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const rd=new FileReader();
+  rd.onload=()=>{
+    try{
+      const v=JSON.parse(rd.result);
+      if(!Array.isArray(v.done)) throw 0;
+      state=v; doneSet.clear(); state.done.forEach(x=>doneSet.add(x));
+      persist(); updateProgress();
+      const cur=currentSection(); openSection(cur?cur.id:ALL[0].id);
+      toast("⬆ Progress restored — welcome back, keep going!");
+    }catch(err){ toast("❌ That file isn't a valid progress save."); }
+  };
+  rd.readAsText(f);
+});
+$("#resetBtn").addEventListener("click",()=>{
+  if(!confirm("Reset ALL progress and start the mission from section 1?")) return;
+  state={done:[],exam:state.exam,streak:0,boxes:{},started:Date.now(),milestones:[]};
+  doneSet.clear(); persist(); updateProgress(); openSection(ALL[0].id);
+  toast("↺ Fresh start. Section 1 is waiting.");
+});
+$("#menuBtn").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
+document.addEventListener("keydown",e=>{
+  if(e.key==="n"||e.key==="N"){
+    const nb=$("#nextBtn"); if(nb) nb.click();
+  }
+});
+
+/* ---------------- boot ---------------- */
+updateProgress(); tick();
+const cur=currentSection();
+openSection(cur?cur.id:ALL[0].id);
+if(doneSet.size===0){
+  setTimeout(()=>toast(`🚨 Mission loaded: <b>${TOTAL} sections · ${TOTAL_WORDS.toLocaleString()} words · 4 units</b>. One rule: finish the chain. Section 1 is open — scroll it, mark it, move.`,true),600);
+}
+/*__LABS__*/
+</script>
+</body>
+</html>
+eString()} words · 4 units</b>. One rule: finish the chain. Section 1 is open — scroll it, mark it, move.`,true),600);
+}
+/*__LABS__*/
+</script>
+</body>
+</html>

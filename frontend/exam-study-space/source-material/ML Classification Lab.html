@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>ML Classification Lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fafaf7;--fg:#1d2330;--mut:#5d6677;--card:#fff;--bd:#d9dde5;--a:#2563eb;--b:#d9630a;--ok:#15803d;--bad:#dc2626;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151c;--fg:#e8ebf2;--mut:#9aa3b5;--card:#1b2030;--bd:#2f364a;--a:#6ea0ff;--b:#ffa04d;--ok:#4ade80;--bad:#f87171;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12151c;--fg:#e8ebf2;--mut:#9aa3b5;--card:#1b2030;--bd:#2f364a;--a:#6ea0ff;--b:#ffa04d;--ok:#4ade80;--bad:#f87171;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:.2em 0}h2{font-size:1.1rem;margin:1em 0 .3em}
+.sub,.hint{color:var(--mut);font-size:.92rem;margin:.2em 0 .8em}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+nav button,.attrs button{font:inherit;padding:7px 12px;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:8px;cursor:pointer}
+nav button[aria-selected="true"],.attrs button.on{background:var(--a);color:#fff;border-color:var(--a)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin:10px 0}
+.an{border-left:4px solid var(--b);padding:2px 10px;margin:8px 0;font-size:.95rem}
+canvas{width:100%;height:auto;max-width:520px;display:block;border-radius:8px;touch-action:none;background:var(--card)}
+input[type=range]{width:100%;max-width:420px}
+.out{font-weight:600}
+.bar{height:16px;background:var(--bd);border-radius:8px;overflow:hidden;margin:3px 0 8px}
+.bar i{display:block;height:100%}
+table{border-collapse:collapse;width:100%;font-size:.92rem;display:block;overflow-x:auto}
+td,th{border:1px solid var(--bd);padding:4px 8px;text-align:center}
+.attrs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.grid{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px;max-width:420px;text-align:center}
+.grid div{padding:8px;border-radius:6px;border:1px solid var(--bd)}
+.tp,.tn{background:color-mix(in srgb,var(--ok) 22%,transparent)}.fp,.fn{background:color-mix(in srgb,var(--bad) 22%,transparent)}
+.m{display:flex;justify-content:space-between;max-width:420px;border-bottom:1px solid var(--bd);padding:3px 0}
+label{display:block;margin:6px 0}
+</style></head><body><main>
+<h1>ML Classification Lab</h1>
+<p class="sub">Four ideas from Unit 3, made touchable. Pick a tab and play.</p>
+<nav role="tablist" id="tabs">
+<button role="tab" data-t="knn" aria-selected="true">KNN</button>
+<button role="tab" data-t="nb" aria-selected="false">Naive Bayes</button>
+<button role="tab" data-t="dt" aria-selected="false">Decision Tree</button>
+<button role="tab" data-t="cm" aria-selected="false">Confusion Matrix</button></nav>
+
+<section id="knn" class="card">
+<div class="an"><b>Analogy:</b> You move to a new street and ask your K nearest neighbours which party to join. The majority wins.</div>
+<canvas id="c1" width="500" height="500" aria-label="KNN scatter plot"></canvas>
+<label>K = <b id="kv">5</b><input type="range" id="k" min="1" max="15" value="5"></label>
+<p class="out" id="knnOut"></p>
+<p class="hint">Tap or drag on the plot to move the new point (diamond). Circles are Class A, squares are Class B. Compare K = 1 with K = 15 near the overlap zone: small K follows noise, large K smooths it out.</p>
+</section>
+
+<section id="nb" class="card" hidden>
+<div class="an"><b>Analogy:</b> A detective starts with a hunch (the prior) and updates it with every clue (word) found in the email.</div>
+<p>Training data: 40 spam and 60 normal emails. Tick the words that appear in the new email:</p>
+<div id="wl"></div>
+<label><input type="checkbox" id="lap"> Laplace smoothing (add 1 to every count)</label>
+<div id="nbOut"></div>
+<p class="hint">Tick “winner” with smoothing off: it never appeared in a normal email, so that class gets probability 0 and wins nothing. That is the zero-frequency problem. Turn smoothing on to fix it.</p>
+</section>
+
+<section id="dt" class="card" hidden>
+<div class="an"><b>Analogy:</b> Playing 20 Questions: the best first question is the one that splits the possibilities most cleanly.</div>
+<p>Should we play tennis? 14 past days: 9 Yes, 5 No. Choose the attribute for the <b>root split</b>:</p>
+<div class="attrs" id="attrs"></div>
+<label>Impurity measure: <select id="meas"><option value="e">Entropy</option><option value="g">Gini</option></select></label>
+<div id="dtOut"></div>
+<p class="hint">Information gain = parent impurity minus the weighted impurity of the children. The attribute with the largest gain becomes the root.</p>
+</section>
+
+<section id="cm" class="card" hidden>
+<div class="an"><b>Analogy:</b> A smoke alarm. A strict alarm misses fires; a sensitive one rings for toast. The threshold sets the balance.</div>
+<canvas id="c4" width="600" height="150" aria-label="Scores strip"></canvas>
+<label>Threshold: <b id="tv">0.50</b><input type="range" id="t" min="0.05" max="0.95" step="0.01" value="0.5"></label>
+<label><input type="checkbox" id="imb"> Imbalanced data (19 times more normal cases)</label>
+<div id="cmOut"></div>
+<p class="hint">Squares on the top row are truly positive, circles on the bottom row are truly negative. Everything right of the dashed line is predicted positive; red rings are mistakes. With imbalance on, drag the threshold to 0.95: accuracy looks great while recall collapses.</p>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const f=(x,d=2)=>isFinite(x)?x.toFixed(d):'—';
+/* tabs */
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+ ['knn','nb','dt','cm'].forEach(id=>$('#'+id).hidden=id!==b.dataset.t);all();});
+/* KNN */
+let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const pts=[];for(let i=0;i<16;i++){pts.push({x:.1+rnd()*.5,y:.1+rnd()*.5,c:0});pts.push({x:.38+rnd()*.52,y:.38+rnd()*.52,c:1});}
+const q={x:.5,y:.5};
+function knn(){const c=$('#c1'),g=c.getContext('2d'),W=c.width,k=+$('#k').value;$('#kv').textContent=k;
+ g.clearRect(0,0,W,W);g.strokeStyle=css('--bd');g.strokeRect(.5,.5,W-1,W-1);
+ const d=pts.map(p=>({p,d:Math.hypot(p.x-q.x,p.y-q.y)})).sort((a,b)=>a.d-b.d),nn=d.slice(0,k),set=new Set(nn.map(o=>o.p));
+ g.strokeStyle=css('--mut');g.lineWidth=1;nn.forEach(o=>{g.beginPath();g.moveTo(q.x*W,q.y*W);g.lineTo(o.p.x*W,o.p.y*W);g.stroke()});
+ g.setLineDash([5,5]);g.beginPath();g.arc(q.x*W,q.y*W,nn[k-1].d*W,0,7);g.stroke();g.setLineDash([]);
+ pts.forEach(p=>{g.fillStyle=css(p.c?'--b':'--a');g.strokeStyle=css('--fg');g.lineWidth=set.has(p)?3:0;const x=p.x*W,y=p.y*W;g.beginPath();
+  if(p.c)g.rect(x-7,y-7,14,14);else g.arc(x,y,8,0,7);g.fill();if(set.has(p))g.stroke()});
+ const x=q.x*W,y=q.y*W;g.fillStyle=css('--fg');g.strokeStyle=css('--card');g.lineWidth=2;g.beginPath();g.moveTo(x,y-12);g.lineTo(x+12,y);g.lineTo(x,y+12);g.lineTo(x-12,y);g.closePath();g.fill();g.stroke();
+ const v=[0,0];nn.forEach(o=>v[o.p.c]++);
+ $('#knnOut').textContent=`Votes: ${v[0]} × Class A, ${v[1]} × Class B → predicts ${v[0]===v[1]?'a tie (pick another K)':v[0]>v[1]?'Class A (circle)':'Class B (square)'}`;}
+function mv(e){const r=$('#c1').getBoundingClientRect();q.x=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));q.y=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));knn()}
+let drag=false;const c1=$('#c1');c1.onpointerdown=e=>{drag=true;c1.setPointerCapture(e.pointerId);mv(e)};c1.onpointermove=e=>{if(drag)mv(e)};c1.onpointerup=()=>drag=false;$('#k').oninput=knn;
+/* Naive Bayes */
+const nS=40,nH=60,words=[{w:'free',s:30,h:3},{w:'winner',s:24,h:0},{w:'meeting',s:2,h:30},{w:'invoice',s:3,h:18},{w:'offer',s:22,h:6}];
+$('#wl').innerHTML=words.map((o,i)=>`<label><input type="checkbox" id="w${i}"> “${o.w}” <span class="hint">(in ${o.s} of 40 spam, ${o.h} of 60 normal)</span></label>`).join('');
+function nb(){const sm=$('#lap').checked;let ls=nS/(nS+nH),lh=nH/(nS+nH);const rows=[`<tr><td>Prior</td><td>${f(ls)}</td><td>${f(lh)}</td></tr>`];
+ words.forEach((o,i)=>{if(!$('#w'+i).checked)return;const ps=sm?(o.s+1)/(nS+2):o.s/nS,ph=sm?(o.h+1)/(nH+2):o.h/nH;ls*=ps;lh*=ph;
+  rows.push(`<tr><td>× P(“${o.w}” | class)</td><td>${f(ps)}</td><td>${f(ph)}</td></tr>`)});
+ const t=ls+lh,p=t>0?ls/t:NaN;
+ $('#nbOut').innerHTML=`<table><tr><th>Step</th><th>Spam</th><th>Normal</th></tr>${rows.join('')}<tr><th>Score</th><th>${ls.toExponential(2)}</th><th>${lh.toExponential(2)}</th></tr></table>
+ <h2>Posterior probability</h2><div>Spam: <b>${isNaN(p)?'—':f(p*100,1)+'%'}</b></div><div class="bar"><i style="width:${isNaN(p)?0:p*100}%;background:var(--b)"></i></div>
+ <div>Normal: <b>${isNaN(p)?'—':f((1-p)*100,1)+'%'}</b></div><div class="bar"><i style="width:${isNaN(p)?0:(1-p)*100}%;background:var(--a)"></i></div>
+ <p class="out">${isNaN(p)?'Both scores are 0: no usable evidence.':p>.5?'Verdict: SPAM':'Verdict: NORMAL'}${(!sm&&words.some((o,i)=>$('#w'+i).checked&&(o.h===0||o.s===0)))?' (a zero count is deciding this: try smoothing)':''}</p>`;}
+$('#wl').onchange=nb;$('#lap').onchange=nb;
+/* Decision tree */
+const A=['Outlook','Temp','Humidity','Wind'];
+const D=`Sunny,Hot,High,Weak,0;Sunny,Hot,High,Strong,0;Overcast,Hot,High,Weak,1;Rain,Mild,High,Weak,1;Rain,Cool,Normal,Weak,1;Rain,Cool,Normal,Strong,0;Overcast,Cool,Normal,Strong,1;Sunny,Mild,High,Weak,0;Sunny,Cool,Normal,Weak,1;Rain,Mild,Normal,Weak,1;Sunny,Mild,Normal,Strong,1;Overcast,Mild,High,Strong,1;Overcast,Hot,Normal,Weak,1;Rain,Mild,High,Strong,0`.split(';').map(r=>r.split(','));
+let sel=0;
+function imp(y,n){const t=y+n;if(!t)return 0;const p=y/t,q2=n/t;return $('#meas').value==='e'?-(p?p*Math.log2(p):0)-(q2?q2*Math.log2(q2):0):1-p*p-q2*q2}
+function gainOf(a){const vals=[...new Set(D.map(r=>r[a]))],par=imp(D.filter(r=>r[4]==1).length,D.filter(r=>r[4]==0).length);
+ const g=vals.map(v=>{const rs=D.filter(r=>r[a]===v),y=rs.filter(r=>r[4]==1).length,n=rs.length-y;return{v,y,n,i:imp(y,n),w:rs.length/D.length}});
+ return{par,g,gain:par-g.reduce((s,o)=>s+o.w*o.i,0)}}
+function dt(){$('#attrs').innerHTML=A.map((a,i)=>`<button class="${i===sel?'on':''}" data-i="${i}">${a}</button>`).join('');
+ document.querySelectorAll('#attrs button').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;dt()});
+ const r=gainOf(sel),all4=A.map((a,i)=>gainOf(i).gain),mx=Math.max(...all4);
+ $('#dtOut').innerHTML=`<table><tr><th>${A[sel]}</th><th>Yes</th><th>No</th><th>Impurity</th><th>Weight</th></tr>${r.g.map(o=>`<tr><td>${o.v}</td><td>${o.y}</td><td>${o.n}</td><td>${f(o.i,3)}</td><td>${o.y+o.n}/14</td></tr>`).join('')}</table>
+ <p>Parent impurity (9 Yes, 5 No) = <b>${f(r.par,3)}</b>. Weighted children = <b>${f(r.par-r.gain,3)}</b>. Gain = <b>${f(r.gain,3)}</b></p>
+ <h2>Gain of every attribute</h2>${A.map((a,i)=>`<div>${a}: <b>${f(all4[i],3)}</b>${all4[i]===mx?' ← best root':''}</div><div class="bar"><i style="width:${mx?all4[i]/mx*100:0}%;background:${all4[i]===mx?'var(--ok)':'var(--a)'}"></i></div>`).join('')}`;}
+$('#meas').onchange=dt;
+/* Confusion matrix */
+const P=[.92,.88,.81,.77,.74,.69,.63,.58,.52,.47,.41,.33],N=[.62,.55,.49,.44,.40,.37,.35,.31,.28,.26,.24,.22,.2,.18,.16,.15,.13,.11,.1,.09,.08,.07,.06,.05,.04,.03,.02,.01];
+function cm(){const t=+$('#t').value,w=$('#imb').checked?19:1;$('#tv').textContent=t.toFixed(2);
+ const c=$('#c4'),g=c.getContext('2d'),W=c.width,H=c.height;g.clearRect(0,0,W,H);const X=s=>20+s*(W-40);
+ g.globalAlpha=.1;g.fillStyle=css('--a');g.fillRect(X(t),0,W-X(t),H);g.globalAlpha=1;
+ g.setLineDash([6,5]);g.strokeStyle=css('--fg');g.beginPath();g.moveTo(X(t),0);g.lineTo(X(t),H);g.stroke();g.setLineDash([]);
+ const dot=(s,y,pos)=>{const x=X(s),wrong=pos?s<t:s>=t;g.fillStyle=css(pos?'--b':'--a');g.beginPath();if(pos)g.rect(x-5,y-5,10,10);else g.arc(x,y,5,0,7);g.fill();
+  if(wrong){g.strokeStyle=css('--bad');g.lineWidth=2;g.beginPath();g.arc(x,y,9,0,7);g.stroke();g.lineWidth=1}};
+ P.forEach(s=>dot(s,35,true));N.forEach((s,i)=>dot(s,85+(i%3)*18,false));
+ const TP=P.filter(s=>s>=t).length,FN=P.length-TP,FP=w*N.filter(s=>s>=t).length,TN=w*N.length-FP,T=TP+FN+FP+TN;
+ const acc=(TP+TN)/T,pr=TP/(TP+FP),rc=TP/(TP+FN),f1=2*pr*rc/(pr+rc);
+ $('#cmOut').innerHTML=`<div class="grid"><div></div><div><b>Predicted +</b></div><div><b>Predicted −</b></div>
+ <div><b>Actual +</b></div><div class="tp">TP<br><b>${TP}</b></div><div class="fn">FN<br><b>${FN}</b></div>
+ <div><b>Actual −</b></div><div class="fp">FP<br><b>${FP}</b></div><div class="tn">TN<br><b>${TN}</b></div></div>
+ <h2>Metrics</h2>
+ <div class="m"><span>Accuracy = (TP+TN) / total</span><b>${f(acc*100,1)}%</b></div>
+ <div class="m"><span>Precision = TP / (TP+FP)</span><b>${f(pr*100,1)}%</b></div>
+ <div class="m"><span>Recall = TP / (TP+FN)</span><b>${f(rc*100,1)}%</b></div>
+ <div class="m"><span>F1 = 2PR / (P+R)</span><b>${f(f1*100,1)}%</b></div>`;}
+$('#t').oninput=cm;$('#imb').onchange=cm;
+function all(){knn();nb();dt();cm()}
+all();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',all);
+</script></body></html>

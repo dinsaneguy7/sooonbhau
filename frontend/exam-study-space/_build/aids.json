@@ -1,0 +1,492 @@
+{
+  "sections": {
+    "u2-01": {
+      "cards": [
+        {"type": "exam", "title": "How this unit attacks the exam", "body": "Unit 2 = **definitions + diagrams + differences**. The 4 characteristics (SITN), 3-tier architecture, ETL phases, star vs snowflake, and DW vs DB are the classic long questions. Every one of them lives in the sections ahead."},
+        {"type": "tip", "title": "Your only job right now", "body": "Read each section to the bottom, hit **Mark as Read**, keep the chain moving. ~150 minutes of reading total across all 4 units. The bar at the top is your scoreboard."}
+      ]
+    },
+    "u2-02": {
+      "diagrams": ["dw-flow"],
+      "cards": [
+        {"type": "mnemonic", "title": "SITN — Inmon's 4 characteristics", "body": "**S**ubject-oriented · **I**ntegrated · **T**ime-variant · **N**on-volatile. Picture a library: organized by SUBJECT, one consistent catalog, keeps old editions, books are read-only."},
+        {"type": "confusion", "title": "Data → Information → Knowledge", "body": "**5000** = data (raw). **\"Monthly sales were Rs. 5000\"** = information (context). **\"Sales dip in month 2, run a promotion\"** = knowledge (applied). Exam loves this 3-level ladder."},
+        {"type": "confusion", "title": "Inmon vs Kimball definitions", "body": "**Inmon** = subject-oriented, integrated, time-variant, non-volatile (the 4-word definition). **Kimball** = \"copy of transaction data specifically structured for query and analysis\". Don't swap the authors!"},
+        {"type": "exam", "title": "Timeline anchors", "body": "**1992 Inmon book · 1996 Kimball book · 1980s Devlin & Murphy (IBM) coined \"business data warehouse\" · 1960s Dartmouth/General Mills: dimensions & facts.** Dates are easy MCQ marks."}
+      ]
+    },
+    "u2-03": {
+      "cards": [
+        {"type": "mnemonic", "title": "Non-volatile = only 2 operations", "body": "**Initial loading + read access.** If an exam option says \"frequent updates\" for a DW — it's wrong. Updates belong to OLTP/ODS."},
+        {"type": "exam", "title": "Functions table = ready-made short answers", "body": "The 11-row functions table above (extraction, cleaning, transformation, loading, storage, integration, metadata, query/reporting, OLAP, security/backup, archiving) is a perfect \"functions of DW\" exam list. Memorize the first words."}
+      ]
+    },
+    "u2-04": {
+      "diagrams": ["storage-family"],
+      "cards": [
+        {"type": "confusion", "title": "ODS vs DW — the update trap", "body": "**ODS: current data, CAN be updated, hours/days of history.** **DW: historical, NON-volatile, years.** ODS = operational reporting + staging; DW = analysis. This contrast is a favorite exam question."},
+        {"type": "confusion", "title": "Lake vs Lakehouse vs Mart", "body": "**Mart** = small subject subset of DW. **Lake** = raw native-format data, schema-on-READ, can become a \"data swamp\". **Lakehouse** = lake storage + warehouse ACID/structure (Databricks Delta Lake, Iceberg, Hudi)."},
+        {"type": "mnemonic", "title": "Metadata = the map of the warehouse", "body": "Three types: **Technical** (columns, types, mappings) · **Business** (definitions, KPIs) · **Operational** (load times, row counts, errors). Think: how it's built / what it means / how it ran."}
+      ]
+    },
+    "u2-05": {
+      "cards": [
+        {"type": "confusion", "title": "Dependent vs Independent mart", "body": "**Dependent** = fed FROM the EDW (Inmon top-down). **Independent** = fed directly from sources (Kimball bottom-up risk: data silos). **Hybrid** = both."},
+        {"type": "exam", "title": "Virtual DW = views, no copying", "body": "Views over operational DBs, real-time queries, **no physical storage, no history**, slows source systems. Also called data federation/virtualization. Rarely a long question — perfect 2-mark definition."},
+        {"type": "mnemonic", "title": "DW vs Lake in one breath", "body": "**DW: structured, ETL, schema-on-WRITE, analysts, curated.** **Lake: raw, ELT, schema-on-READ, data scientists, cheap.** Write-before vs read-before is the core contrast."}
+      ]
+    },
+    "u2-06": {
+      "diagrams": ["tiers"],
+      "cards": [
+        {"type": "mnemonic", "title": "6 layers, bottom to top", "body": "**S**ource → **S**taging → **S**torage → **M**etadata → **A**ccess → **P**resentation. \"Some Students Store Maps And Presentations.\" Metadata sits beside storage as the catalog."},
+        {"type": "exam", "title": "Three-tier is THE diagram question", "body": "**Bottom = DW database server (+ETL, marts). Middle = OLAP server (ROLAP/MOLAP/HOLAP). Top = front-end tools.** Draw it exactly like this in the exam. Single-tier = virtual/rare; two-tier = scalability problems."},
+        {"type": "confusion", "title": "ROLAP / MOLAP / HOLAP", "body": "**R** = relational tables → SQL. **M** = multidimensional cubes. **H** = hybrid (aggregates in cube, detail in RDBMS). Full comparison coming in Unit 5 — same concept, don't relearn it."}
+      ]
+    },
+    "u2-07": {
+      "cards": [
+        {"type": "exam", "title": "Comparison tables = free marks", "body": "The three tables above (advantages / disadvantages / comparison) are literally the answer sheets for \"compare architectures\". Anchor: **three-tier = enterprise standard, highest cost, best scalability.**"}
+      ]
+    },
+    "u2-08": {
+      "diagrams": ["etl"],
+      "cards": [
+        {"type": "exam", "title": "The 60–80% number", "body": "ETL consumes **60–80% of a DW project's effort**. (Unit 3 repeats the same range for preprocessing — both are exam favorites.)"},
+        {"type": "confusion", "title": "Full vs Incremental vs CDC", "body": "**Full** = everything, every time. **Incremental** = only new/changed since last run (timestamps/flags). **CDC** = captures inserts/updates/deletes AS THEY HAPPEN via logs/triggers → near real-time."},
+        {"type": "mnemonic", "title": "Transform = the 10-operation checklist", "body": "Clean, Filter, Validate, Standardize, Normalize, Aggregate, Dedupe, Format, Integrate, Enrich. The table above has an example for each — pair each verb with its example once and it sticks."},
+        {"type": "exam", "title": "Load dimensions FIRST", "body": "**Dimension tables load before fact tables** so foreign keys exist. One-line tip, very commonly asked as a reasoning question."}
+      ]
+    },
+    "u2-09": {
+      "cards": [
+        {"type": "confusion", "title": "ETL vs ELT — order is everything", "body": "**ETL: transform on a separate server BEFORE loading** (traditional DW). **ELT: load RAW first, transform INSIDE the target** (cloud: Snowflake, BigQuery; schema-on-read; big data)."},
+        {"type": "mnemonic", "title": "Tool personalities", "body": "**Informatica** = enterprise leader · **Talend** = open-source, generates Java · **SSIS** = Microsoft/SQL Server · **Pentaho/Kettle** = open-source BI suite · **NiFi** = flow-based real-time/IoT."}
+      ]
+    },
+    "u2-10": {
+      "diagrams": ["schemas"],
+      "cards": [
+        {"type": "mnemonic", "title": "Conceptual → Logical → Physical", "body": "**WHAT** (entities only, business folks) → **HOW abstract** (attributes, keys, DBMS-independent) → **HOW actual** (tables, types, indexes, DBAs). Zoom lens: business → architect → DBA."},
+        {"type": "exam", "title": "Declare the GRAIN first", "body": "Kimball rule: decide fact-table **grain (level of detail)** before anything else. Finer grain = more detail + flexibility, more storage. \"One row per product per sale line item.\""},
+        {"type": "confusion", "title": "Star vs Snowflake vs Constellation", "body": "**Star**: denormalized dims, fewer joins, FASTER. **Snowflake**: normalized dims, less redundancy, MORE joins, slower. **Constellation/Galaxy**: MULTIPLE fact tables sharing dimensions."}
+      ]
+    },
+    "u2-11": {
+      "diagrams": ["facts-dims"],
+      "cards": [
+        {"type": "mnemonic", "title": "Additive / Semi / Non-additive", "body": "**Sales amount** sums across everything (additive). **Balance/inventory** sums across branches but NOT time (semi-additive). **Ratios/%/unit price** never sum meaningfully (non-additive)."},
+        {"type": "mnemonic", "title": "SCD Types 0-1-2-3", "body": "**0 = freeze** (never changes) · **1 = overwrite** (no history) · **2 = new row** (FULL history, effective dates) · **3 = new column** (limited history). \"0 keeps, 1 kills, 2 adds a row, 3 adds a column.\""},
+        {"type": "confusion", "title": "4 fact table types", "body": "**Transaction** = one row per event. **Periodic snapshot** = one row per period (monthly balance). **Accumulating snapshot** = one row per lifecycle, updated at milestones. **Factless** = event with NO measures (attendance)."},
+        {"type": "confusion", "title": "Special dimensions", "body": "**Conformed** = shared across marts · **Junk** = bundle of flags · **Degenerate** = key in fact table, no own table (invoice #) · **Role-playing** = same dim, many roles (Order Date vs Ship Date)."}
+      ]
+    },
+    "u2-12": {
+      "cards": [
+        {"type": "mnemonic", "title": "9 development phases", "body": "**R**equirements → **S**ources → **M**odeling → **E**TL → **D**esign → **L**oad → **T**est → **D**eploy → **M**aintain. \"Really Smart Models Eat Design, Load, Test, Deploy, Maintain.\""},
+        {"type": "confusion", "title": "Top-down vs Bottom-up", "body": "**Inmon = top-down: EDW first, then marts.** **Kimball = bottom-up: marts first, stitched by conformed dimensions.** Hybrid = both. Author↔approach pairing is a classic MCQ."}
+      ]
+    },
+    "u2-13": {
+      "cards": [
+        {"type": "exam", "title": "Advantages in 6 words", "body": "**Centralized · Historical · Quality · Decisions · Speed · Consistency.** Each row of the table above expands one of these. Write the six headers, then expand — instant structured answer."}
+      ]
+    },
+    "u2-14": {
+      "cards": [
+        {"type": "exam", "title": "Disadvantages mirror the advantages", "body": "**Cost · Complexity · Maintenance · Integration pain · Storage · Latency.** The latency point (batch loads ≠ real-time) is the most-asked limitation. Pair it with ELT/streaming as the modern fix."}
+      ]
+    },
+    "u2-15": {
+      "diagrams": ["oltp-olap"],
+      "cards": [
+        {"type": "mnemonic", "title": "DB vs DW in one line", "body": "**DB = OLTP: current, normalized, volatile, many users, MB–GB, milliseconds.** **DW = OLAP: historical, denormalized, non-volatile, few analysts, GB–PB, complex reads.** Every row of the table follows from \"transactions vs analysis\"."},
+        {"type": "exam", "title": "Guaranteed question", "body": "\"Differentiate DW and database\" appears in virtually every BI exam. The 13-row table above IS the full-mark answer — learn 6–8 rows minimum (purpose, structure, processing, data nature, users, examples)."}
+      ]
+    },
+    "u2-16": {
+      "cards": [
+        {"type": "tip", "title": "This sheet is original — and gold", "body": "The Quick Revision Sheet above is part of your notes, preserved word-for-word. Re-read it tonight and 30 minutes before the exam. The 10 listed questions are your self-check list (no quiz needed — just see if you can talk through each)."}
+      ]
+    },
+    "u3-01": {
+      "cards": [
+        {"type": "exam", "title": "Unit 3 attack plan", "body": "Big marks live in: **KDD vs DM, preprocessing tasks, classification vs clustering, support/confidence/lift with the worked example, confusion matrix metrics, Apriori vs FP-Growth, overfitting vs underfitting.** All ahead."}
+      ]
+    },
+    "u3-02": {
+      "cards": [
+        {"type": "mnemonic", "title": "The gold-mining analogy (from your notes)", "body": "Rock = huge raw data. Gold = hidden useful knowledge. Mining = the algorithms. Definition keywords: **non-trivial extraction of implicit, previously unknown, potentially useful information** (Frawley)."},
+        {"type": "exam", "title": "Three parent fields + 1989", "body": "Data mining grew from **Statistics + Machine Learning + Database Systems**. First KDD workshop: **1989**. CRISP-DM standard: **1996–2000**."},
+        {"type": "confusion", "title": "Bread→butter is association, not classification", "body": "The supermarket example is **association rule mining** (co-occurrence, unsupervised). Spam/not-spam would be classification. Match the example to the task — exams love this swap."}
+      ]
+    },
+    "u3-03": {
+      "cards": [
+        {"type": "exam", "title": "Challenges = limitations preview", "body": "These 10 challenges (quality, scalability, heterogeneity, privacy, complexity, interpretability, overfitting, expertise, ethics, streaming) reappear in 3.10 as disadvantages. Learn once, answer twice."}
+      ]
+    },
+    "u3-04": {
+      "diagrams": ["kdd"],
+      "cards": [
+        {"type": "exam", "title": "KDD ⊃ Data Mining — THE distinction", "body": "**KDD = the whole 7-step pipeline; data mining = ONE core step inside it.** If asked \"DM vs KDD\", draw the pipeline and circle the mining step. Subset/superset is the keyword pair."},
+        {"type": "mnemonic", "title": "7 KDD steps", "body": "**C**leaning → **I**ntegration → **S**election → **T**ransformation → **M**ining → **E**valuation → **P**resentation. \"Can I Select The Mined Evidence Properly?\""},
+        {"type": "confusion", "title": "Pattern vs Trend vs Anomaly", "body": "**Pattern** = any regularity (laptops→bags). **Trend** = long-term direction over TIME. **Anomaly** = significant deviation (Rs. 5,00,000 on a Rs. 2,000 card). Relationship types: correlation / association / causal."}
+      ]
+    },
+    "u3-05": {
+      "cards": [
+        {"type": "mnemonic", "title": "CRISP-DM loop", "body": "**Business Understanding → Data Understanding → Collection → Preprocessing → Transformation → Modeling → Evaluation → Deployment** — and it's ITERATIVE (arrows go backwards). Deployment includes monitoring + retraining."},
+        {"type": "exam", "title": "Business understanding = translate the goal", "body": "\"Reduce customer churn\" → a **classification task**. That translation step is what examiners want to see in \"explain the data mining process\"."}
+      ]
+    },
+    "u3-06": {
+      "diagrams": ["preprocess"],
+      "cards": [
+        {"type": "exam", "title": "GIGO + 60–80%", "body": "**Garbage In, Garbage Out.** Preprocessing takes **60–80% of project effort** — same range as ETL in Unit 2. Real-world data is **incomplete, noisy, inconsistent** (the 3-word problem statement)."},
+        {"type": "mnemonic", "title": "IQR outlier rule", "body": "Outlier if **< Q1 − 1.5×IQR** or **> Q3 + 1.5×IQR**. Also Z-score for statistical detection. Missing values: mean (numeric), mode (categorical), median (skewed)."},
+        {"type": "confusion", "title": "Normalization formulas — don't mix", "body": "**Min-Max: (v−min)/(max−min)** → [0,1]. **Z-score: (v−mean)/σ**. **Decimal scaling: v/10^j**. Worked example above: 400 → 0.25. Redo that arithmetic once by hand."},
+        {"type": "confusion", "title": "Integration's two analyses", "body": "Redundancy detection: **correlation coefficient for NUMERIC** attributes, **chi-square for CATEGORICAL**. Entity identification example: \"Bill Clinton\" = \"William Clinton\"."}
+      ]
+    },
+    "u3-07": {
+      "cards": [
+        {"type": "mnemonic", "title": "The 5-stage preprocessing pipeline", "body": "**Cleaning → Integration → Transformation → Reduction → Discretization.** The ASCII workflow above is the exam diagram. Reduction fights the **curse of dimensionality** (PCA, feature selection, numerosity, compression)."},
+        {"type": "confusion", "title": "Discretization vs Generalization", "body": "**Binning**: equal-WIDTH (same interval size) vs equal-FREQUENCY (same count per bin). **Concept hierarchy**: age 25 → \"young\", city → country. Both turn fine data into coarser categories."}
+      ]
+    },
+    "u3-08": {
+      "diagrams": ["clf-process"],
+      "cards": [
+        {"type": "exam", "title": "Classification = supervised + discrete", "body": "Two steps: **model construction (training data with labels) → model usage (test/new data)**. Split typically **70–80% train / 20–30% test**. Test data must be UNSEEN — that's how generalization is checked."},
+        {"type": "mnemonic", "title": "5 algorithms, 5 personalities", "body": "**Decision Tree** = readable rules (ID3 info gain, C4.5 gain ratio, CART gini) · **Naive Bayes** = probability + independence assumption (Laplace fixes zero-frequency) · **KNN** = lazy majority vote (odd K!) · **Logistic** = sigmoid probability, IS classification · **SVM** = max-margin hyperplane + kernel trick."},
+        {"type": "confusion", "title": "Logistic Regression is a CLASSIFIER", "body": "Despite the name: sigmoid output 0–1, threshold 0.5 → class. The notes flag this explicitly — examiners love trapping it."}
+      ]
+    },
+    "u3-09": {
+      "diagrams": ["kmeans"],
+      "cards": [
+        {"type": "exam", "title": "Clustering = unsupervised, no labels", "body": "Maximize **intra-cluster similarity**, minimize **inter-cluster similarity**. K-Means loop: **assign → recompute centroids → repeat until convergence**. The 1-D mini example above ({2,4,10,12,3,11}) is exam-sized — the interactive below replays it."},
+        {"type": "confusion", "title": "K-Means vs K-Medoids vs DBSCAN", "body": "**K-Means**: centroid = MEAN, outlier-sensitive. **K-Medoids/PAM**: centroid = actual POINT, robust, costlier. **DBSCAN**: ε + MinPts; **core / border / noise** points; no k needed, arbitrary shapes, finds outliers."},
+        {"type": "mnemonic", "title": "Hierarchical = dendrogram", "body": "**Agglomerative = bottom-up MERGE** (AGNES). **Divisive = top-down SPLIT** (DIANA). Linkage: single=min, complete=max, average. Merges are irreversible."}
+      ]
+    },
+    "u3-10": {
+      "diagrams": ["basket"],
+      "cards": [
+        {"type": "exam", "title": "The 3 formulas — write them 3 times", "body": "**Support(A⇒B) = count(A∪B)/N** · **Confidence = Sup(A∪B)/Sup(A)** · **Lift = Conf/Sup(B)**. Lift **>1 useful, =1 independent, <1 substitutes**. The Bread⇒Butter example (0.60 / 0.75 / 0.94) shows high confidence can still mean NO association."},
+        {"type": "mnemonic", "title": "Apriori property", "body": "**All subsets of a frequent itemset are frequent.** Contrapositive: an infrequent itemset kills all its supersets → that's the pruning. Two steps: frequent itemsets (expensive) → strong rules (confidence filter)."},
+        {"type": "confusion", "title": "Apriori vs FP-Growth", "body": "**Apriori**: candidate generation, level-wise, MULTIPLE DB scans, simple. **FP-Growth**: NO candidates, FP-tree, exactly **TWO scans**, faster, harder to implement. \"Two scans\" is the magic exam phrase."}
+      ]
+    },
+    "u3-11": {
+      "cards": [
+        {"type": "confusion", "title": "Regression = continuous Y", "body": "**Y = a + bX** (least squares). Classification asks \"which class?\", regression asks \"how much?\". Metrics: **MAE, MSE, RMSE, R²** (R² closer to 1 = better). Multicollinearity = correlated predictors in multiple regression."},
+        {"type": "mnemonic", "title": "3 anomaly types", "body": "**Point** = one weird record (huge transaction). **Contextual** = weird only in context (35°C in winter). **Collective** = a weird GROUP of individually-normal records (many small transfers)."},
+        {"type": "exam", "title": "Sequential ≠ Association", "body": "Sequential patterns: **ORDER MATTERS** ⟨Laptop → Bag → Mouse⟩ over time. Algorithms **GSP, PrefixSpan, SPADE**. Association rules ignore order — that's the one-line difference."}
+      ]
+    },
+    "u3-12": {
+      "cards": [
+        {"type": "exam", "title": "The high-level split", "body": "**Predictive** (forecast: classification, regression) vs **Descriptive** (summarize: clustering, association). The other four \"types\" are technique-based. The notes' italic line says exactly this — quote it."}
+      ]
+    },
+    "u3-13": {
+      "diagrams": ["cmatrix"],
+      "cards": [
+        {"type": "exam", "title": "Confusion matrix first — the notes insist", "body": "Your notes deliberately put **3.7.5 BEFORE 3.7.1** (\"understand this first\") — that order is preserved. **FP = Type I error, FN = Type II error.** Running example: TP=40, FN=10, FP=5, TN=45."},
+        {"type": "mnemonic", "title": "Precision vs Recall", "body": "**Precision = TP/(TP+FP)** → of PREDICTED positives (exactness; spam-folder pain). **Recall = TP/(TP+FN)** → of ACTUAL positives (completeness; missing disease/fraud). **F1 = harmonic mean** = 2PR/(P+R). Accuracy fails on imbalanced data (99% negative → 99% by guessing)."},
+        {"type": "confusion", "title": "Overfit vs Underfit", "body": "**Overfit: train GREAT, test BAD** (high variance; fix: more data, pruning, regularization, cross-validation). **Underfit: BOTH bad** (high bias; fix: more complexity/features). ROC: TPR vs FPR, top-left = better, diagonal = random; AUC 0.5 = random."}
+      ]
+    },
+    "u3-14": {
+      "cards": [
+        {"type": "mnemonic", "title": "Tool personalities", "body": "**Python** = code, scikit-learn/TF · **R** = statistics, caret/arules · **WEKA** = Java GUI, ARFF files, Waikato · **RapidMiner** = drag-drop workflows, AutoML · **Orange** = visual widgets, teaching · **KNIME** = nodes, blending · **SAS EM** = commercial, banking."}
+      ]
+    },
+    "u3-15": {
+      "cards": [
+        {"type": "exam", "title": "6 advantage headers", "body": "**Pattern discovery · Decisions · Customer analysis · Fraud detection · Forecasting · Risk identification.** Expand each with one example from the table — structured 6-point answer."}
+      ]
+    },
+    "u3-16": {
+      "cards": [
+        {"type": "exam", "title": "Privacy is the #1 limitation", "body": "**Privacy, security, cost, GIGO, black-box complexity, correlation≠causation.** The misinterpretation point (spurious patterns) pairs perfectly with the overfitting section."}
+      ]
+    },
+    "u3-17": {
+      "cards": [
+        {"type": "tip", "title": "Five tables = five exam answers", "body": "Class-vs-Clustering, Class-vs-Regression, Sup-vs-Unsup, Apriori-vs-FP, Prediction-vs-Description. Learn the FIRST ROW of each (the core difference) and the rest follows logically."}
+      ]
+    },
+    "u3-18": {
+      "cards": [
+        {"type": "tip", "title": "Formula night-check", "body": "Before sleeping: write Support/Confidence/Lift, Accuracy/Precision/Recall/F1, Min-Max and Z-score from memory on one page. That page + this original sheet = your morning revision."}
+      ]
+    },
+    "u4-01": {
+      "cards": [
+        {"type": "exam", "title": "Unit 4 attack plan", "body": "High-yield: **chart selection (which chart when), dashboard types & definition (Few), KPI vs metric, data-ink ratio, histogram vs bar, dashboard vs report.** Very visual unit — the interactive aids below do the heavy lifting."}
+      ]
+    },
+    "u4-02": {
+      "cards": [
+        {"type": "exam", "title": "Name-drop dates", "body": "**Playfair: line + bar 1786, pie 1801** · **Nightingale: coxcomb** · **Minard: Napoleon map 1869** · **John Snow: cholera map 1854** · **Tukey: box plot/EDA** · **Tufte: data-ink** · **Bertin: Semiology of Graphics**."},
+        {"type": "mnemonic", "title": "Anscombe's Quartet", "body": "Four datasets, **identical statistics, completely different plots**. The one-example proof that you must visualize. Perfect intro paragraph for any visualization essay."}
+      ]
+    },
+    "u4-03": {
+      "diagrams": ["axis-trick"],
+      "cards": [
+        {"type": "exam", "title": "Data-ink ratio (Tufte)", "body": "**Data-ink / total ink → maximize it.** Remove **chartjunk** (3D, heavy grids, decoration). **Lie factor = shown effect ÷ actual effect ≈ 1.** Bars start at ZERO — the interactive below shows why."},
+        {"type": "mnemonic", "title": "3 palette types", "body": "**Sequential** = ordered light→dark · **Diverging** = has a midpoint (−↔+) · **Categorical** = distinct groups. 5–7 colors max; never rely on color alone (accessibility)."}
+      ]
+    },
+    "u4-04": {
+      "diagrams": ["chart-picker"],
+      "cards": [
+        {"type": "mnemonic", "title": "7 chart families", "body": "**Comparison** (bar/column/bullet) · **Trend** (line/area/sparkline) · **Distribution** (histogram/box/violin/density) · **Relationship** (scatter/bubble/heatmap) · **Composition** (pie/donut/stacked/treemap) · **Geographic** (choropleth/symbol/geo-heat) · **Hierarchical** (tree/treemap/sunburst)."},
+        {"type": "confusion", "title": "Histogram vs Bar — touching bars!", "body": "**Histogram: CONTINUOUS bins, bars TOUCH, fixed numeric order, shows distribution.** **Bar: categories, gaps, reorderable, compares.** Box plot = 5 numbers (min, Q1, median, Q3, max); box = IQR; dots beyond 1.5×IQR = outliers."},
+        {"type": "exam", "title": "Special chart credits", "body": "**Bullet chart = Stephen Few** (replaces gauges; actual bar + target line + qualitative ranges). **Sparkline = Tufte** (word-sized trend). **Violin = box + mirrored density** (reveals multimodal). **Bubble size = AREA, not radius.**"}
+      ]
+    },
+    "u4-05": {
+      "cards": [
+        {"type": "confusion", "title": "Choropleth needs RATES", "body": "Shade regions by **normalized values (density/rates), NOT raw totals** — big areas otherwise look misleadingly important. Symbol map = sized pins at points; geo heatmap = smooth concentration overlay."},
+        {"type": "mnemonic", "title": "Treemap vs Sunburst", "body": "Both show hierarchy + proportion. **Treemap = nested rectangles (area).** **Sunburst = concentric rings, root at center (arc size).** Treemap appears in BOTH composition and hierarchy families — that's in the original notes, not a mistake."}
+      ]
+    },
+    "u4-06": {
+      "cards": [
+        {"type": "mnemonic", "title": "Python trio + R", "body": "**Matplotlib** = foundation, static, full control · **Seaborn** = statistical, built on Matplotlib, pretty defaults · **Plotly** = interactive/web (+Dash) · **ggplot2** = Grammar of Graphics, layered (data+aes+geom)."},
+        {"type": "confusion", "title": "Looker Studio ≠ Looker", "body": "**Looker Studio** (ex-Data Studio) = FREE web reporting, Google connectors. **Looker** (Unit 5) = governed LookML semantic layer. Similar names, different products — exam trap."}
+      ]
+    },
+    "u4-07": {
+      "diagrams": ["dash-layout"],
+      "cards": [
+        {"type": "exam", "title": "Stephen Few's definition — memorize verbatim", "body": "\"A visual display of the **most important information** needed to achieve one or more objectives, **consolidated and arranged on a single screen** so the information can be **monitored at a glance**.\" Three bold phrases = full marks."},
+        {"type": "mnemonic", "title": "4 dashboard types", "body": "**Strategic** = executives, long-term, yearly · **Operational** = real-time day-to-day, supervisors · **Analytical** = analysts, drill-down, historical · **Tactical** = middle managers, weekly/monthly projects. Match user + timeframe."},
+        {"type": "confusion", "title": "Filter vs Slicer", "body": "**Slicer = visible on-canvas filter** the user plays with. **Filter = mostly author-set in the Filters pane.** Both restrict data; the difference is visibility/who controls it."}
+      ]
+    },
+    "u4-08": {
+      "cards": [
+        {"type": "exam", "title": "Numbers to quote", "body": "**5–9 visuals max · one screen · KPIs top-left (Z/F reading pattern) · 5–7 colors.** Best-practice lists are easy 5-mark questions — the 12 points above are the answer."}
+      ]
+    },
+    "u4-09": {
+      "cards": [
+        {"type": "mnemonic", "title": "SMART KPIs", "body": "**S**pecific **M**easurable **A**chievable **R**elevant **T**ime-bound. Keep **5–10** KPIs. Types: **Strategic, Operational, Financial, Functional**."},
+        {"type": "exam", "title": "The one-liner: KPI vs Metric", "body": "**\"All KPIs are metrics, but not all metrics are KPIs.\"** KPI = tied to key strategic goals, has targets, few. Metric = any quantifiable measure (page views), many. Leading = predicts future (pipeline); lagging = past results (last quarter revenue)."},
+        {"type": "tip", "title": "Retention formula", "body": "**((End customers − New) / Start) × 100** — the worked KPI example above. Know one concrete KPI formula for the practical question."}
+      ]
+    },
+    "u4-10": {
+      "cards": [
+        {"type": "mnemonic", "title": "9-step visualization process", "body": "**Objectives → Collect → Clean → Analyze → Select chart → Design → Labels/legends → Validate → Present.** Note it ENDS with interpretation + feedback, not with the chart."}
+      ]
+    },
+    "u4-11": {
+      "cards": [
+        {"type": "exam", "title": "6 advantages", "body": "**Understanding · Faster decisions · Patterns · Trends · Communication · Reporting.** One example each (Anscombe for patterns, dashboards for speed) makes the answer concrete."}
+      ]
+    },
+    "u4-12": {
+      "cards": [
+        {"type": "exam", "title": "Misleading visuals = top limitation", "body": "**Truncated axes, 3D distortion, cherry-picked ranges, wrong chart, overload, GIGO.** Pair every limitation with its fix from 4.2 — examiners reward the remedy."}
+      ]
+    },
+    "u4-13": {
+      "cards": [
+        {"type": "tip", "title": "Six comparison tables", "body": "Bar-vs-Column (orientation!), Bar-vs-Pie (compare vs compose), Line-vs-Area (trend vs volume), Histogram-vs-Bar (continuous vs categorical), Dashboard-vs-Report (glance vs depth), Static-vs-Interactive. First row of each = the core answer."}
+      ]
+    },
+    "u4-14": {
+      "cards": [
+        {"type": "tip", "title": "Chart-family speed run", "body": "Cover the sheet and name all 7 families + 2 examples each from memory. If you can, Unit 4's biggest question is already banked."}
+      ]
+    },
+    "u5-01": {
+      "cards": [
+        {"type": "exam", "title": "Unit 5 is the biggest — and the most predictable", "body": "Core questions: **Tableau vs Power BI, live vs extract, filter order, calculated column vs measure, CALCULATE, report vs dashboard, RLS, OLAP operations + types, OLAP vs OLTP, the tool chain.** PART 0's map ties everything together."}
+      ]
+    },
+    "u5-02": {
+      "diagrams": ["journey"],
+      "cards": [
+        {"type": "mnemonic", "title": "The 10-stage loop", "body": "**OLTP → Ingest → Clean → Store → Model/OLAP → Analyze → (6b Visualize/Report/Describe) → Deliver → Decide → Act → Monitor → back to OLTP.** Closed-loop BI. The ShopEasy laptop story in the notes is the original running example — follow it stage by stage."},
+        {"type": "exam", "title": "4 analytics types", "body": "**Descriptive** = what happened? · **Diagnostic** = why? · **Predictive** = what will? · **Prescriptive** = what should we do? Tools: SQL/BI → drill-down/Key Influencers → ML/forecast → Solver/what-if/Anaplan."}
+      ]
+    },
+    "u5-03": {
+      "cards": [
+        {"type": "exam", "title": "Stage-tool anchors", "body": "**Ingest: Informatica/Talend/SSIS/NiFi/ADF/Fivetran · Clean: OpenRefine/Power Query/Prep/pandas · Store: Snowflake/BigQuery/Redshift/Synapse/Teradata/S3 · Model: SSAS/Essbase/Kylin/LookML/dbt.** One tool per stage is enough for most answers."},
+        {"type": "confusion", "title": "Make vs View vs Describe", "body": "Stage 6b splits visualization into THREE jobs: **MAKE** (Power BI/Tableau/code), **VIEW** (Service/Mobile/Teams/PDF), **DESCRIBE** (Smart Narrative, Copilot, Explain Data, Q&A, NLG). \"Which tool describes charts in words?\" → Smart Narrative/Pulse/NLG."}
+      ]
+    },
+    "u5-04": {
+      "cards": [
+        {"type": "exam", "title": "Describe-side names", "body": "**Power BI: Smart Narrative, Copilot, Q&A, Key Influencers, Decomposition Tree · Tableau: Explain Data, Pulse · Qlik: Insight Advisor · NLG: Arria, Wordsmith.** Matching feature→tool is a classic MCQ grid."},
+        {"type": "mnemonic", "title": "Decide → Act → Monitor", "body": "**Decide**: what-if, Solver, Anaplan, scorecards. **Act**: Power Automate, Power Apps, Zapier, UiPath, ERP updates. **Monitor**: Grafana, alerts, A/B tests, before-vs-after dashboards → feedback into OLTP."}
+      ]
+    },
+    "u5-05": {
+      "cards": [
+        {"type": "exam", "title": "The ●◐○ matrix", "body": "The intersection table above is the answer to \"which tool does many jobs?\" Key line from the notes: **no single tool is best at every stage, but Power BI (with Fabric), Qlik, SAS, SAP Analytics Cloud come closest.** Excel = Swiss army knife; SQL stack = SSIS→SSAS→SSRS."},
+        {"type": "mnemonic", "title": "One vendor chain", "body": "**SSIS (ETL) → SQL Server (DW) → SSAS (OLAP) → SSRS (reports) → Power BI (dashboards).** Fabric = the new unified SaaS version with OneLake + Copilot."}
+      ]
+    },
+    "u5-06": {
+      "cards": [
+        {"type": "confusion", "title": "BI tools vs BI technologies", "body": "**Tools = software applications** (Power BI, Tableau). **Technologies = the whole set of methods/architectures** (DW, ETL, OLAP, mining, cloud, AI). Definition question — keep the scope difference."},
+        {"type": "mnemonic", "title": "4 ways to classify BI tools", "body": "By **function** (8 categories → 5.2), by **deployment** (desktop/server/cloud/mobile/embedded), by **licensing** (paid vs open-source), by **user** (IT-centric vs self-service)."}
+      ]
+    },
+    "u5-07": {
+      "cards": [
+        {"type": "exam", "title": "8 categories, 8 users", "body": "Integration→engineer · Warehousing→DBA · Mining→data scientist · Visualization→analyst · Reporting→IT · OLAP→manager · Predictive→scientist · Self-service→business user. The last table above maps them — learn that mapping."},
+        {"type": "mnemonic", "title": "Category tool anchors", "body": "**Integration: Informatica/SSIS · DW: Snowflake/Teradata · Mining: WEKA/RapidMiner · Viz: Tableau/Power BI · Reporting: SSRS/Crystal · OLAP: SSAS/Essbase · Predictive: SAS/Python · Self-service: Power BI/Tableau/Qlik.**"}
+      ]
+    },
+    "u5-08": {
+      "diagrams": ["tableau-ui"],
+      "cards": [
+        {"type": "exam", "title": "Tableau fact anchors", "body": "**Founded 2003, Stanford (Hanrahan, Stolte, Chabot), Polaris research · Public 2010 · Prep 2018 · Salesforce acquired 2019 · Online→Cloud 2022.** Components: **Desktop (author, paid) / Server (on-prem) / Cloud (SaaS) / Public (free, PUBLIC data) / Prep (cleaning)** + Reader, Mobile, Bridge."},
+        {"type": "mnemonic", "title": "Shelves in one breath", "body": "**Columns = X, Rows = Y, Marks = how it looks (Color/Size/Label/Detail/Tooltip/Shape), Filters = restrict, Pages = animation.** Show Me suggests charts; Analytics pane drags in trend/forecast/cluster."}
+      ]
+    },
+    "u5-09": {
+      "diagrams": ["pills"],
+      "cards": [
+        {"type": "exam", "title": "Blue vs Green — guaranteed question", "body": "**Blue = DISCRETE = headers/labels. Green = CONTINUOUS = axes.** (The notes' own memory aid: B=Box/header, G=Graph axis.) Dimensions are usually blue, measures green — but date can be EITHER."},
+        {"type": "confusion", "title": "Live vs Extract", "body": "**Live = real-time queries, source load, needs connection. Extract = .hyper snapshot, faster (Hyper engine), offline, scheduled refresh.** Freshness vs performance is the trade-off line."},
+        {"type": "mnemonic", "title": "Filter order — E-D-C-D-M-T", "body": "**Extract → Data source → Context → Dimension → Measure → Table calc.** Context runs FIRST among sheet filters so Top-N applies within it. Table-calc filters only HIDE marks (last)."}
+      ]
+    },
+    "u5-10": {
+      "cards": [
+        {"type": "confusion", "title": "File extensions", "body": "**.twb = workbook WITHOUT data · .twbx = packaged WITH data · .hyper = extract · .tds/.tdsx = data source.** Stories = sequence of story points (narrative). Tableau \"reports\" = interactive worksheets; pixel-perfect → SSRS/Paginated."},
+        {"type": "mnemonic", "title": "Calc families", "body": "**Row-level calcs → table calcs (RUNNING_SUM, RANK — computed on the VIEW) → LOD ({FIXED [Customer]: SUM([Sales])}, INCLUDE, EXCLUDE — independent of the view).** Quick table calcs = right-click a measure."}
+      ]
+    },
+    "u5-11": {
+      "diagrams": ["pbi-flow"],
+      "cards": [
+        {"type": "exam", "title": "Power BI fact anchors", "body": "**Origins: Project Crescent + Excel add-ins (Power Pivot/Query/View/Map) · GA July 2015 · Fabric + Copilot 2023.** Desktop = FREE, **Windows-only**, authors .pbix. Service = cloud SaaS (sharing, dashboards, refresh, alerts)."},
+        {"type": "mnemonic", "title": "6 components", "body": "**Desktop (author) · Service (share) · Mobile (view) · Gateway (on-prem bridge) · Report Builder (paginated) · Embedded (apps/websites).** + Report Server for on-prem hosting."},
+        {"type": "confusion", "title": "Import vs DirectQuery vs Live", "body": "**Import = copy into VertiPaq model, fastest, scheduled refresh. DirectQuery = query source live, big/real-time data. Live Connection = to published model/SSAS. Composite = mix.**"}
+      ]
+    },
+    "u5-12": {
+      "diagrams": ["merge-append", "col-measure"],
+      "cards": [
+        {"type": "exam", "title": "Merge vs Append — one line each", "body": "**Merge = JOIN horizontally, adds COLUMNS (6 join types incl. Left Anti). Append = UNION vertically, adds ROWS (stack monthly files).** Power Query = M language; Applied Steps re-run on refresh."},
+        {"type": "exam", "title": "Column vs Measure — THE DAX question", "body": "**Calculated column: row context, computed at REFRESH, STORED, ignores slicers. Measure: filter context, computed at QUERY time, NOT stored, responds to slicers.** Columns for slicers/axes; measures for totals/ratios/KPIs."},
+        {"type": "mnemonic", "title": "Context transition", "body": "**CALCULATE turns row context INTO filter context.** In a Customer-table column, CALCULATE(SUM(Sales[Amount])) = that customer's sales; without it, grand total in every row. RELATED fetches from the ONE side; ALL removes filters (% of total)."},
+        {"type": "confusion", "title": "Cardinality & direction", "body": "**1:* dimension→fact is the standard**; cross-filter SINGLE (one→many) recommended; Both = ambiguity risk. One ACTIVE relationship per pair; USERELATIONSHIP() activates inactive ones (Order vs Ship date)."}
+      ]
+    },
+    "u5-13": {
+      "diagrams": ["report-dashboard"],
+      "cards": [
+        {"type": "exam", "title": "Report vs Dashboard — guaranteed", "body": "**Report: multi-page, Desktop or Service, ONE dataset, interactive, analysis. Dashboard: SINGLE page, SERVICE ONLY, tiles from MANY reports, monitoring, alerts YES.** \"Where are dashboards created?\" → Service only."},
+        {"type": "exam", "title": "Refresh numbers + RLS", "body": "**Pro = 8 refreshes/day; Premium/PPU = 48/day.** Gateway needed for on-prem. **RLS hides ROWS** (static roles / dynamic USERPRINCIPALNAME()); **OLS hides TABLES/COLUMNS** (Tabular Editor). Drill-DOWN = within visual hierarchy; drill-THROUGH = jump to detail page."},
+        {"type": "mnemonic", "title": "Filter levels", "body": "**Visual → Page → Report** (+ drillthrough). Slicers = on-canvas, syncable across pages; filters pane = author-side. AI visuals: Key Influencers, Decomposition Tree, Smart Narrative, Q&A."}
+      ]
+    },
+    "u5-14": {
+      "diagrams": ["olap-ops"],
+      "cards": [
+        {"type": "exam", "title": "OLAP anchors", "body": "**E.F. Codd, 1993. FASMI = Fast, Analysis, Shared, Multidimensional, Information (Nigel Pendse).** Cube = dimensions (axes) + measures (cells); apex cuboid = grand total, base = most detailed; lattice of cuboids."},
+        {"type": "mnemonic", "title": "5 operations", "body": "**Roll-UP = less detail (month→year). Drill-DOWN = more detail. SLICE = ONE value on ONE dimension. DICE = TWO+ dimensions. PIVOT = rotate axes.** Bread analogy from the notes: slice = one piece; dice = a small cube."},
+        {"type": "confusion", "title": "Slice vs Dice", "body": "Slice: Time=Q1 → sub-cube with one FEWER dimension. Dice: Time∈{Q1,Q2} AND Location∈{KTM,PKR} AND Product∈{Laptop,Mobile}. Count the dimensions touched — that's the whole difference."}
+      ]
+    },
+    "u5-15": {
+      "diagrams": ["olap-types"],
+      "cards": [
+        {"type": "mnemonic", "title": "M-R-H-D", "body": "**MOLAP = cube, FASTEST, limited volume, needs processing. ROLAP = relational SQL, SLOWEST, VERY LARGE data, near real-time. HOLAP = aggregates in cube + detail in RDBMS, complex. DOLAP = desktop/offline file, tiny.**"},
+        {"type": "exam", "title": "OLAP vs OLTP", "body": "Same contrast as DW vs DB (Unit 2): **analysis vs transactions, historical vs current, star vs normalized, reads vs INSERT/UPDATE/DELETE, seconds vs milliseconds, analysts vs clerks.** Learn once, use in both units."}
+      ]
+    },
+    "u5-16": {
+      "cards": [
+        {"type": "mnemonic", "title": "5 report types", "body": "**Operational** (daily, staff) · **Analytical** (patterns, analysts) · **Strategic** (long-term KPIs, execs) · **Financial** (P&L, regulated) · **Ad hoc** (one-time question, any user). Match audience + example."},
+        {"type": "exam", "title": "Scheduling best practice", "body": "Refresh **off-peak**, data refresh BEFORE delivery time. Automated = scheduled refresh + subscriptions + triggers (Power Automate, SSRS subscriptions). Interactive vs static: explore vs read-only PDF."}
+      ]
+    },
+    "u5-17": {
+      "cards": [
+        {"type": "exam", "title": "Tableau vs Power BI — the headline", "body": "**Tableau: visual exploration/design, Mac+Windows, costly, Prep separate, Salesforce. Power BI: modeling+DAX, Microsoft ecosystem, cheap, Power Query built-in, Windows-only Desktop.** Qlik = associative engine (green/white related, grey unrelated)."},
+        {"type": "confusion", "title": "Desktop vs Cloud BI", "body": "**Desktop = authoring, local, offline, per-license. Cloud = sharing/consumption, elastic, subscription, centralized governance.** Paid vs open-source: Superset/Metabase/Redash/Pentaho CE = free but self-hosted."}
+      ]
+    },
+    "u5-18": {
+      "cards": [
+        {"type": "exam", "title": "13 practical steps = lab exam script", "body": "**Import → Understand → Clean → Transform → Model (star) → Relationships (1:*) → Measures → Charts → Dashboard → Filters → Reports → Publish → Interpret.** The DAX measure set above (Total Sales, Profit Margin %, YoY…) is worth memorizing line by line."},
+        {"type": "mnemonic", "title": "Insight formula", "body": "**Observation + reason + recommended action + follow-up metric.** Example: sales fell 20% (observation) → competitor (reason) → discount (action) → did sales recover? (monitor). Pareto: 80% revenue from 20% customers."}
+      ]
+    },
+    "u5-19": {
+      "cards": [
+        {"type": "tip", "title": "Final boss sheet", "body": "This original sheet compresses the whole unit. The BI tool chain line at the top is the single most valuable sentence in Unit 5 — say it out loud twice, then check the 15 exam questions below it."}
+      ]
+    }
+  },
+  "recall": {
+    "u2": [
+      "**SITN** = Subject-oriented, Integrated, Time-variant, Non-volatile (Inmon). Kimball = \"copy of transaction data structured for query and analysis\".",
+      "**Layers:** Source → Staging → Storage → Metadata → Access → Presentation. **3-tier:** bottom DW server / middle OLAP server / top front-end.",
+      "**ETL = 60–80% of project effort.** Extract: full / incremental / CDC. **Load dimensions BEFORE facts.**",
+      "**ETL vs ELT:** transform before load vs load raw then transform in target (cloud, schema-on-read).",
+      "**Models:** Conceptual (what) → Logical (how, abstract) → Physical (how, DBMS).",
+      "**Star** = denormalized, fewer joins, faster. **Snowflake** = normalized, more joins, less redundancy. **Constellation** = multiple facts.",
+      "**Facts:** additive / semi-additive (not time) / non-additive. **Fact tables:** transaction / periodic / accumulating / factless.",
+      "**SCD:** 0 freeze · 1 overwrite · 2 new row (full history) · 3 new column (limited).",
+      "**ODS** = current, updatable. **Mart** = subject subset. **Lake** = raw, schema-on-read. **Lakehouse** = lake + warehouse ACID.",
+      "**DB = OLTP** current/normalized/volatile/many users. **DW = OLAP** historical/denormalized/non-volatile/few analysts.",
+      "**Inmon top-down (EDW→marts) · Kimball bottom-up (marts→conformed dims).**"
+    ],
+    "u3": [
+      "**KDD ⊃ Data Mining.** 7 steps: cleaning, integration, selection, transformation, mining, evaluation, presentation.",
+      "**Preprocessing = 60–80% effort. GIGO.** Pipeline: Clean → Integrate → Transform → Reduce → Discretize.",
+      "**Min-Max (v−min)/(max−min) · Z-score (v−μ)/σ · IQR rule 1.5×IQR.** Correlation (numeric) vs chi-square (categorical) for redundancy.",
+      "**Classification** = supervised, discrete labels, 70–80/20–30 split. **Clustering** = unsupervised, no labels.",
+      "**Tree:** ID3 gain / C4.5 gain ratio / CART gini. **NB:** independence + Laplace. **KNN:** lazy, odd K. **Logistic = classifier.** **SVM:** max margin + kernels.",
+      "**K-Means:** assign → recompute → converge. **K-Medoids:** real point, robust. **DBSCAN:** ε, MinPts, core/border/noise. **Hierarchical:** agglomerative merge / divisive split.",
+      "**Support = count(A∪B)/N · Confidence = Sup(A∪B)/Sup(A) · Lift = Conf/Sup(B)** (>1 useful, =1 independent, <1 substitutes).",
+      "**Apriori property:** subsets of frequent are frequent. **Apriori** many scans + candidates; **FP-Growth** 2 scans, FP-tree, no candidates.",
+      "**FP = Type I, FN = Type II.** Accuracy=(TP+TN)/all · **Precision=TP/(TP+FP)** exactness · **Recall=TP/(TP+FN)** completeness · **F1=2PR/(P+R)**.",
+      "**ROC:** TPR vs FPR, top-left best, diagonal random. **AUC 0.5 = random.**",
+      "**Overfit:** train great/test bad, high variance. **Underfit:** both bad, high bias.",
+      "**Sequential = order matters** (GSP, PrefixSpan, SPADE). **Anomalies:** point / contextual / collective."
+    ],
+    "u4": [
+      "**Playfair:** line+bar 1786, pie 1801. **Nightingale** coxcomb · **Minard** 1869 · **Snow** cholera 1854 · **Tukey** box plot · **Tufte** data-ink/sparkline · **Few** bullet/dashboard.",
+      "**Data-ink ratio → maximize; chartjunk → remove; lie factor ≈ 1; bars start at 0.**",
+      "**7 families:** comparison, trend, distribution, relationship, composition, geographic, hierarchical.",
+      "**Histogram** = continuous bins, touching bars. **Bar** = categories, gaps. **Box** = min/Q1/median/Q3/max, IQR box, 1.5×IQR outliers. **Violin** = box + density.",
+      "**Pie:** 2–5 slices, sums 100%. **Bubble size = AREA.** **Choropleth = normalized rates.** **Sunburst = rings, root center.**",
+      "**Dashboard (Few):** most important info, single screen, at a glance. Types: **Strategic / Operational / Analytical / Tactical.**",
+      "**Layout:** KPIs top-left, Z/F pattern, 5–9 visuals, one screen, consistent colors (green good / red bad / amber warning).",
+      "**KPI = SMART, 5–10, targets. All KPIs are metrics; not all metrics are KPIs.** Leading predicts / lagging records.",
+      "**Process:** Objectives → Collect → Clean → Analyze → Select → Design → Labels → Validate → Present.",
+      "**Anscombe's Quartet:** same stats, different plots → always visualize."
+    ],
+    "u5": [
+      "**Chain:** OLTP → ETL/ELT → Clean → Store → Model/OLAP → Analyze → Visualize/Describe → Deliver → Decide → Act → Monitor → loop.",
+      "**4 analytics:** Descriptive (what) / Diagnostic (why) / Predictive (will) / Prescriptive (should).",
+      "**Tableau:** 2003 Stanford, Salesforce 2019. Desktop/Server/Cloud/Public/Prep. **Blue=discrete=headers, Green=continuous=axes.**",
+      "**Live vs Extract (.hyper).** Filter order: **Extract → Data source → Context → Dimension → Measure → Table calc.** .twb no data / .twbx with data.",
+      "**Power BI:** GA 2015, Desktop free Windows-only, Service cloud. **Power Query (M) → VertiPaq model → DAX → visuals → Service.**",
+      "**Merge = join (columns) · Append = union (rows).**",
+      "**Column:** row context, refresh-time, stored, static. **Measure:** filter context, query-time, dynamic. **CALCULATE = context transition + most important function.** RELATED = one-side; ALL = remove filters.",
+      "**Refresh: Pro 8/day, Premium 48/day. RLS = rows, OLS = columns.** Report multi-page/one dataset; **Dashboard = Service only, tiles, alerts.**",
+      "**OLAP:** Codd 1993, FASMI. **Roll-up less / drill-down more / slice 1 dim / dice 2+ / pivot rotate.**",
+      "**MOLAP** cube fastest · **ROLAP** SQL scalable · **HOLAP** hybrid · **DOLAP** desktop offline.",
+      "**Reports:** Operational / Analytical / Strategic / Financial / Ad hoc. Schedule off-peak; refresh before delivery.",
+      "**Tableau = visuals/design/Mac+Win/costly · Power BI = modeling/DAX/cheap/Win-only · Qlik = associative engine.**"
+    ]
+  }
+}
