@@ -1,6 +1,6 @@
 {
   "model": "Model 2 (Untitled3.ipynb)",
-  "generated_npt": "2026-12-06 07:41 AM NPT",
+  "generated_npt": "2026-12-06 07:44 AM NPT",
   "predicted_for": "Next Trading Day",
   "current_npr": 0,
   "predicted_npr": 0,
@@ -11,8 +11,8 @@
   "p_down_pct": 0.0,
   "p_flat_pct": 0.0,
   "raw_result": {
-    "snapshot_id": "2026-12-06_20261206_0741",
-    "logged_at_npt": "2026-12-06 07:41 AM NPT",
+    "snapshot_id": "2026-12-06_20261206_0744",
+    "logged_at_npt": "2026-12-06 07:44 AM NPT",
     "time_slot_10m": "07:40 NPT",
     "time_bucket": "07:00-07:59 NPT",
     "target_fix_date": "2026-12-06",
