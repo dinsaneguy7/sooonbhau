@@ -1,6 +1,6 @@
 {
   "model": "Model 2 (Untitled3.ipynb)",
-  "generated_npt": "2026-12-06 07:31 PM NPT",
+  "generated_npt": "2026-12-06 07:40 PM NPT",
   "predicted_for": "Next Trading Day",
   "current_npr": 0,
   "predicted_npr": 0,
@@ -11,9 +11,9 @@
   "p_down_pct": 0.0,
   "p_flat_pct": 0.0,
   "raw_result": {
-    "snapshot_id": "2026-12-07_20261206_1931",
-    "logged_at_npt": "2026-12-06 07:31 PM NPT",
-    "time_slot_10m": "19:30 NPT",
+    "snapshot_id": "2026-12-07_20261206_1940",
+    "logged_at_npt": "2026-12-06 07:40 PM NPT",
+    "time_slot_10m": "19:40 NPT",
     "time_bucket": "19:00-19:59 NPT",
     "target_fix_date": "2026-12-07",
     "requested_horizon_time": "Next Official Fix (~11:00 AM NPT)",
@@ -66,7 +66,7 @@
     "base_date_str": "2026-12-06",
     "anchor_xau_usd": 3783.3,
     "xau_shift_pct": 0.0,
-    "hrs_to_fix": 15.5,
+    "hrs_to_fix": 15.3,
     "target_pretty": "Mon, Dec 07, 2026",
     "global_closed": true,
     "sources": "{'xau': 'COMEX Fri Settlement (PAUSED (Weekend Global Close \u00b7 Fri 5PM-Sun 6PM EST))', 'nrb': 'NRB (2026-12-06)', 'inr': 'INR=X (last settled)', 'india': 'GOLDBEES.NS (5m)', 'china': '518880.SS (5m)', 'fuel': 'BZ=F (last settled)'}"
