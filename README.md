@@ -27,7 +27,7 @@
 | Model | Updated (NPT) | Target | Current Official | 24h Predicted | Verdict | Confidence |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Model 1 (Institutional)** | 2026-12-07 04:16 PM NPT | 2026-12-08 11:00 AM NPT | Rs 254,500 | Rs 254,958 (+458) | **UP** | 64.5% |
-| **Model 2 (Untitled3.ipynb)** | 2026-12-07 06:21 PM NPT | 2026-12-08 Next Official Fix (~11:00 AM NPT) | Rs 254,500 | Rs 254,000 (-500) | **DECREASE (DOWN)** | 57.9% |
+| **Model 2 (Untitled3.ipynb)** | 2026-12-07 06:31 PM NPT | 2026-12-08 Next Official Fix (~11:00 AM NPT) | Rs 254,500 | Rs 254,500 (+0) | **UNCHANGED / FLAT** | 52.0% |
 
 <!-- LIVE_PREDICTIONS_END -->
 
