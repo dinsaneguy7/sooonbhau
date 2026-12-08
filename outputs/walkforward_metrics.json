@@ -1,7 +1,7 @@
 {
-  "purged_walkforward_mae_atr": 0.5889,
-  "purged_walkforward_rmse_atr": 0.7843,
-  "purged_walkforward_directional_accuracy": 0.4772,
+  "purged_walkforward_mae_atr": 0.5998,
+  "purged_walkforward_rmse_atr": 0.7986,
+  "purged_walkforward_directional_accuracy": 0.4702,
   "psi_drift_20pct_recent": {
     "atr_pct": 7.9001,
     "dxy_ret_1d": 0.1987,
@@ -12,23 +12,23 @@
   "top_error_causing_parameters": [
     {
       "feature": "yield_curve_10_2",
-      "abs_err_corr": -0.1601
-    },
-    {
-      "feature": "gld_vol_z",
-      "abs_err_corr": 0.1516
+      "abs_err_corr": -0.1879
     },
     {
       "feature": "gld_vol",
-      "abs_err_corr": 0.1387
+      "abs_err_corr": 0.1418
     },
     {
       "feature": "xau_vol",
-      "abs_err_corr": 0.1348
+      "abs_err_corr": 0.1414
     },
     {
-      "feature": "gvz_ret_5d",
-      "abs_err_corr": 0.1286
+      "feature": "gold_oil_ratio",
+      "abs_err_corr": 0.1379
+    },
+    {
+      "feature": "real_yield_proxy",
+      "abs_err_corr": -0.1363
     }
   ],
   "total_features_used": 61
