@@ -16,7 +16,7 @@
     },
     {
       "feature": "gld_vol",
-      "abs_err_corr": 0.1418
+      "abs_err_corr": 0.1417
     },
     {
       "feature": "xau_vol",
