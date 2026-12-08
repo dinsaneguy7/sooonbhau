@@ -1,6 +1,6 @@
 {
   "model": "Model 2 (Untitled3.ipynb)",
-  "generated_npt": "2026-12-08 11:30 AM NPT",
+  "generated_npt": "2026-12-08 11:41 AM NPT",
   "predicted_for": "Next Trading Day",
   "current_npr": 0,
   "predicted_npr": 0,
@@ -14,8 +14,8 @@
     "blocked": true,
     "mode_phase": "BLOCKED_BEFORE_12PM",
     "ui_visibility": "BLOCKED",
-    "reason": "Date-2 (Tomorrow's) prediction is locked before 12:00 PM NPT (unlocks in 0h 29m at 12:00 PM NPT).",
-    "checked_at_npt": "2026-12-08 11:30 AM NPT",
+    "reason": "Date-2 (Tomorrow's) prediction is locked before 12:00 PM NPT (unlocks in 0h 18m at 12:00 PM NPT).",
+    "checked_at_npt": "2026-12-08 11:41 AM NPT",
     "is_today_pub": true,
     "today_official": 254600.0,
     "requested_horizon_time": "Next Official Fix (~11:00 AM NPT)",
