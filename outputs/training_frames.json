@@ -17,12 +17,12 @@
     "train_end": "2025-12-10",
     "test_start": "2025-12-18",
     "test_end": "2026-03-09",
-    "mae_atr": 0.6877,
-    "dir_accuracy": 0.4561,
+    "mae_atr": 0.7546,
+    "dir_accuracy": 0.4386,
     "weights": {
-      "lgbm": 0.3934,
-      "xgb": 0.3717,
-      "ridge": 0.2349
+      "lgbm": 0.4164,
+      "xgb": 0.3934,
+      "ridge": 0.1902
     }
   },
   {
@@ -30,12 +30,12 @@
     "train_end": "2026-03-23",
     "test_start": "2026-03-31",
     "test_end": "2026-06-17",
-    "mae_atr": 0.6024,
-    "dir_accuracy": 0.4386,
+    "mae_atr": 0.5747,
+    "dir_accuracy": 0.4561,
     "weights": {
-      "lgbm": 0.4053,
-      "xgb": 0.4037,
-      "ridge": 0.191
+      "lgbm": 0.4036,
+      "xgb": 0.402,
+      "ridge": 0.1944
     }
   },
   {
@@ -43,25 +43,25 @@
     "train_end": "2026-07-01",
     "test_start": "2026-07-09",
     "test_end": "2026-09-25",
-    "mae_atr": 0.4709,
-    "dir_accuracy": 0.5088,
+    "mae_atr": 0.4746,
+    "dir_accuracy": 0.5263,
     "weights": {
-      "lgbm": 0.3402,
-      "xgb": 0.3397,
-      "ridge": 0.3201
+      "lgbm": 0.3426,
+      "xgb": 0.3384,
+      "ridge": 0.319
     }
   },
   {
     "fold": 5,
-    "train_end": "2026-09-09",
-    "test_start": "2026-09-17",
-    "test_end": "2026-12-04",
-    "mae_atr": 0.565,
-    "dir_accuracy": 0.4386,
+    "train_end": "2026-09-10",
+    "test_start": "2026-09-18",
+    "test_end": "2026-12-07",
+    "mae_atr": 0.5568,
+    "dir_accuracy": 0.4912,
     "weights": {
-      "lgbm": 0.3255,
-      "xgb": 0.3353,
-      "ridge": 0.3392
+      "lgbm": 0.3256,
+      "xgb": 0.3337,
+      "ridge": 0.3408
     }
   }
 ]
