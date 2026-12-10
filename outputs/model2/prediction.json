@@ -1,6 +1,6 @@
 {
   "model": "Model 2 (Untitled3.ipynb)",
-  "generated_npt": "2026-12-11 04:31 AM NPT",
+  "generated_npt": "2026-12-11 04:41 AM NPT",
   "predicted_for": "Next Trading Day",
   "current_npr": 0,
   "predicted_npr": 0,
@@ -11,9 +11,9 @@
   "p_down_pct": 0.0,
   "p_flat_pct": 0.0,
   "raw_result": {
-    "snapshot_id": "2026-12-11_20261211_0431",
-    "logged_at_npt": "2026-12-11 04:31 AM NPT",
-    "time_slot_10m": "04:30 NPT",
+    "snapshot_id": "2026-12-11_20261211_0441",
+    "logged_at_npt": "2026-12-11 04:41 AM NPT",
+    "time_slot_10m": "04:40 NPT",
     "time_bucket": "04:00-04:59 NPT",
     "target_fix_date": "2026-12-11",
     "requested_horizon_time": "Next Official Fix (~11:00 AM NPT)",
@@ -26,7 +26,7 @@
     "usd_pred_delta": 0.0,
     "usd_pred_direction": "NRB LIVE (PUBLISHED)",
     "usd_inr_live": 92.657,
-    "dxy_live": 105.66,
+    "dxy_live": 105.67,
     "india_gold_live": 105.46,
     "china_gold_live": 7.71,
     "fuel_crude_live": 89.59,
@@ -66,7 +66,7 @@
     "base_date_str": "2026-12-10",
     "anchor_xau_usd": 3820.3,
     "xau_shift_pct": -3.01,
-    "hrs_to_fix": 6.5,
+    "hrs_to_fix": 6.3,
     "target_pretty": "Fri, Dec 11, 2026",
     "global_closed": true,
     "sources": "{'xau': 'COMEX Fri Settlement (PAUSED (Daily COMEX Halt \u00b7 5PM-6PM EST))', 'nrb': 'NRB (2026-12-11)', 'inr': 'INR=X (last settled)', 'india': 'GOLDBEES.NS (5m)', 'china': '518880.SS (5m)', 'fuel': 'BZ=F (last settled)'}"
