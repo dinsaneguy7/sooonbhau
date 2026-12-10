@@ -1,67 +1,67 @@
 [
   {
     "fold": 1,
-    "train_end": "2025-09-01",
-    "test_start": "2025-09-09",
-    "test_end": "2025-11-26",
-    "mae_atr": 0.673,
+    "train_end": "2025-09-02",
+    "test_start": "2025-09-10",
+    "test_end": "2025-11-27",
+    "mae_atr": 0.6492,
     "dir_accuracy": 0.5088,
     "weights": {
-      "lgbm": 0.3751,
-      "xgb": 0.376,
-      "ridge": 0.2489
+      "lgbm": 0.3755,
+      "xgb": 0.3702,
+      "ridge": 0.2544
     }
   },
   {
     "fold": 2,
-    "train_end": "2025-12-10",
-    "test_start": "2025-12-18",
-    "test_end": "2026-03-09",
-    "mae_atr": 0.7546,
-    "dir_accuracy": 0.4386,
+    "train_end": "2025-12-11",
+    "test_start": "2025-12-19",
+    "test_end": "2026-03-10",
+    "mae_atr": 0.7319,
+    "dir_accuracy": 0.4561,
     "weights": {
-      "lgbm": 0.4164,
-      "xgb": 0.3934,
-      "ridge": 0.1902
+      "lgbm": 0.4051,
+      "xgb": 0.3978,
+      "ridge": 0.1971
     }
   },
   {
     "fold": 3,
-    "train_end": "2026-03-23",
-    "test_start": "2026-03-31",
-    "test_end": "2026-06-17",
-    "mae_atr": 0.5747,
-    "dir_accuracy": 0.4561,
+    "train_end": "2026-03-24",
+    "test_start": "2026-04-01",
+    "test_end": "2026-06-18",
+    "mae_atr": 0.6035,
+    "dir_accuracy": 0.4211,
     "weights": {
-      "lgbm": 0.4036,
-      "xgb": 0.402,
-      "ridge": 0.1944
+      "lgbm": 0.4102,
+      "xgb": 0.3935,
+      "ridge": 0.1963
     }
   },
   {
     "fold": 4,
-    "train_end": "2026-07-01",
-    "test_start": "2026-07-09",
-    "test_end": "2026-09-25",
-    "mae_atr": 0.4746,
+    "train_end": "2026-07-02",
+    "test_start": "2026-07-10",
+    "test_end": "2026-09-28",
+    "mae_atr": 0.4722,
     "dir_accuracy": 0.5263,
     "weights": {
-      "lgbm": 0.3426,
-      "xgb": 0.3384,
-      "ridge": 0.319
+      "lgbm": 0.3447,
+      "xgb": 0.3405,
+      "ridge": 0.3147
     }
   },
   {
     "fold": 5,
-    "train_end": "2026-09-10",
-    "test_start": "2026-09-18",
-    "test_end": "2026-12-07",
-    "mae_atr": 0.5575,
-    "dir_accuracy": 0.4912,
+    "train_end": "2026-09-11",
+    "test_start": "2026-09-21",
+    "test_end": "2026-12-08",
+    "mae_atr": 0.5511,
+    "dir_accuracy": 0.5088,
     "weights": {
-      "lgbm": 0.3254,
-      "xgb": 0.333,
-      "ridge": 0.3415
+      "lgbm": 0.3283,
+      "xgb": 0.3305,
+      "ridge": 0.3411
     }
   }
 ]
