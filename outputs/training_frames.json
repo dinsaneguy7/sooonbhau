@@ -4,12 +4,12 @@
     "train_end": "2025-09-02",
     "test_start": "2025-09-10",
     "test_end": "2025-11-27",
-    "mae_atr": 0.6492,
-    "dir_accuracy": 0.5088,
+    "mae_atr": 0.6851,
+    "dir_accuracy": 0.4912,
     "weights": {
-      "lgbm": 0.3755,
-      "xgb": 0.3702,
-      "ridge": 0.2544
+      "lgbm": 0.3911,
+      "xgb": 0.388,
+      "ridge": 0.2209
     }
   },
   {
@@ -17,51 +17,51 @@
     "train_end": "2025-12-11",
     "test_start": "2025-12-19",
     "test_end": "2026-03-10",
-    "mae_atr": 0.7319,
+    "mae_atr": 0.6685,
     "dir_accuracy": 0.4561,
     "weights": {
-      "lgbm": 0.4051,
-      "xgb": 0.3978,
-      "ridge": 0.1971
+      "lgbm": 0.3831,
+      "xgb": 0.3753,
+      "ridge": 0.2415
     }
   },
   {
     "fold": 3,
-    "train_end": "2026-03-24",
-    "test_start": "2026-04-01",
-    "test_end": "2026-06-18",
-    "mae_atr": 0.6035,
+    "train_end": "2026-03-25",
+    "test_start": "2026-04-02",
+    "test_end": "2026-06-19",
+    "mae_atr": 0.5731,
     "dir_accuracy": 0.4211,
     "weights": {
-      "lgbm": 0.4102,
-      "xgb": 0.3935,
-      "ridge": 0.1963
+      "lgbm": 0.4202,
+      "xgb": 0.3905,
+      "ridge": 0.1893
     }
   },
   {
     "fold": 4,
-    "train_end": "2026-07-02",
-    "test_start": "2026-07-10",
-    "test_end": "2026-09-28",
-    "mae_atr": 0.4722,
-    "dir_accuracy": 0.5263,
+    "train_end": "2026-07-03",
+    "test_start": "2026-07-13",
+    "test_end": "2026-09-29",
+    "mae_atr": 0.4625,
+    "dir_accuracy": 0.4912,
     "weights": {
-      "lgbm": 0.3447,
-      "xgb": 0.3405,
-      "ridge": 0.3147
+      "lgbm": 0.3414,
+      "xgb": 0.3344,
+      "ridge": 0.3242
     }
   },
   {
     "fold": 5,
-    "train_end": "2026-09-11",
-    "test_start": "2026-09-21",
-    "test_end": "2026-12-08",
-    "mae_atr": 0.5511,
+    "train_end": "2026-09-14",
+    "test_start": "2026-09-22",
+    "test_end": "2026-12-09",
+    "mae_atr": 0.5694,
     "dir_accuracy": 0.5088,
     "weights": {
-      "lgbm": 0.3283,
-      "xgb": 0.3305,
-      "ridge": 0.3411
+      "lgbm": 0.3336,
+      "xgb": 0.3346,
+      "ridge": 0.3318
     }
   }
 ]
