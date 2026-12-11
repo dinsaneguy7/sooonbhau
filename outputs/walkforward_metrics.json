@@ -1,7 +1,7 @@
 {
-  "purged_walkforward_mae_atr": 0.5805,
-  "purged_walkforward_rmse_atr": 0.7789,
-  "purged_walkforward_directional_accuracy": 0.4877,
+  "purged_walkforward_mae_atr": 0.5898,
+  "purged_walkforward_rmse_atr": 0.7885,
+  "purged_walkforward_directional_accuracy": 0.4737,
   "psi_drift_20pct_recent": {
     "atr_pct": 7.8749,
     "dxy_ret_1d": 0.2024,
@@ -11,24 +11,24 @@
   },
   "top_error_causing_parameters": [
     {
-      "feature": "india_gold_ret_1d",
-      "abs_err_corr": -0.143
+      "feature": "yield_curve_10_2",
+      "abs_err_corr": -0.1612
     },
     {
       "feature": "real_yield_proxy",
-      "abs_err_corr": -0.1426
-    },
-    {
-      "feature": "yield_curve_10_2",
-      "abs_err_corr": -0.1414
-    },
-    {
-      "feature": "is_weekend_gap",
-      "abs_err_corr": 0.1403
+      "abs_err_corr": -0.1586
     },
     {
       "feature": "gold_oil_ratio",
-      "abs_err_corr": 0.1368
+      "abs_err_corr": 0.1541
+    },
+    {
+      "feature": "is_weekend_gap",
+      "abs_err_corr": 0.1495
+    },
+    {
+      "feature": "sp500_ret_5d",
+      "abs_err_corr": -0.1478
     }
   ],
   "total_features_used": 61
