@@ -1,6 +1,6 @@
 {
   "model": "Model 2 (Untitled3.ipynb)",
-  "generated_npt": "2026-12-12 08:41 PM NPT",
+  "generated_npt": "2026-12-12 08:51 PM NPT",
   "predicted_for": "Next Trading Day",
   "current_npr": 0,
   "predicted_npr": 0,
@@ -15,7 +15,7 @@
     "mode_phase": "LOCKED_SATURDAY",
     "ui_visibility": "BLOCKED",
     "reason": "Strict Saturday Lockout active (Nepal bullion & global gold markets are closed). Zero polling/logging on Saturdays; predictions resume Sunday morning NPT.",
-    "checked_at_npt": "2026-12-12 08:41 PM NPT",
+    "checked_at_npt": "2026-12-12 08:51 PM NPT",
     "is_today_pub": false,
     "today_official": null,
     "requested_horizon_time": "Next Official Fix (~11:00 AM NPT)",
