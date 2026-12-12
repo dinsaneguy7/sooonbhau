@@ -81,12 +81,12 @@
   },
   {
     "name": "cnh_ret_1d",
-    "latest_value": -0.00028,
+    "latest_value": -0.00087,
     "lgbm_importance": 78
   },
   {
     "name": "cnh_ret_5d",
-    "latest_value": 0.00091,
+    "latest_value": 0.00033,
     "lgbm_importance": 38
   },
   {
