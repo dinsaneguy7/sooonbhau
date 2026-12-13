@@ -26,7 +26,7 @@
   },
   {
     "name": "peg_gap_npr",
-    "latest_value": 5.038,
+    "latest_value": 5.2012,
     "lgbm_importance": 35
   },
   {
@@ -81,12 +81,12 @@
   },
   {
     "name": "cnh_ret_1d",
-    "latest_value": -0.00028,
+    "latest_value": 0.00033,
     "lgbm_importance": 80
   },
   {
     "name": "cnh_ret_5d",
-    "latest_value": 0.00091,
+    "latest_value": 0.00153,
     "lgbm_importance": 37
   },
   {
@@ -151,12 +151,12 @@
   },
   {
     "name": "usd_inr_ret_1d",
-    "latest_value": -0.00352,
+    "latest_value": -0.00463,
     "lgbm_importance": 86
   },
   {
     "name": "usd_inr_ret_5d",
-    "latest_value": -0.00597,
+    "latest_value": -0.00707,
     "lgbm_importance": 34
   },
   {
