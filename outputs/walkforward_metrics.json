@@ -1,5 +1,5 @@
 {
-  "purged_walkforward_mae_atr": 0.606,
+  "purged_walkforward_mae_atr": 0.6063,
   "purged_walkforward_rmse_atr": 0.8051,
   "purged_walkforward_directional_accuracy": 0.4793,
   "psi_drift_20pct_recent": {
@@ -12,23 +12,23 @@
   "top_error_causing_parameters": [
     {
       "feature": "yield_curve_10_2",
-      "abs_err_corr": -0.214
+      "abs_err_corr": -0.2144
     },
     {
       "feature": "gold_oil_ratio",
-      "abs_err_corr": 0.1768
+      "abs_err_corr": 0.1765
     },
     {
       "feature": "real_yield_proxy",
-      "abs_err_corr": -0.1638
+      "abs_err_corr": -0.1647
     },
     {
       "feature": "usd_npr",
-      "abs_err_corr": -0.1517
+      "abs_err_corr": -0.1513
     },
     {
       "feature": "sma200_dist",
-      "abs_err_corr": 0.1267
+      "abs_err_corr": 0.1259
     }
   ],
   "total_features_used": 61
