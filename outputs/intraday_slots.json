@@ -21,13 +21,13 @@
   },
   "13:00 NPT": {
     "slot": "13:00 NPT",
-    "updated_npt": "2026-12-16 12:45 PM NPT",
+    "updated_npt": "2026-12-16 01:16 PM NPT",
     "predicted_for": "2026-12-17 11:00 AM NPT",
-    "predicted_npr": 250556.58,
+    "predicted_npr": 250457.75,
     "current_npr": 249900.0,
-    "delta_npr": 656.58,
+    "delta_npr": 557.75,
     "verdict": "UP",
-    "confidence_pct": 72.0
+    "confidence_pct": 71.0
   },
   "03:00 AM NPT": {
     "slot": "03:00 AM NPT",
