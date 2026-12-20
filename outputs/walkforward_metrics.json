@@ -1,7 +1,7 @@
 {
-  "purged_walkforward_mae_atr": 0.6056,
-  "purged_walkforward_rmse_atr": 0.798,
-  "purged_walkforward_directional_accuracy": 0.4586,
+  "purged_walkforward_mae_atr": 0.6028,
+  "purged_walkforward_rmse_atr": 0.7943,
+  "purged_walkforward_directional_accuracy": 0.4724,
   "psi_drift_20pct_recent": {
     "atr_pct": 7.7962,
     "dxy_ret_1d": 0.1739,
@@ -12,23 +12,23 @@
   "top_error_causing_parameters": [
     {
       "feature": "yield_curve_10_2",
-      "abs_err_corr": -0.1651
+      "abs_err_corr": -0.1663
     },
     {
       "feature": "dow_cos",
-      "abs_err_corr": -0.141
+      "abs_err_corr": -0.1368
     },
     {
       "feature": "gold_oil_ratio",
-      "abs_err_corr": 0.135
-    },
-    {
-      "feature": "day_of_week",
-      "abs_err_corr": 0.1112
+      "abs_err_corr": 0.134
     },
     {
       "feature": "real_yield_proxy",
-      "abs_err_corr": -0.108
+      "abs_err_corr": -0.1152
+    },
+    {
+      "feature": "day_of_week",
+      "abs_err_corr": 0.1068
     }
   ],
   "total_features_used": 61
