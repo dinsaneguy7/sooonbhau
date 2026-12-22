@@ -19,4 +19,4 @@ date_npt,predicted_npr,actual_npr,delta_npr,confidence_pct,verdict,reason
 2026-12-19,248840.44,249200.0,-359.56,68.8,DOWN,cnh_ret_1d (val=-0.0003) | xau_ret_1d (val=0.0) | dxy_ret_1d (val=0.0) | gsr_zscore_20d (val=0.2066)
 2026-12-20,247056.38,248200.0,-1143.62,59.0,DOWN,cnh_ret_1d (val=-0.0003) | xau_ret_1d (val=0.0) | dxy_ret_1d (val=0.0) | gsr_zscore_20d (val=-0.1649)
 2026-12-21,247387.04,248100.0,-712.96,70.8,DOWN,cnh_ret_1d (val=0.0) | dxy_ret_1d (val=-0.0009) | silver_ret_1d (val=-0.0094) | gsr_zscore_20d (val=0.2207)
-2026-12-22,245137.11,245100.0,37.11,66.9,FLAT / UNCHANGED,cnh_ret_1d (val=0.0003) | gsr_zscore_20d (val=0.4328) | silver_ret_1d (val=-0.0007) | dxy_ret_1d (val=0.0011)
+2026-12-22,245123.43,245100.0,23.43,63.4,FLAT / UNCHANGED,cnh_ret_1d (val=0.0006) | gsr_zscore_20d (val=0.603) | dxy_ret_1d (val=0.0008) | gvz_ret_1d (val=0.0)
