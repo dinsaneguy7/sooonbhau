@@ -6,7 +6,7 @@
   },
   {
     "name": "gld_vol",
-    "latest_value": 2867156.0,
+    "latest_value": 2908019.0,
     "lgbm_importance": 50
   },
   {
@@ -71,12 +71,12 @@
   },
   {
     "name": "jpy_ret_1d",
-    "latest_value": 0.00197,
+    "latest_value": 0.00195,
     "lgbm_importance": 55
   },
   {
     "name": "jpy_ret_5d",
-    "latest_value": -0.00133,
+    "latest_value": -0.00136,
     "lgbm_importance": 36
   },
   {
@@ -201,7 +201,7 @@
   },
   {
     "name": "gld_vol_z",
-    "latest_value": -1.91634,
+    "latest_value": -1.90567,
     "lgbm_importance": 64
   },
   {
