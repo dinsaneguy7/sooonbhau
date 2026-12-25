@@ -1,28 +1,28 @@
 [
   {
     "fold": 1,
-    "train_end": "2025-09-09",
-    "test_start": "2025-09-17",
-    "test_end": "2025-12-05",
-    "mae_atr": 0.6373,
-    "dir_accuracy": 0.4483,
+    "train_end": "2025-09-10",
+    "test_start": "2025-09-18",
+    "test_end": "2025-12-08",
+    "mae_atr": 0.6293,
+    "dir_accuracy": 0.4828,
     "weights": {
-      "lgbm": 0.3705,
-      "xgb": 0.3486,
-      "ridge": 0.2809
+      "lgbm": 0.3734,
+      "xgb": 0.3469,
+      "ridge": 0.2797
     }
   },
   {
     "fold": 2,
-    "train_end": "2025-12-19",
-    "test_start": "2025-12-30",
-    "test_end": "2026-03-19",
-    "mae_atr": 0.6379,
-    "dir_accuracy": 0.4828,
+    "train_end": "2025-12-22",
+    "test_start": "2025-12-31",
+    "test_end": "2026-03-20",
+    "mae_atr": 0.6472,
+    "dir_accuracy": 0.5,
     "weights": {
-      "lgbm": 0.3835,
-      "xgb": 0.3679,
-      "ridge": 0.2486
+      "lgbm": 0.3768,
+      "xgb": 0.3716,
+      "ridge": 0.2516
     }
   },
   {
@@ -30,7 +30,7 @@
     "train_end": "2026-04-03",
     "test_start": "2026-04-13",
     "test_end": "2026-07-01",
-    "mae_atr": 0.7423,
+    "mae_atr": 0.7442,
     "dir_accuracy": 0.431,
     "weights": {
       "lgbm": 0.4054,
@@ -40,28 +40,28 @@
   },
   {
     "fold": 4,
-    "train_end": "2026-07-15",
-    "test_start": "2026-07-23",
-    "test_end": "2026-10-12",
-    "mae_atr": 0.4495,
-    "dir_accuracy": 0.5172,
+    "train_end": "2026-07-16",
+    "test_start": "2026-07-24",
+    "test_end": "2026-10-13",
+    "mae_atr": 0.4405,
+    "dir_accuracy": 0.5,
     "weights": {
-      "lgbm": 0.3398,
-      "xgb": 0.3338,
-      "ridge": 0.3264
+      "lgbm": 0.3332,
+      "xgb": 0.3475,
+      "ridge": 0.3193
     }
   },
   {
     "fold": 5,
-    "train_end": "2026-09-24",
-    "test_start": "2026-10-02",
-    "test_end": "2026-12-22",
-    "mae_atr": 0.5721,
-    "dir_accuracy": 0.4483,
+    "train_end": "2026-09-25",
+    "test_start": "2026-10-05",
+    "test_end": "2026-12-23",
+    "mae_atr": 0.5627,
+    "dir_accuracy": 0.5,
     "weights": {
-      "lgbm": 0.3313,
-      "xgb": 0.3263,
-      "ridge": 0.3424
+      "lgbm": 0.3321,
+      "xgb": 0.3382,
+      "ridge": 0.3297
     }
   }
 ]
