@@ -71,22 +71,22 @@
   },
   {
     "name": "jpy_ret_1d",
-    "latest_value": 0.00076,
+    "latest_value": -3e-05,
     "lgbm_importance": 45
   },
   {
     "name": "jpy_ret_5d",
-    "latest_value": 0.0027,
+    "latest_value": 0.00191,
     "lgbm_importance": 44
   },
   {
     "name": "cnh_ret_1d",
-    "latest_value": -0.00336,
+    "latest_value": -0.00329,
     "lgbm_importance": 91
   },
   {
     "name": "cnh_ret_5d",
-    "latest_value": -0.00336,
+    "latest_value": -0.00329,
     "lgbm_importance": 20
   },
   {
