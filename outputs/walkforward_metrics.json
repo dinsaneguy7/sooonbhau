@@ -1,7 +1,7 @@
 {
-  "purged_walkforward_mae_atr": 0.6047,
-  "purged_walkforward_rmse_atr": 0.7893,
-  "purged_walkforward_directional_accuracy": 0.4621,
+  "purged_walkforward_mae_atr": 0.5996,
+  "purged_walkforward_rmse_atr": 0.7882,
+  "purged_walkforward_directional_accuracy": 0.4586,
   "psi_drift_20pct_recent": {
     "atr_pct": 7.7719,
     "dxy_ret_1d": 0.1586,
@@ -12,23 +12,23 @@
   "top_error_causing_parameters": [
     {
       "feature": "yield_curve_10_2",
-      "abs_err_corr": -0.1374
+      "abs_err_corr": -0.1528
     },
     {
       "feature": "xau_ret_1d",
-      "abs_err_corr": -0.1227
+      "abs_err_corr": -0.1356
     },
     {
       "feature": "gld_ret_1d",
-      "abs_err_corr": -0.1132
+      "abs_err_corr": -0.1243
     },
     {
       "feature": "sp500_ret_5d",
-      "abs_err_corr": -0.1063
+      "abs_err_corr": -0.1179
     },
     {
-      "feature": "india_gold_ret_1d",
-      "abs_err_corr": -0.1044
+      "feature": "sp500_ret_1d",
+      "abs_err_corr": -0.1045
     }
   ],
   "total_features_used": 61
