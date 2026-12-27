@@ -1,9 +1,9 @@
 {
-  "generated_utc": "2026-12-27T17:00:00.548953+00:00",
-  "generated_npt": "2026-12-27 10:45 PM NPT",
+  "generated_utc": "2026-12-27T18:55:19.625206+00:00",
+  "generated_npt": "2026-12-28 12:40 AM NPT",
   "predicted_for_date_npt": "2026-12-28",
   "predicted_for_datetime_npt": "2026-12-28 11:00 AM NPT",
-  "today_locked": true,
+  "today_locked": false,
   "simple_reason": "Nepal's gold price is expected to drop over the next 24 hours mainly due to US Dollar strength against major currencies, silver market momentum, and xau ret 21d. Combined with the current USD/NPR rate of Rs 152.91 and 20.0% customs duty, the estimated wholesale price moves from Rs 255,046 to Rs 254,046 per tola.",
   "confidence_score_pct": 63.1,
   "verdict_deadband_300": "DOWN",
