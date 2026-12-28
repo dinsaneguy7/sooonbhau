@@ -1,6 +1,6 @@
 {
-  "purged_walkforward_mae_atr": 0.5995,
-  "purged_walkforward_rmse_atr": 0.7881,
+  "purged_walkforward_mae_atr": 0.5996,
+  "purged_walkforward_rmse_atr": 0.7882,
   "purged_walkforward_directional_accuracy": 0.4586,
   "psi_drift_20pct_recent": {
     "atr_pct": 7.7719,
@@ -12,7 +12,7 @@
   "top_error_causing_parameters": [
     {
       "feature": "yield_curve_10_2",
-      "abs_err_corr": -0.1526
+      "abs_err_corr": -0.1527
     },
     {
       "feature": "xau_ret_1d",
@@ -24,11 +24,11 @@
     },
     {
       "feature": "sp500_ret_5d",
-      "abs_err_corr": -0.1183
+      "abs_err_corr": -0.1179
     },
     {
       "feature": "sp500_ret_1d",
-      "abs_err_corr": -0.1047
+      "abs_err_corr": -0.1046
     }
   ],
   "total_features_used": 61
