@@ -4,64 +4,64 @@
     "train_end": "2025-09-11",
     "test_start": "2025-09-19",
     "test_end": "2025-12-09",
-    "mae_atr": 0.6236,
+    "mae_atr": 0.6432,
     "dir_accuracy": 0.5,
     "weights": {
-      "lgbm": 0.364,
-      "xgb": 0.3503,
-      "ridge": 0.2856
+      "lgbm": 0.3757,
+      "xgb": 0.3625,
+      "ridge": 0.2617
     }
   },
   {
     "fold": 2,
-    "train_end": "2025-12-23",
-    "test_start": "2026-01-01",
-    "test_end": "2026-03-23",
-    "mae_atr": 0.6537,
-    "dir_accuracy": 0.4828,
+    "train_end": "2025-12-24",
+    "test_start": "2026-01-02",
+    "test_end": "2026-03-24",
+    "mae_atr": 0.6451,
+    "dir_accuracy": 0.5345,
     "weights": {
-      "lgbm": 0.3858,
-      "xgb": 0.3719,
-      "ridge": 0.2424
+      "lgbm": 0.391,
+      "xgb": 0.3777,
+      "ridge": 0.2313
     }
   },
   {
     "fold": 3,
-    "train_end": "2026-04-07",
-    "test_start": "2026-04-15",
-    "test_end": "2026-07-03",
-    "mae_atr": 0.6911,
+    "train_end": "2026-04-08",
+    "test_start": "2026-04-16",
+    "test_end": "2026-07-06",
+    "mae_atr": 0.738,
     "dir_accuracy": 0.431,
     "weights": {
-      "lgbm": 0.4025,
-      "xgb": 0.4224,
-      "ridge": 0.1752
+      "lgbm": 0.4272,
+      "xgb": 0.3949,
+      "ridge": 0.1779
     }
   },
   {
     "fold": 4,
-    "train_end": "2026-07-17",
-    "test_start": "2026-07-27",
-    "test_end": "2026-10-14",
-    "mae_atr": 0.4479,
-    "dir_accuracy": 0.5172,
+    "train_end": "2026-07-20",
+    "test_start": "2026-07-28",
+    "test_end": "2026-10-15",
+    "mae_atr": 0.4467,
+    "dir_accuracy": 0.5,
     "weights": {
-      "lgbm": 0.3459,
-      "xgb": 0.3333,
-      "ridge": 0.3208
+      "lgbm": 0.3414,
+      "xgb": 0.3439,
+      "ridge": 0.3148
     }
   },
   {
     "fold": 5,
-    "train_end": "2026-09-29",
-    "test_start": "2026-10-07",
-    "test_end": "2026-12-28",
-    "mae_atr": 0.586,
+    "train_end": "2026-09-30",
+    "test_start": "2026-10-08",
+    "test_end": "2026-12-29",
+    "mae_atr": 0.5808,
     "dir_accuracy": 0.4483,
     "weights": {
-      "lgbm": 0.3298,
-      "xgb": 0.331,
-      "ridge": 0.3391
+      "lgbm": 0.324,
+      "xgb": 0.3309,
+      "ridge": 0.3451
     }
   }
 ]
