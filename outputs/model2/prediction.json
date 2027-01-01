@@ -1,6 +1,6 @@
 {
   "model": "Model 2 (Untitled3.ipynb)",
-  "generated_npt": "2027-01-01 10:45 PM NPT",
+  "generated_npt": "2027-01-01 10:50 PM NPT",
   "predicted_for": "Next Trading Day",
   "current_npr": 0,
   "predicted_npr": 0,
@@ -11,9 +11,9 @@
   "p_down_pct": 0.0,
   "p_flat_pct": 0.0,
   "raw_result": {
-    "snapshot_id": "2027-01-03_20270101_2245",
-    "logged_at_npt": "2027-01-01 10:45 PM NPT",
-    "time_slot_10m": "22:40 NPT",
+    "snapshot_id": "2027-01-03_20270101_2250",
+    "logged_at_npt": "2027-01-01 10:50 PM NPT",
+    "time_slot_10m": "22:50 NPT",
     "time_bucket": "22:00-22:59 NPT",
     "target_fix_date": "2027-01-03",
     "requested_horizon_time": "Next Official Fix (~11:00 AM NPT)",
