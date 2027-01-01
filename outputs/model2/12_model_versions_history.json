@@ -310,5 +310,17 @@
     "wf_12h_acc": 65.9,
     "usd_pred_mae": 0.184,
     "usd_pred_acc": 84.2
+  },
+  {
+    "version": "v27",
+    "timestamp_npt": "2027-01-01 10:41",
+    "trained_until": "2027-01-01",
+    "strategy": "Smooth Regularized",
+    "wf_sl_mae": 802.0,
+    "wf_static_mae": 1355.0,
+    "wf_sl_acc": 76.1,
+    "wf_12h_acc": 65.9,
+    "usd_pred_mae": 0.184,
+    "usd_pred_acc": 84.2
   }
 ]

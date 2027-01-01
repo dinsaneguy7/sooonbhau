@@ -1,46 +1,46 @@
 source,cluster_dimension,cluster_criteria,samples,accuracy_pct,mae_npr,avg_signed_bias_npr,empirical_favoring_odds,empirical_unfavoring_odds
-Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),10:00-29 NPT,75,61.3,797.0,-181.0,1.59 : 1,1 : 1.59
-Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),08:00-29 NPT,74,60.8,1342.0,-26.0,1.55 : 1,1 : 1.55
-Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),09:30-59 NPT,74,60.8,828.0,-109.0,1.55 : 1,1 : 1.55
-Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),10:30-59 NPT,28,60.7,918.0,25.0,1.55 : 1,1 : 1.55
-Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),08:30-59 NPT,75,60.0,1115.0,-117.0,1.50 : 1,1 : 1.50
-Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),06:00-06:59 NPT,144,59.0,1545.0,259.0,1.44 : 1,1 : 1.44
-Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),09:00-29 NPT,73,58.9,1000.0,-49.0,1.43 : 1,1 : 1.43
-Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),05:00-05:59 NPT,142,57.7,1597.0,244.0,1.37 : 1,1 : 1.37
-Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),07:00-07:59 NPT,145,57.2,1465.0,32.0,1.34 : 1,1 : 1.34
-Live 10m Archive,Live USD Predictor Signal,NRB LIVE (PUBLISHED),1548,56.7,1395.0,68.0,1.31 : 1,1 : 1.31
-Live 10m Archive,Live USD Predictor Signal,USD DOWN,416,56.5,1087.0,-42.0,1.30 : 1,1 : 1.30
-Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),00:00-00:59 NPT,144,56.2,1562.0,41.0,1.29 : 1,1 : 1.29
-Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),23:00-23:59 NPT,144,54.9,1556.0,-98.0,1.22 : 1,1 : 1.22
-Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),03:00-03:59 NPT,144,54.2,1488.0,161.0,1.18 : 1,1 : 1.18
-Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),04:00-04:59 NPT,144,54.2,1434.0,159.0,1.18 : 1,1 : 1.18
-Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),02:00-02:59 NPT,144,53.5,1528.0,130.0,1.15 : 1,1 : 1.15
-Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),21:00-21:59 NPT,144,52.8,1812.0,-166.0,1.12 : 1,1 : 1.12
-Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),01:00-01:59 NPT,142,51.4,1618.0,-49.0,1.06 : 1,1 : 1.06
-Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),20:00-20:59 NPT,144,51.4,1828.0,-10.0,1.06 : 1,1 : 1.06
-Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),22:00-22:59 NPT,144,49.3,1712.0,-139.0,1 : 1.03,1.03 : 1
-Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),16:00-16:59 NPT,138,47.1,1796.0,-100.0,1 : 1.12,1.12 : 1
-Live 10m Archive,Live USD Predictor Signal,USD FLAT,731,47.1,1779.0,-69.0,1 : 1.13,1.13 : 1
-Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),17:00-17:59 NPT,138,42.8,1778.0,-102.0,1 : 1.34,1.34 : 1
-Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),18:00-18:59 NPT,148,40.5,1982.0,-56.0,1 : 1.47,1.47 : 1
-Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),19:00-19:59 NPT,144,38.2,2188.0,-49.0,1 : 1.62,1.62 : 1
-Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),15:00-15:59 NPT,138,37.7,1830.0,34.0,1 : 1.65,1.65 : 1
-Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),14:00-14:59 NPT,138,37.0,1870.0,96.0,1 : 1.71,1.71 : 1
-Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),13:00-13:59 NPT,138,35.5,1996.0,66.0,1 : 1.82,1.82 : 1
-Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),12:00-12:59 NPT,138,29.7,2026.0,49.0,1 : 2.37,2.37 : 1
-Live 10m Archive,Live USD Predictor Signal,USD UP,549,27.9,2567.0,-2.0,1 : 2.59,2.59 : 1
+Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),10:00-29 NPT,78,62.8,772.0,-169.0,1.69 : 1,1 : 1.69
+Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),08:00-29 NPT,77,62.3,1297.0,-17.0,1.66 : 1,1 : 1.66
+Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),09:30-59 NPT,77,62.3,803.0,-99.0,1.66 : 1,1 : 1.66
+Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),10:30-59 NPT,29,62.1,890.0,28.0,1.64 : 1,1 : 1.64
+Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),08:30-59 NPT,78,61.5,1079.0,-105.0,1.60 : 1,1 : 1.60
+Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),06:00-06:59 NPT,150,60.7,1483.0,249.0,1.54 : 1,1 : 1.54
+Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),09:00-29 NPT,76,60.5,968.0,-39.0,1.53 : 1,1 : 1.53
+Live 10m Archive,Live USD Predictor Signal,USD DOWN,450,59.8,1019.0,-25.0,1.49 : 1,1 : 1.49
+Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),05:00-05:59 NPT,148,59.5,1536.0,237.0,1.47 : 1,1 : 1.47
+Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),07:00-07:59 NPT,151,58.9,1407.0,30.0,1.44 : 1,1 : 1.44
+Live 10m Archive,Live USD Predictor Signal,NRB LIVE (PUBLISHED),1612,58.4,1344.0,69.0,1.41 : 1,1 : 1.41
+Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),00:00-00:59 NPT,150,58.0,1503.0,43.0,1.38 : 1,1 : 1.38
+Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),23:00-23:59 NPT,150,56.7,1502.0,-86.0,1.31 : 1,1 : 1.31
+Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),03:00-03:59 NPT,150,56.0,1433.0,159.0,1.27 : 1,1 : 1.27
+Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),04:00-04:59 NPT,150,56.0,1384.0,160.0,1.27 : 1,1 : 1.27
+Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),02:00-02:59 NPT,150,55.3,1471.0,129.0,1.24 : 1,1 : 1.24
+Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),01:00-01:59 NPT,148,53.4,1556.0,-43.0,1.14 : 1,1 : 1.14
+Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),20:00-20:59 NPT,150,53.3,1759.0,-6.0,1.14 : 1,1 : 1.14
+Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),21:00-21:59 NPT,150,50.7,1751.0,-147.0,1.03 : 1,1 : 1.03
+Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),16:00-16:59 NPT,144,49.3,1729.0,-88.0,1 : 1.03,1.03 : 1
+Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),22:00-22:59 NPT,150,47.3,1656.0,-121.0,1 : 1.11,1.11 : 1
+Live 10m Archive,Live USD Predictor Signal,USD FLAT,756,46.3,1731.0,-56.0,1 : 1.16,1.16 : 1
+Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),17:00-17:59 NPT,144,45.1,1712.0,-90.0,1 : 1.22,1.22 : 1
+Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),18:00-18:59 NPT,154,42.9,1912.0,-46.0,1 : 1.33,1.33 : 1
+Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),19:00-19:59 NPT,150,40.7,2109.0,-39.0,1 : 1.46,1.46 : 1
+Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),15:00-15:59 NPT,144,38.9,1764.0,43.0,1 : 1.57,1.57 : 1
+Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),14:00-14:59 NPT,144,35.4,1812.0,112.0,1 : 1.82,1.82 : 1
+Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),13:00-13:59 NPT,144,34.0,1935.0,85.0,1 : 1.94,1.94 : 1
+Live 10m Archive,Live 10-Min Time Bucket (Cutoff Finder),12:00-12:59 NPT,144,28.5,1966.0,72.0,1 : 2.51,2.51 : 1
+Live 10m Archive,Live USD Predictor Signal,USD UP,562,27.2,2520.0,10.0,1 : 2.67,2.67 : 1
 Walk-Forward 2024+,COMEX Volatility,Calm COMEX (< 0.8% range),96,84.4,581.0,123.0,5.40 : 1,1 : 5.40
 Walk-Forward 2024+,India Parity,India Diverging (|div| >= 0.8%),322,82.9,1219.0,159.0,4.85 : 1,1 : 4.85
-Walk-Forward 2024+,Customs Regime,Statutory Duty 20%,326,78.8,882.0,70.0,3.72 : 1,1 : 3.72
+Walk-Forward 2024+,Customs Regime,Statutory Duty 20%,327,78.9,880.0,70.0,3.74 : 1,1 : 3.74
 Walk-Forward 2024+,Fuel / Crude,Fuel Spike (|chg| >= 1.5%),299,76.6,989.0,33.0,3.27 : 1,1 : 3.27
-Walk-Forward 2024+,NRB USD Movement,USD Moving (|chg| >= Rs 0.15),314,76.4,878.0,0.0,3.24 : 1,1 : 3.24
-Walk-Forward 2024+,Day of Week,Monday – Friday (Active Global),761,76.3,755.0,31.0,3.23 : 1,1 : 3.23
+Walk-Forward 2024+,NRB USD Movement,USD Moving (|chg| >= Rs 0.15),315,76.5,876.0,0.0,3.26 : 1,1 : 3.26
+Walk-Forward 2024+,Day of Week,Monday – Friday (Active Global),762,76.4,754.0,31.0,3.23 : 1,1 : 3.23
+Walk-Forward 2024+,Time Window (2024+),Window 3: 8:00 AM – 10:30 AM NPT (Pre-Fix),915,76.1,802.0,-2.0,3.18 : 1,1 : 3.18
 Walk-Forward 2024+,Customs Regime,Statutory Duty 10%,461,76.1,860.0,-45.0,3.19 : 1,1 : 3.19
-Walk-Forward 2024+,Time Window (2024+),Window 3: 8:00 AM – 10:30 AM NPT (Pre-Fix),914,76.0,803.0,-2.0,3.17 : 1,1 : 3.17
 Walk-Forward 2024+,NRB USD Movement,USD Stable (|chg| < Rs 0.15),600,75.8,763.0,-2.0,3.14 : 1,1 : 3.14
-Walk-Forward 2024+,Fuel / Crude,Fuel Calm (|chg| < 1.5%),615,75.8,712.0,-19.0,3.13 : 1,1 : 3.13
-Walk-Forward 2024+,COMEX Volatility,Volatile COMEX (>= 0.8% range),818,75.1,829.0,-16.0,3.01 : 1,1 : 3.01
+Walk-Forward 2024+,Fuel / Crude,Fuel Calm (|chg| < 1.5%),616,75.8,711.0,-19.0,3.13 : 1,1 : 3.13
+Walk-Forward 2024+,COMEX Volatility,Volatile COMEX (>= 0.8% range),819,75.1,828.0,-16.0,3.01 : 1,1 : 3.01
 Walk-Forward 2024+,Day of Week,Sunday (Post-Weekend Gap),153,74.5,1039.0,-163.0,2.92 : 1,1 : 2.92
-Walk-Forward 2024+,India Parity,India Aligned (|div| < 0.8%),592,72.3,576.0,-89.0,2.61 : 1,1 : 2.61
+Walk-Forward 2024+,India Parity,India Aligned (|div| < 0.8%),593,72.3,576.0,-89.0,2.62 : 1,1 : 2.62
 Walk-Forward 2024+,Customs Regime,Statutory Duty 15%,127,68.5,391.0,-27.0,2.17 : 1,1 : 2.17
-Walk-Forward 2024+,Time Window (2024+),Window 1: 6:00 PM – 1:00 AM NPT (12h+ Early),914,65.9,1200.0,27.0,1.93 : 1,1 : 1.93
+Walk-Forward 2024+,Time Window (2024+),Window 1: 6:00 PM – 1:00 AM NPT (12h+ Early),915,65.9,1199.0,27.0,1.93 : 1,1 : 1.93
