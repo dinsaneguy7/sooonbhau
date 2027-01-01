@@ -161,12 +161,12 @@
   },
   {
     "name": "india_gold_ret_1d",
-    "latest_value": 0.00226,
+    "latest_value": 0.0,
     "lgbm_importance": 48
   },
   {
     "name": "india_gold_ret_5d",
-    "latest_value": -0.01115,
+    "latest_value": -0.01342,
     "lgbm_importance": 12
   },
   {
