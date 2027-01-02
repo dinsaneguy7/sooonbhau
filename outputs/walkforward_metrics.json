@@ -1,7 +1,7 @@
 {
-  "purged_walkforward_mae_atr": 0.6096,
-  "purged_walkforward_rmse_atr": 0.7928,
-  "purged_walkforward_directional_accuracy": 0.4949,
+  "purged_walkforward_mae_atr": 0.601,
+  "purged_walkforward_rmse_atr": 0.7823,
+  "purged_walkforward_directional_accuracy": 0.4881,
   "psi_drift_20pct_recent": {
     "atr_pct": 7.7736,
     "dxy_ret_1d": 0.1544,
@@ -12,23 +12,23 @@
   "top_error_causing_parameters": [
     {
       "feature": "yield_curve_10_2",
-      "abs_err_corr": -0.2125
+      "abs_err_corr": -0.2052
     },
     {
       "feature": "gold_oil_ratio",
-      "abs_err_corr": 0.1391
-    },
-    {
-      "feature": "usd_npr",
-      "abs_err_corr": -0.1199
-    },
-    {
-      "feature": "is_weekend_gap",
-      "abs_err_corr": -0.1159
+      "abs_err_corr": 0.1251
     },
     {
       "feature": "dow_cos",
-      "abs_err_corr": -0.1153
+      "abs_err_corr": -0.1206
+    },
+    {
+      "feature": "is_weekend_gap",
+      "abs_err_corr": -0.1196
+    },
+    {
+      "feature": "jpy_ret_5d",
+      "abs_err_corr": 0.1195
     }
   ],
   "total_features_used": 61
