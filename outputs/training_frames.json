@@ -3,65 +3,65 @@
     "fold": 1,
     "train_end": "2025-09-12",
     "test_start": "2025-09-22",
-    "test_end": "2025-12-10",
-    "mae_atr": 0.6483,
-    "dir_accuracy": 0.5172,
+    "test_end": "2025-12-11",
+    "mae_atr": 0.6548,
+    "dir_accuracy": 0.5254,
     "weights": {
-      "lgbm": 0.382,
-      "xgb": 0.3613,
-      "ridge": 0.2566
+      "lgbm": 0.3855,
+      "xgb": 0.3617,
+      "ridge": 0.2528
     }
   },
   {
     "fold": 2,
     "train_end": "2025-12-26",
     "test_start": "2026-01-05",
-    "test_end": "2026-03-25",
-    "mae_atr": 0.6896,
-    "dir_accuracy": 0.4655,
+    "test_end": "2026-03-26",
+    "mae_atr": 0.6798,
+    "dir_accuracy": 0.4746,
     "weights": {
-      "lgbm": 0.4013,
-      "xgb": 0.3764,
-      "ridge": 0.2223
+      "lgbm": 0.4015,
+      "xgb": 0.3786,
+      "ridge": 0.2199
     }
   },
   {
     "fold": 3,
-    "train_end": "2026-04-08",
-    "test_start": "2026-04-16",
-    "test_end": "2026-07-06",
-    "mae_atr": 0.7226,
-    "dir_accuracy": 0.431,
+    "train_end": "2026-04-09",
+    "test_start": "2026-04-17",
+    "test_end": "2026-07-08",
+    "mae_atr": 0.7013,
+    "dir_accuracy": 0.4237,
     "weights": {
-      "lgbm": 0.4215,
-      "xgb": 0.4046,
-      "ridge": 0.1739
+      "lgbm": 0.4258,
+      "xgb": 0.3982,
+      "ridge": 0.176
     }
   },
   {
     "fold": 4,
-    "train_end": "2026-07-21",
-    "test_start": "2026-07-29",
-    "test_end": "2026-10-16",
-    "mae_atr": 0.4529,
-    "dir_accuracy": 0.5172,
+    "train_end": "2026-07-22",
+    "test_start": "2026-07-30",
+    "test_end": "2026-10-20",
+    "mae_atr": 0.4437,
+    "dir_accuracy": 0.5424,
     "weights": {
-      "lgbm": 0.332,
-      "xgb": 0.3438,
-      "ridge": 0.3242
+      "lgbm": 0.3389,
+      "xgb": 0.3348,
+      "ridge": 0.3263
     }
   },
   {
     "fold": 5,
     "train_end": "2026-10-01",
     "test_start": "2026-10-09",
-    "test_end": "2026-12-30",
-    "mae_atr": 0.5751,
-    "dir_accuracy": 0.4828,
+    "test_end": "2026-12-31",
+    "mae_atr": 0.5682,
+    "dir_accuracy": 0.5085,
     "weights": {
-      "lgbm": 0.3206,
-      "xgb": 0.3397,
-      "ridge": 0.3397
+      "lgbm": 0.318,
+      "xgb": 0.341,
+      "ridge": 0.3411
     }
   }
 ]
